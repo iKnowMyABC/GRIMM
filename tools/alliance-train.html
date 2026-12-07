@@ -49,7 +49,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* TOP BRAND & TOOL HEADER (SCATTERED SUPPLIES MATCH) */
+    /* TOP BRAND & TOOL HEADER */
     nav {
       width: 100%;
       height: 76px;
@@ -317,8 +317,9 @@
       min-height: 38px;
     }
 
-    /* CONTROLS STRIP */
+    /* CONTROLS STRIP (TRAIN SELECTOR VISIBLE TO ALL, GENERATE FOR R4/5) */
     .controls-strip {
+      display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 20px;
@@ -326,7 +327,7 @@
       flex-wrap: wrap;
     }
 
-    .week-type-toggle {
+    .train-type-toggle {
       display: inline-flex;
       background: rgba(7, 10, 14, 0.85);
       border: 1px solid var(--frost-border);
@@ -343,17 +344,37 @@
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 1px;
-      padding: 8px 14px;
+      padding: 8px 16px;
       border-radius: 3px;
       cursor: pointer;
       transition: all 0.2s;
       min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .btn-toggle.active {
       background: rgba(120, 180, 232, 0.18);
       border-color: var(--frost-bright);
       color: var(--white);
+      box-shadow: 0 0 10px rgba(120, 180, 232, 0.15);
+    }
+
+    .btn-toggle.train2-tab.active {
+      background: rgba(209, 138, 69, 0.18);
+      border-color: var(--fire-light);
+      color: #ffd4a8;
+      box-shadow: 0 0 10px rgba(209, 138, 69, 0.2);
+    }
+
+    .draft-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--fire-light);
+      box-shadow: 0 0 6px var(--fire-light);
     }
 
     .btn-generate-main {
@@ -370,6 +391,11 @@
       box-shadow: 0 0 14px rgba(243, 156, 18, 0.25);
       transition: all 0.2s;
       min-height: 42px;
+    }
+
+    .btn-generate-main:hover {
+      background: rgba(243, 156, 18, 0.35);
+      color: #ffffff;
     }
 
     /* SCHEDULE TABLE */
@@ -563,6 +589,27 @@
       padding-bottom: 6px;
       margin-bottom: 8px;
       gap: 6px;
+    }
+
+    .history-train-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-size: 9px;
+      letter-spacing: 1px;
+      margin-right: 6px;
+    }
+
+    .history-train-badge.t1 {
+      background: rgba(120, 180, 232, 0.15);
+      border: 1px solid rgba(120, 180, 232, 0.45);
+      color: var(--frost-bright);
+    }
+
+    .history-train-badge.t2 {
+      background: rgba(209, 138, 69, 0.18);
+      border: 1px solid rgba(209, 138, 69, 0.5);
+      color: var(--fire-light);
     }
 
     .history-card-actions {
@@ -777,13 +824,14 @@
         align-items: stretch;
       }
 
-      .week-type-toggle {
+      .train-type-toggle {
         width: 100%;
         display: flex;
       }
 
-      .week-type-toggle .btn-toggle {
+      .train-type-toggle .btn-toggle {
         flex: 1;
+        justify-content: center;
       }
 
       .btn-generate-main {
@@ -892,11 +940,11 @@
 
     <!-- STAGING / CONFIRMATION BANNER (R4/5 ONLY) -->
     <div class="staging-banner" id="staging-banner">
-      <div class="staging-text">
-        ᛟ <strong>DRAFT GENERATED:</strong> Review assignments and select manual roster picks. Tap <strong>CONFIRM &amp; PUBLISH SCHEDULE</strong> to log officially.
+      <div class="staging-text" id="staging-banner-text">
+        ᛟ <strong>TRAIN #1 DRAFT GENERATED:</strong> Review assignments and select manual roster picks. Tap <strong>CONFIRM &amp; PUBLISH TRAIN #1</strong> to log officially.
       </div>
       <button class="btn-confirm-publish" id="btn-confirm-publish">
-        ᛟ CONFIRM &amp; PUBLISH SCHEDULE ᛟ
+        ᛟ CONFIRM &amp; PUBLISH TRAIN #1 ᛟ
       </button>
     </div>
 
@@ -909,7 +957,7 @@
       <div class="pools-grid">
         <div class="pool-card">
           <div class="pool-card-title">
-            <span>Monday: Top 15 VS</span>
+            <span>T1 Mon: Top 15 VS</span>
             <span class="pool-card-count" id="count-vs">...</span>
           </div>
           <button class="btn-select-pool" id="btn-pool-vs">
@@ -919,7 +967,7 @@
 
         <div class="pool-card">
           <div class="pool-card-title">
-            <span>Tuesday: DS Players</span>
+            <span>T1 Tue: DS Players</span>
             <span class="pool-card-count" id="count-ds">...</span>
           </div>
           <button class="btn-select-pool" id="btn-pool-ds">
@@ -929,7 +977,7 @@
 
         <div class="pool-card">
           <div class="pool-card-title">
-            <span>Thursday: Donors</span>
+            <span>T1 Thu: Donors</span>
             <span class="pool-card-count" id="count-donors">...</span>
           </div>
           <button class="btn-select-pool" id="btn-pool-donors">
@@ -939,7 +987,7 @@
 
         <div class="pool-card">
           <div class="pool-card-title">
-            <span>R4 Rotation</span>
+            <span>T2 R4 Rotation</span>
             <span class="pool-card-count" id="count-r4">...</span>
           </div>
           <button class="btn-select-pool" id="btn-pool-r4">
@@ -949,25 +997,25 @@
       </div>
     </div>
 
-    <!-- CONTROLS: WEEK ALTERNATION & GENERATE (R4/5 ONLY) -->
-    <div class="controls-strip r45-only" id="controls-strip">
-      <div class="week-type-toggle">
-        <button class="btn-toggle active" id="btn-even">
-          <span>📅</span> EVEN WEEK
+    <!-- CONTROLS: TRAIN #1 / TRAIN #2 SWITCHER (ALL) & GENERATE (R4/5 ONLY) -->
+    <div class="controls-strip" id="controls-strip">
+      <div class="train-type-toggle">
+        <button class="btn-toggle active" id="btn-train-1">
+          <span>🚂</span> TRAIN #1 <span class="draft-dot" id="dot-draft-1" style="display:none;"></span>
         </button>
-        <button class="btn-toggle" id="btn-odd">
-          <span>📅</span> ODD WEEK
+        <button class="btn-toggle train2-tab" id="btn-train-2">
+          <span>🚂</span> TRAIN #2 <span class="draft-dot" id="dot-draft-2" style="display:none;"></span>
         </button>
       </div>
 
-      <button class="btn-generate-main" id="btn-generate-draft">
-        🎲 GENERATE DRAFT SCHEDULE
+      <button class="btn-generate-main r45-only" id="btn-generate-draft">
+        🎲 GENERATE TRAIN #1 DRAFT
       </button>
     </div>
 
     <!-- FULL 7-DAY SCHEDULE TABLE -->
     <div class="schedule-section-title">
-      <span>📅 7-DAY LINEUP (MONDAY – SUNDAY)</span>
+      <span id="label-table-heading">📅 TRAIN #1 — 7-DAY LINEUP (MONDAY – SUNDAY)</span>
       <span id="label-schedule-state" style="font-size: 10px; color: var(--steel-dim);">CONNECTING TO CLOUD...</span>
     </div>
     <div class="table-card">
@@ -985,11 +1033,11 @@
             <td class="day-cell">Monday</td>
             <td>
               <div class="slot-display conductor-slot" id="slot-mon-cond">--- STANDBY ---</div>
-              <span class="criteria-sub">Random selection from the <strong>Top 15 in VS</strong></span>
+              <span class="criteria-sub" id="sub-mon-cond">Random selection from the <strong>Top 15 in VS</strong></span>
             </td>
             <td>
               <div class="slot-display vip-slot" id="slot-mon-vip">--- STANDBY ---</div>
-              <span class="criteria-sub">Random selection from the <strong>remaining 14</strong></span>
+              <span class="criteria-sub" id="sub-mon-vip">Random selection from the <strong>remaining 14</strong></span>
             </td>
           </tr>
 
@@ -998,11 +1046,11 @@
             <td class="day-cell">Tuesday</td>
             <td>
               <div class="slot-display conductor-slot" id="slot-tue-cond">--- STANDBY ---</div>
-              <span class="criteria-sub">Random selection from <strong>last week's DS players</strong></span>
+              <span class="criteria-sub" id="sub-tue-cond">Random selection from <strong>last week's DS players</strong></span>
             </td>
             <td>
               <div class="slot-display vip-slot" id="slot-tue-vip">--- STANDBY ---</div>
-              <span class="criteria-sub">Random selection from <strong>all remaining DS players</strong></span>
+              <span class="criteria-sub" id="sub-tue-vip">Random selection from <strong>all remaining DS players</strong></span>
             </td>
           </tr>
 
@@ -1011,11 +1059,11 @@
             <td class="day-cell">Wednesday</td>
             <td>
               <div class="slot-display conductor-slot clickable-slot" id="slot-wed-cond">Merited Member</div>
-              <span class="criteria-sub">Chosen for <strong>Special Merits</strong> (DE help, battle participation; decided by R4)</span>
+              <span class="criteria-sub" id="sub-wed-cond">Chosen for <strong>Special Merits</strong> (DE help, battle participation; decided by R4)</span>
             </td>
             <td>
               <div class="slot-display vip-slot clickable-slot" id="slot-wed-vip">Driver's Choice</div>
-              <span class="criteria-sub"><strong>Driver's choice</strong> (Decided independently)</span>
+              <span class="criteria-sub" id="sub-wed-vip"><strong>Driver's choice</strong> (Decided independently)</span>
             </td>
           </tr>
 
@@ -1024,11 +1072,11 @@
             <td class="day-cell">Thursday</td>
             <td>
               <div class="slot-display conductor-slot" id="slot-thu-cond">--- STANDBY ---</div>
-              <span class="criteria-sub">Random selection from the <strong>Top 10 Donors</strong></span>
+              <span class="criteria-sub" id="sub-thu-cond">Random selection from the <strong>Top 10 Donors</strong></span>
             </td>
             <td>
               <div class="slot-display vip-slot" id="slot-thu-vip">--- STANDBY ---</div>
-              <span class="criteria-sub">Random selection from the <strong>remaining 9 donors</strong></span>
+              <span class="criteria-sub" id="sub-thu-vip">Random selection from the <strong>remaining 9 donors</strong></span>
             </td>
           </tr>
 
@@ -1037,11 +1085,11 @@
             <td class="day-cell">Friday</td>
             <td>
               <div class="slot-display conductor-slot" id="slot-fri-cond">--- STANDBY ---</div>
-              <span class="criteria-sub">Random selection from the <strong>entire alliance (excluding R4 &amp; R5)</strong></span>
+              <span class="criteria-sub" id="sub-fri-cond">Random selection from the <strong>entire alliance (excluding R4 &amp; R5)</strong></span>
             </td>
             <td>
               <div class="slot-display vip-slot clickable-slot" id="slot-fri-vip">Driver's Choice</div>
-              <span class="criteria-sub"><strong>Driver's choice</strong> (Decided independently)</span>
+              <span class="criteria-sub" id="sub-fri-vip"><strong>Driver's choice</strong> (Decided independently)</span>
             </td>
           </tr>
 
@@ -1049,12 +1097,12 @@
           <tr class="weekend-row-highlight">
             <td class="day-cell" style="color: #ffd4a8;">Saturday</td>
             <td>
-              <div class="slot-display conductor-slot" id="slot-sat-cond">R4 (Rotating)</div>
-              <span class="criteria-sub">Strict In-Order R4 Conductor Queue</span>
+              <div class="slot-display conductor-slot clickable-slot" id="slot-sat-cond">Weekend Honors</div>
+              <span class="criteria-sub" id="sub-sat-cond">Chosen for <strong>Weekend Honors</strong> (SvS, VS, etc. — decided by R4)</span>
             </td>
             <td>
-              <div class="slot-display vip-slot" id="slot-sat-vip">Mouse</div>
-              <span class="criteria-sub">Fixed Leadership Seat</span>
+              <div class="slot-display vip-slot clickable-slot" id="slot-sat-vip">Driver's Choice</div>
+              <span class="criteria-sub" id="sub-sat-vip"><strong>Driver's choice</strong> (Decided independently)</span>
             </td>
           </tr>
 
@@ -1062,14 +1110,12 @@
           <tr class="weekend-row-highlight">
             <td class="day-cell" style="color: #ffd4a8;">Sunday</td>
             <td>
-              <div class="slot-display conductor-slot" id="slot-sun-cond">Mouse</div>
-              <span class="criteria-sub" id="sub-sun-cond">Fixed Leadership Seat</span>
+              <div class="slot-display conductor-slot clickable-slot" id="slot-sun-cond">Weekend Honors</div>
+              <span class="criteria-sub" id="sub-sun-cond">Chosen for <strong>Weekend Honors</strong> (SvS, VS, etc. — decided by R4)</span>
             </td>
             <td>
-              <div id="wrapper-sun-vip">
-                <div class="slot-display vip-slot" id="slot-sun-vip">R4 (Rotating)</div>
-              </div>
-              <span class="criteria-sub" id="sub-sun-vip">Strict In-Order R4 VIP Queue</span>
+              <div class="slot-display vip-slot clickable-slot" id="slot-sun-vip">Driver's Choice</div>
+              <span class="criteria-sub" id="sub-sun-vip"><strong>Driver's choice</strong> (Decided independently)</span>
             </td>
           </tr>
           
@@ -1080,7 +1126,7 @@
     <!-- EXPORT STRIP (R4/5 ONLY) -->
     <div class="export-strip r45-only">
       <button class="btn-export" id="btn-export-game">
-        <span>✉</span> COPY FOR ALLIANCE ANNOUNCEMENT
+        <span>✉</span> COPY TRAIN #1 FOR ALLIANCE ANNOUNCEMENT
       </button>
     </div>
 
@@ -1088,7 +1134,7 @@
     <div class="deck-section r45-only-block" id="history-deck">
       <div class="schedule-section-title">
         <span>ᛟ SCHEDULE ARCHIVE (CONFIRMED DEPARTURES)</span>
-        <span id="log-counter" style="font-size: 10px; color: var(--steel-dim);">0 WEEKS LOGGED</span>
+        <span id="log-counter" style="font-size: 10px; color: var(--steel-dim);">0 SCHEDULES LOGGED</span>
       </div>
       <div class="history-feed" id="history-feed-display"></div>
     </div>
@@ -1153,11 +1199,22 @@
       r4: []
     };
 
-    let activeWeekType = "EVEN";
-    let stagedDraft = null;
+    // Active Train Tab ("TRAIN_1" | "TRAIN_2")
+    let activeTrain = "TRAIN_1";
+
+    // Live published schedules loaded from Firebase
+    let liveSchedules = {
+      train1: null,
+      train2: null
+    };
+
+    // Independent staging drafts per train
+    let stagedDrafts = {
+      train1: null,
+      train2: null
+    };
 
     let r4CondIndex = 0;
-    let r4VipIndex = 0;
     let scheduleHistory = [];
 
     // Persistent login across browser tabs & hard refreshes
@@ -1168,19 +1225,13 @@
     function cleanPlayerName(name) {
       if (!name) return "";
       return name
-        // Strip Norse/elder runic symbols (ᛟ)
         .replace(/[\u16A0-\u16FF]/g, "")
-        // Strip uppercase superscript (ᴳᴿᴹᴹ) & lowercase superscript (ᵍʳᵐᵐ)
         .replace(/ᴳᴿᴹᴹ/gi, "")
         .replace(/ᵍʳᵐᵐ/gi, "")
-        // Strip small-caps tag (ɢʀᴍᴍ)
         .replace(/ɢʀᴍᴍ/gi, "")
-        // Strip bracketed variants and standalone words
         .replace(/\[\s*grmm\s*\]/gi, "")
         .replace(/\bgrmm\b/gi, "")
-        // Normalize unicode accents/diacritics: converts 'ó' to 'o', 'é' to 'e', etc.
         .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-        // Normalize unusual unicode spaces into standard single space
         .replace(/[\u00A0\u1680\u180E\u2000-\u200B\u202F\u205F\u3000\uFEFF]/g, " ")
         .replace(/\s+/g, " ")
         .trim();
@@ -1218,7 +1269,6 @@
     };
 
     async function fetchTop15FromGoogleSheet() {
-      // Direct CSV export link for sheet gid=0 (Tracker)
       const csvUrl = "https://docs.google.com/spreadsheets/d/1-ClSjz_eAU9WH-ll-h-kI8DQ7XBcLK9IU9bAujqUN2s/export?format=csv&gid=0";
 
       try {
@@ -1227,22 +1277,18 @@
         const text = await response.text();
         const lines = text.split(/\r?\n/);
 
-        // Column C is Index 2 (A=0, B=1, C=2)
-        // Column J is Index 9 (A=0 ... J=9)
         const candidates = [];
 
-        // Scan member rows (skipping header rows)
         for (let i = 5; i < lines.length; i++) {
           if (!lines[i]) continue;
           const row = parseCSVLine(lines[i]);
-          if (row.length <= 9) continue; // 9 for Column J, 40 for Column AO
+          if (row.length <= 9) continue;
 
-          const rawName = row[2] || ""; // 2 for Column C, 33 for Column AH
-          const rawScore = row[9] || ""; // 9 for Column J, 40 for Column AO
+          const rawName = row[2] || "";
+          const rawScore = row[9] || "";
 
           const cleanedName = cleanPlayerName(rawName);
 
-          // Exclude blank or non-player summary lines
           if (
             !cleanedName || 
             cleanedName.length < 2 || 
@@ -1252,11 +1298,9 @@
             continue;
           }
 
-          // Strip any trailing '*' and parse numeric score
           const numericScore = parseFloat(rawScore.replace("*", "").replace(/,/g, "")) || 0;
 
           if (numericScore > 0) {
-            // Check alias first (e.g. switchoo -> switch), otherwise fallback to cleanedName
             const key = cleanPlayerName(cleanedName).toLowerCase().trim();
             const lookupName = (KNOWN_ALIASES[key] || key).toLowerCase().trim();
 
@@ -1264,7 +1308,6 @@
               member => cleanPlayerName(member).toLowerCase().trim() === lookupName
             );
 
-            // Use the website's exact casing if matched, otherwise keep cleanedName
             candidates.push({
               name: matchedRosterName || cleanedName,
               score: numericScore
@@ -1272,14 +1315,10 @@
           }
         }
 
-        // Sort descending by highest score
         candidates.sort((a, b) => b.score - a.score);
-
-        // Pick top 15
         const top15 = candidates.slice(0, 15).map(c => c.name);
 
         if (top15.length >= 5) {
-          console.log("Successfully imported Top 15 VS candidates from Google Sheet:", top15);
           return top15;
         }
       } catch (err) {
@@ -1298,41 +1337,32 @@
         const lines = text.split(/\r?\n/);
 
         const qualifiedPlayers = [];
-
-        // Safety boundary: Needs to reach at least Column AB/BF
-        const REQUIRED_BOUNDARY = 27; // 27 for Column AB, 57 for Column BF
+        const REQUIRED_BOUNDARY = 27;
 
         for (let i = 5; i < lines.length; i++) {
           if (!lines[i]) continue;
           const row = parseCSVLine(lines[i]);
           if (row.length <= REQUIRED_BOUNDARY) continue;
 
-          const rawName = row[2] || ""; // 2 for Column C, 33 for Column AH
+          const rawName = row[2] || "";
           const cleanedName = cleanPlayerName(rawName);
 
           if (!cleanedName || cleanedName.toLowerCase().includes("calibration") || cleanedName.toLowerCase().includes("total")) {
             continue;
           }
 
-          // Team A: Column Y (status) & Column Z (no-show check)
-          const teamA_Status = (row[24] || "").trim().toUpperCase(); // 24 for Column Y, 54 for Column BC
-          const teamA_Value  = (row[25] || "").trim().toUpperCase(); // 25 for Column Z, 55 for Column BD
+          const teamA_Status = (row[24] || "").trim().toUpperCase();
+          const teamA_Value  = (row[25] || "").trim().toUpperCase();
+          const teamB_Status = (row[26] || "").trim().toUpperCase();
+          const teamB_Value  = (row[27] || "").trim().toUpperCase();
 
-          // Team B: Column AA (status) & Column AB (no-show check)
-          const teamB_Status = (row[26] || "").trim().toUpperCase(); // 26 for Column AA, 56 for Column BE
-          const teamB_Value  = (row[27] || "").trim().toUpperCase(); // 27 for Column AB, 57 for Column BF
-
-          // Excluded if marked as 'X' or if it includes 'NOTIFIED'
           const isNoShowA = teamA_Value === "X" || teamA_Value.includes("NOTIFIED");
           const isNoShowB = teamB_Value === "X" || teamB_Value.includes("NOTIFIED");
 
-          // Must be 'R' or 'S', and must not be marked as no-show/notified
           const validTeamA = (teamA_Status === "R" || teamA_Status === "S") && !isNoShowA;
           const validTeamB = (teamB_Status === "R" || teamB_Status === "S") && !isNoShowB;
 
-          // Qualified if valid in either team
           if (validTeamA || validTeamB) {
-            // Check if there is an alias (e.g., switchoo -> switch), otherwise use cleanedName
             const lookupName = (KNOWN_ALIASES[cleanedName.toLowerCase().trim()] || cleanedName).toLowerCase().trim();
 
             const matchedRosterName = ALLIANCE_ROSTER.find(
@@ -1348,7 +1378,6 @@
         }
 
         if (qualifiedPlayers.length > 0) {
-          console.log("Successfully fetched DS Pool:", qualifiedPlayers);
           return qualifiedPlayers;
         }
       } catch (err) {
@@ -1367,8 +1396,9 @@
         const r5El = doc.querySelector(".r5-name");
         if (r5El) R5_LEADER = r5El.innerText.trim();
 
-        // 1. Fixed R4 Rotation Sequence (excluding Mouse)
+        // 1. Fixed R4 Rotation Sequence (including Mouse)
         const PREFERRED_R4_ORDER = [
+          "Mouse",
           "Kristy",
           "Yuki",
           "BurnieMac",
@@ -1381,10 +1411,13 @@
           "Jedi"
         ];
 
-        // 2. Read live cards from index.html (excluding R5)
-        const liveR4Cards = Array.from(doc.querySelectorAll(".r4-grid .r4-card"))
-          .map(card => card.innerText.trim())
-          .filter(name => name.length > 0 && name !== R5_LEADER);
+        // 2. Read live R4 cards from index.html AND include R5_LEADER (Mouse)
+        const liveR4Cards = [
+          R5_LEADER,
+          ...Array.from(doc.querySelectorAll(".r4-grid .r4-card"))
+            .map(card => card.innerText.trim())
+            .filter(name => name.length > 0)
+        ];
 
         // 3. Keep sequence, drop removed officers, append new recruits to tail
         const activeOrdered = PREFERRED_R4_ORDER.filter(name => liveR4Cards.includes(name));
@@ -1396,15 +1429,13 @@
           .map(div => div.innerText.trim())
           .filter(name => name.length > 0);
 
-        ALLIANCE_ROSTER = [R5_LEADER, ...R4_ROSTER, ...memberNames];
+        ALLIANCE_ROSTER = [...R4_ROSTER, ...memberNames];
 
         poolsData.r4 = [...R4_ROSTER];
 
-        // --- FETCH TOP 15 VS FROM GOOGLE SHEET (COLUMNS C & J) ---
         const sheetVS = await fetchTop15FromGoogleSheet();
         poolsData.vs = (sheetVS && sheetVS.length > 0) ? sheetVS : ALLIANCE_ROSTER.slice(1, 16);
 
-        // --- FETCH DS PLAYERS FROM GOOGLE SHEET (COLUMNS Y, Z, AA, AB) ---
         const sheetDS = await fetchDSFromGoogleSheet();
         poolsData.ds = (sheetDS && sheetDS.length > 0) ? sheetDS : ALLIANCE_ROSTER.slice(5, 25);
 
@@ -1421,28 +1452,24 @@
       onValue(ref(db, "alliance_train/active_schedule"), (snapshot) => {
         const data = snapshot.val();
         if (data) {
-          activeWeekType = data.weekType || "EVEN";
-          setWeekType(activeWeekType);
-          renderScheduleToDOM(data);
-          const stateLabel = document.getElementById("label-schedule-state");
-          if (stateLabel) {
-            stateLabel.innerText = `OFFICIAL LINEUP (${data.timestamp || 'ACTIVE'})`;
-            stateLabel.style.color = "var(--success-green)";
+          // Backward compatible: if legacy single-train object exists at root, map it to train1
+          if (data.train1 || data.train2) {
+            liveSchedules.train1 = data.train1 || null;
+            liveSchedules.train2 = data.train2 || null;
+          } else if (data.monday) {
+            liveSchedules.train1 = data;
           }
         } else {
-          const stateLabel = document.getElementById("label-schedule-state");
-          if (stateLabel) {
-            stateLabel.innerText = "NO ACTIVE LINEUP LOGGED";
-            stateLabel.style.color = "var(--steel-dim)";
-          }
+          liveSchedules.train1 = null;
+          liveSchedules.train2 = null;
         }
+        renderActiveTrainView();
       });
 
       onValue(ref(db, "alliance_train/rotation_indexes"), (snapshot) => {
         const data = snapshot.val();
         if (data) {
           r4CondIndex = data.condIdx || 0;
-          r4VipIndex = data.vipIdx || 0;
         }
       });
 
@@ -1459,32 +1486,228 @@
       });
     }
 
-    function renderScheduleToDOM(item) {
-      if (!item || !item.monday) return;
-      document.getElementById("slot-mon-cond").innerText = item.monday.cond || "---";
-      document.getElementById("slot-mon-vip").innerText = item.monday.vip || "---";
-      document.getElementById("slot-tue-cond").innerText = item.tuesday.cond || "---";
-      document.getElementById("slot-tue-vip").innerText = item.tuesday.vip || "---";
+    // 4. TRAIN SWITCHER & TABLE RENDERER
+    function setActiveTrain(trainKey) {
+      // Save any manual edits currently on screen before switching tabs
+      snapshotCurrentManualSlots();
+      activeTrain = trainKey;
 
-      document.getElementById("slot-wed-cond").innerText = (item.wednesday && item.wednesday.cond) ? item.wednesday.cond : "Merited Member";
-      document.getElementById("slot-wed-vip").innerText = (item.wednesday && item.wednesday.vip) ? item.wednesday.vip : "Driver's Choice";
+      document.getElementById("btn-train-1").classList.toggle("active", trainKey === "TRAIN_1");
+      document.getElementById("btn-train-2").classList.toggle("active", trainKey === "TRAIN_2");
 
-      document.getElementById("slot-thu-cond").innerText = item.thursday.cond || "---";
-      document.getElementById("slot-thu-vip").innerText = item.thursday.vip || "---";
-      document.getElementById("slot-fri-cond").innerText = item.friday.cond || "---";
-      document.getElementById("slot-fri-vip").innerText = (item.friday && item.friday.vip) ? item.friday.vip : "Driver's Choice";
+      const genBtn = document.getElementById("btn-generate-draft");
+      const exportBtn = document.getElementById("btn-export-game");
+      const tableHeading = document.getElementById("label-table-heading");
 
-      document.getElementById("slot-sat-cond").innerText = item.saturday.cond || "---";
-      document.getElementById("slot-sat-vip").innerText = item.saturday.vip || "---";
-      document.getElementById("slot-sun-cond").innerText = item.sunday.cond || "---";
+      if (trainKey === "TRAIN_1") {
+        if (genBtn) genBtn.innerHTML = "🎲 GENERATE TRAIN #1 DRAFT";
+        if (exportBtn) exportBtn.innerHTML = "<span>✉</span> COPY TRAIN #1 FOR ALLIANCE ANNOUNCEMENT";
+        if (tableHeading) tableHeading.innerText = "📅 TRAIN #1 — 7-DAY LINEUP (MONDAY – SUNDAY)";
+      } else {
+        if (genBtn) genBtn.innerHTML = "🎲 GENERATE TRAIN #2 DRAFT";
+        if (exportBtn) exportBtn.innerHTML = "<span>✉</span> COPY TRAIN #2 FOR ALLIANCE ANNOUNCEMENT";
+        if (tableHeading) tableHeading.innerText = "📅 TRAIN #2 — 7-DAY LINEUP (MONDAY – SUNDAY)";
+      }
 
-      const slotSun = document.getElementById("slot-sun-vip");
-      if (slotSun) {
-        slotSun.innerText = item.sunday.vip || (activeWeekType === "EVEN" ? "R4 (Rotating)" : "Driver's Choice");
+      renderCriteriaLabels();
+      renderActiveTrainView();
+    }
+
+    function snapshotCurrentManualSlots() {
+      const draft = activeTrain === "TRAIN_1" ? stagedDrafts.train1 : stagedDrafts.train2;
+      if (!draft) return;
+
+      if (activeTrain === "TRAIN_1") {
+        draft.wednesday = {
+          cond: document.getElementById("slot-wed-cond").innerText.trim(),
+          vip: document.getElementById("slot-wed-vip").innerText.trim()
+        };
+        draft.friday.vip = document.getElementById("slot-fri-vip").innerText.trim();
+      } else {
+        draft.monday.vip = document.getElementById("slot-mon-vip").innerText.trim();
+        draft.tuesday.vip = document.getElementById("slot-tue-vip").innerText.trim();
+        draft.wednesday.vip = document.getElementById("slot-wed-vip").innerText.trim();
+        draft.thursday.vip = document.getElementById("slot-thu-vip").innerText.trim();
+        draft.friday.vip = document.getElementById("slot-fri-vip").innerText.trim();
+      }
+
+      draft.saturday = {
+        cond: document.getElementById("slot-sat-cond").innerText.trim(),
+        vip: document.getElementById("slot-sat-vip").innerText.trim()
+      };
+      draft.sunday = {
+        cond: document.getElementById("slot-sun-cond").innerText.trim(),
+        vip: document.getElementById("slot-sun-vip").innerText.trim()
+      };
+    }
+
+    function renderCriteriaLabels() {
+      const setEditable = (slotId, editable) => {
+        const el = document.getElementById(slotId);
+        if (!el) return;
+        el.classList.toggle("clickable-slot", editable);
+      };
+
+      if (activeTrain === "TRAIN_1") {
+        document.getElementById("sub-mon-cond").innerHTML = "Random selection from the <strong>Top 15 in VS</strong>";
+        document.getElementById("sub-mon-vip").innerHTML = "Random selection from the <strong>remaining 14</strong>";
+        document.getElementById("sub-tue-cond").innerHTML = "Random selection from <strong>last week's DS players</strong>";
+        document.getElementById("sub-tue-vip").innerHTML = "Random selection from <strong>all remaining DS players</strong>";
+        document.getElementById("sub-wed-cond").innerHTML = "Chosen for <strong>Special Merits</strong> (DE help, battle participation; decided by R4)";
+        document.getElementById("sub-wed-vip").innerHTML = "<strong>Driver's choice</strong> (Decided independently)";
+        document.getElementById("sub-thu-cond").innerHTML = "Random selection from the <strong>Top 10 Donors</strong>";
+        document.getElementById("sub-thu-vip").innerHTML = "Random selection from the <strong>remaining 9 donors</strong>";
+        document.getElementById("sub-fri-cond").innerHTML = "Random selection from the <strong>entire alliance (excluding R4 &amp; R5)</strong>";
+        document.getElementById("sub-fri-vip").innerHTML = "<strong>Driver's choice</strong> (Decided independently)";
+
+        setEditable("slot-mon-vip", false);
+        setEditable("slot-tue-vip", false);
+        setEditable("slot-wed-cond", true);
+        setEditable("slot-wed-vip", true);
+        setEditable("slot-thu-vip", false);
+        setEditable("slot-fri-vip", true);
+      } else {
+        document.getElementById("sub-mon-cond").innerHTML = "Strict In-Order <strong>R4 Rotation</strong> Queue";
+        document.getElementById("sub-mon-vip").innerHTML = "<strong>Driver's choice</strong> (Decided independently)";
+        document.getElementById("sub-tue-cond").innerHTML = "Strict In-Order <strong>R4 Rotation</strong> Queue";
+        document.getElementById("sub-tue-vip").innerHTML = "<strong>Driver's choice</strong> (Decided independently)";
+        document.getElementById("sub-wed-cond").innerHTML = "Strict In-Order <strong>R4 Rotation</strong> Queue";
+        document.getElementById("sub-wed-vip").innerHTML = "<strong>Driver's choice</strong> (Decided independently)";
+        document.getElementById("sub-thu-cond").innerHTML = "Strict In-Order <strong>R4 Rotation</strong> Queue";
+        document.getElementById("sub-thu-vip").innerHTML = "<strong>Driver's choice</strong> (Decided independently)";
+        document.getElementById("sub-fri-cond").innerHTML = "Strict In-Order <strong>R4 Rotation</strong> Queue";
+        document.getElementById("sub-fri-vip").innerHTML = "<strong>Driver's choice</strong> (Decided independently)";
+
+        setEditable("slot-mon-vip", true);
+        setEditable("slot-tue-vip", true);
+        setEditable("slot-wed-cond", false);
+        setEditable("slot-wed-vip", true);
+        setEditable("slot-thu-vip", true);
+        setEditable("slot-fri-vip", true);
+      }
+
+      // Saturday & Sunday are identical across both trains
+      document.getElementById("sub-sat-cond").innerHTML = "Chosen for <strong>Weekend Honors</strong> (SvS, VS, etc. — decided by R4)";
+      document.getElementById("sub-sat-vip").innerHTML = "<strong>Driver's choice</strong> (Decided independently)";
+      document.getElementById("sub-sun-cond").innerHTML = "Chosen for <strong>Weekend Honors</strong> (SvS, VS, etc. — decided by R4)";
+      document.getElementById("sub-sun-vip").innerHTML = "<strong>Driver's choice</strong> (Decided independently)";
+
+      setEditable("slot-sat-cond", true);
+      setEditable("slot-sat-vip", true);
+      setEditable("slot-sun-cond", true);
+      setEditable("slot-sun-vip", true);
+    }
+
+    function renderActiveTrainView() {
+      const isT1 = activeTrain === "TRAIN_1";
+      const draft = isT1 ? stagedDrafts.train1 : stagedDrafts.train2;
+      const published = isT1 ? liveSchedules.train1 : liveSchedules.train2;
+      const trainLabel = isT1 ? "TRAIN #1" : "TRAIN #2";
+
+      // Update draft indicator dots on tabs
+      document.getElementById("dot-draft-1").style.display = stagedDrafts.train1 ? "inline-block" : "none";
+      document.getElementById("dot-draft-2").style.display = stagedDrafts.train2 ? "inline-block" : "none";
+
+      // Update staging banner for currently viewed train
+      const banner = document.getElementById("staging-banner");
+      const bannerText = document.getElementById("staging-banner-text");
+      const publishBtn = document.getElementById("btn-confirm-publish");
+      const stateLabel = document.getElementById("label-schedule-state");
+
+      if (draft && isR45) {
+        banner.classList.add("active");
+        bannerText.innerHTML = `ᛟ <strong>${trainLabel} DRAFT GENERATED:</strong> Review assignments and select manual roster picks. Tap <strong>CONFIRM &amp; PUBLISH ${trainLabel}</strong> to log officially.`;
+        publishBtn.innerText = `ᛟ CONFIRM & PUBLISH ${trainLabel} ᛟ`;
+        renderScheduleToDOM(draft);
+        if (stateLabel) {
+          stateLabel.innerText = `${trainLabel} DRAFT IN STAGING (NOT COMMITTED)`;
+          stateLabel.style.color = "var(--fire-light)";
+        }
+      } else {
+        banner.classList.remove("active");
+        if (published) {
+          renderScheduleToDOM(published);
+          if (stateLabel) {
+            stateLabel.innerText = `OFFICIAL ${trainLabel} LINEUP (${published.timestamp || "ACTIVE"})`;
+            stateLabel.style.color = "var(--success-green)";
+          }
+        } else {
+          renderEmptyDefaults();
+          if (stateLabel) {
+            stateLabel.innerText = `NO ACTIVE ${trainLabel} LINEUP LOGGED`;
+            stateLabel.style.color = "var(--steel-dim)";
+          }
+        }
       }
     }
 
-    // 4. AUTH & SECURITY
+    function renderEmptyDefaults() {
+      if (activeTrain === "TRAIN_1") {
+        document.getElementById("slot-mon-cond").innerText = "--- STANDBY ---";
+        document.getElementById("slot-mon-vip").innerText = "--- STANDBY ---";
+        document.getElementById("slot-tue-cond").innerText = "--- STANDBY ---";
+        document.getElementById("slot-tue-vip").innerText = "--- STANDBY ---";
+        document.getElementById("slot-wed-cond").innerText = "Merited Member";
+        document.getElementById("slot-wed-vip").innerText = "Driver's Choice";
+        document.getElementById("slot-thu-cond").innerText = "--- STANDBY ---";
+        document.getElementById("slot-thu-vip").innerText = "--- STANDBY ---";
+        document.getElementById("slot-fri-cond").innerText = "--- STANDBY ---";
+        document.getElementById("slot-fri-vip").innerText = "Driver's Choice";
+      } else {
+        document.getElementById("slot-mon-cond").innerText = "R4 (Rotating)";
+        document.getElementById("slot-mon-vip").innerText = "Driver's Choice";
+        document.getElementById("slot-tue-cond").innerText = "R4 (Rotating)";
+        document.getElementById("slot-tue-vip").innerText = "Driver's Choice";
+        document.getElementById("slot-wed-cond").innerText = "R4 (Rotating)";
+        document.getElementById("slot-wed-vip").innerText = "Driver's Choice";
+        document.getElementById("slot-thu-cond").innerText = "R4 (Rotating)";
+        document.getElementById("slot-thu-vip").innerText = "Driver's Choice";
+        document.getElementById("slot-fri-cond").innerText = "R4 (Rotating)";
+        document.getElementById("slot-fri-vip").innerText = "Driver's Choice";
+      }
+      document.getElementById("slot-sat-cond").innerText = "Weekend Honors";
+      document.getElementById("slot-sat-vip").innerText = "Driver's Choice";
+      document.getElementById("slot-sun-cond").innerText = "Weekend Honors";
+      document.getElementById("slot-sun-vip").innerText = "Driver's Choice";
+    }
+
+    function renderScheduleToDOM(item) {
+      if (!item || !item.monday) return;
+      document.getElementById("slot-mon-cond").innerText = item.monday.cond || "---";
+      document.getElementById("slot-mon-vip").innerText = item.monday.vip || (activeTrain === "TRAIN_2" ? "Driver's Choice" : "---");
+      document.getElementById("slot-tue-cond").innerText = item.tuesday.cond || "---";
+      document.getElementById("slot-tue-vip").innerText = item.tuesday.vip || (activeTrain === "TRAIN_2" ? "Driver's Choice" : "---");
+
+      document.getElementById("slot-wed-cond").innerText = (item.wednesday && item.wednesday.cond)
+        ? item.wednesday.cond
+        : (activeTrain === "TRAIN_1" ? "Merited Member" : "---");
+      document.getElementById("slot-wed-vip").innerText = (item.wednesday && item.wednesday.vip)
+        ? item.wednesday.vip
+        : "Driver's Choice";
+
+      document.getElementById("slot-thu-cond").innerText = item.thursday.cond || "---";
+      document.getElementById("slot-thu-vip").innerText = item.thursday.vip || (activeTrain === "TRAIN_2" ? "Driver's Choice" : "---");
+      document.getElementById("slot-fri-cond").innerText = item.friday.cond || "---";
+      document.getElementById("slot-fri-vip").innerText = (item.friday && item.friday.vip)
+        ? item.friday.vip
+        : "Driver's Choice";
+
+      document.getElementById("slot-sat-cond").innerText = (item.saturday && item.saturday.cond)
+        ? item.saturday.cond
+        : "Weekend Honors";
+      document.getElementById("slot-sat-vip").innerText = (item.saturday && item.saturday.vip)
+        ? item.saturday.vip
+        : "Driver's Choice";
+
+      document.getElementById("slot-sun-cond").innerText = (item.sunday && item.sunday.cond)
+        ? item.sunday.cond
+        : "Weekend Honors";
+      document.getElementById("slot-sun-vip").innerText = (item.sunday && item.sunday.vip)
+        ? item.sunday.vip
+        : "Driver's Choice";
+    }
+
+    // 5. AUTH & SECURITY
     function updateAuthUI() {
       const authBtn = document.getElementById("auth-btn");
       const badge = document.getElementById("role-status-badge");
@@ -1508,6 +1731,7 @@
         badge.style.color = "var(--steel-dim)";
         badge.style.borderColor = "rgba(160, 190, 210, 0.2)";
       }
+      renderActiveTrainView();
       renderHistory();
     }
 
@@ -1549,31 +1773,6 @@
       document.getElementById("count-r4").innerText = poolsData.r4.length;
     }
 
-    function setWeekType(type) {
-      activeWeekType = type;
-      document.getElementById("btn-even").classList.toggle("active", type === "EVEN");
-      document.getElementById("btn-odd").classList.toggle("active", type === "ODD");
-      renderWeekendSlots();
-    }
-
-    function renderWeekendSlots() {
-      const sunVipWrapper = document.getElementById("wrapper-sun-vip");
-      const subSunCond = document.getElementById("sub-sun-cond");
-      const subSunVip = document.getElementById("sub-sun-vip");
-
-      if (activeWeekType === "EVEN") {
-        document.getElementById("slot-sun-cond").innerText = R5_LEADER;
-        subSunCond.innerText = "Fixed Leadership Seat";
-        sunVipWrapper.innerHTML = `<div class="slot-display vip-slot" id="slot-sun-vip">R4 (Rotating)</div>`;
-        subSunVip.innerText = "Strict In-Order R4 VIP Queue";
-      } else {
-        document.getElementById("slot-sun-cond").innerText = "R4 (Rotating)";
-        subSunCond.innerText = "Strict In-Order R4 Conductor Queue";
-        sunVipWrapper.innerHTML = `<div class="slot-display vip-slot clickable-slot" id="slot-sun-vip">Driver's Choice</div>`;
-        subSunVip.innerText = "Driver's choice (Decided independently)";
-      }
-    }
-
     // MODAL HANDLERS
     function openPoolPicker(poolKey) {
       if (!isR45) return;
@@ -1609,10 +1808,9 @@
     }
 
     function getDefaultSlotLabel(slotId) {
-      if (slotId === "slot-wed-cond") return "Merited Member";
-      if (slotId === "slot-wed-vip") return "Driver's Choice";
-      if (slotId === "slot-fri-vip") return "Driver's Choice";
-      if (slotId === "slot-sun-vip" && activeWeekType === "ODD") return "Driver's Choice";
+      if (slotId === "slot-wed-cond" && activeTrain === "TRAIN_1") return "Merited Member";
+      if (slotId === "slot-sat-cond" || slotId === "slot-sun-cond") return "Weekend Honors";
+      if (slotId.endsWith("-vip")) return "Driver's Choice";
       return "--- STANDBY ---";
     }
 
@@ -1629,6 +1827,7 @@
         resetRow.addEventListener("click", () => {
           const targetEl = document.getElementById(activeSingleSlotTarget);
           if (targetEl) targetEl.innerText = defaultText;
+          snapshotCurrentManualSlots();
           closePoolModal();
         });
         container.appendChild(resetRow);
@@ -1691,6 +1890,7 @@
       if (activeSingleSlotTarget) {
         const targetEl = document.getElementById(activeSingleSlotTarget);
         if (targetEl) targetEl.innerText = name;
+        snapshotCurrentManualSlots();
       }
       closePoolModal();
     }
@@ -1716,17 +1916,22 @@
       return poolsData.r4[idx];
     }
 
-    function peekNextR4Vip(offset = 0) {
-      if (poolsData.r4.length === 0) return "R4";
-      const idx = (r4VipIndex + offset) % poolsData.r4.length;
-      return poolsData.r4[idx];
-    }
-
-    // 5. GENERATE DRAFT SCHEDULE
+    // 6. SEPARATE DRAFT GENERATOR PER TRAIN
     function generateDraftSchedule() {
       if (!isR45) return;
+
+      if (activeTrain === "TRAIN_1") {
+        generateTrain1Draft();
+      } else {
+        generateTrain2Draft();
+      }
+      renderActiveTrainView();
+    }
+
+    function generateTrain1Draft() {
       const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
-      const lastWeek = scheduleHistory.length > 0 ? scheduleHistory[0] : null;
+      // Find last confirmed Train #1 entry to avoid repeating the same day picks
+      const lastTrain1 = scheduleHistory.find(h => (h.trainNum || 1) === 1) || null;
 
       const drawEligible = (candidates, disallowedList = []) => {
         const shuffled = shuffle(candidates);
@@ -1738,132 +1943,115 @@
         return shuffled[0] || "---";
       };
 
-      const monBanned = lastWeek && lastWeek.monday ? [lastWeek.monday.cond, lastWeek.monday.vip] : [];
+      const monBanned = lastTrain1 && lastTrain1.monday ? [lastTrain1.monday.cond, lastTrain1.monday.vip] : [];
       const vsPool = [...poolsData.vs];
       const monCond = drawEligible(vsPool, monBanned);
       const remainingVS = vsPool.filter(n => n !== monCond);
       const monVip = drawEligible(remainingVS, monBanned);
 
-      const tueBanned = lastWeek && lastWeek.tuesday ? [lastWeek.tuesday.cond, lastWeek.tuesday.vip] : [];
+      const tueBanned = lastTrain1 && lastTrain1.tuesday ? [lastTrain1.tuesday.cond, lastTrain1.tuesday.vip] : [];
       const dsPool = [...poolsData.ds];
       const tueCond = drawEligible(dsPool, tueBanned);
       const remainingDS = dsPool.filter(n => n !== tueCond);
       const tueVip = drawEligible(remainingDS, tueBanned);
 
-      const thuBanned = lastWeek && lastWeek.thursday ? [lastWeek.thursday.cond, lastWeek.thursday.vip] : [];
+      const thuBanned = lastTrain1 && lastTrain1.thursday ? [lastTrain1.thursday.cond, lastTrain1.thursday.vip] : [];
       const donorsPool = [...poolsData.donors];
       const thuCond = drawEligible(donorsPool, thuBanned);
       const remainingDonors = donorsPool.filter(n => n !== thuCond);
       const thuVip = drawEligible(remainingDonors, thuBanned);
 
-      const friBanned = lastWeek && lastWeek.friday ? [lastWeek.friday.cond] : [];
+      const friBanned = lastTrain1 && lastTrain1.friday ? [lastTrain1.friday.cond] : [];
       const friPool = ALLIANCE_ROSTER.filter(n => !poolsData.r4.includes(n) && n !== R5_LEADER);
       const friCond = drawEligible(friPool, friBanned);
 
-      let satCondVal = peekNextR4Cond(0);
-      let satVipVal = R5_LEADER;
-      let sunCondVal = "";
-      let sunVipVal = "";
-
-      if (activeWeekType === "EVEN") {
-        sunCondVal = R5_LEADER;
-        sunVipVal = peekNextR4Vip(0);
-      } else {
-        sunCondVal = peekNextR4Cond(1);
-        sunVipVal = "Driver's Choice";
-      }
-
-      // Auto-reset manual slots on every new draft generation
-      document.getElementById("slot-wed-cond").innerText = "Merited Member";
-      document.getElementById("slot-wed-vip").innerText = "Driver's Choice";
-      document.getElementById("slot-fri-vip").innerText = "Driver's Choice";
-      if (activeWeekType === "ODD") {
-        document.getElementById("slot-sun-vip").innerText = "Driver's Choice";
-      }
-
-      document.getElementById("slot-mon-cond").innerText = monCond;
-      document.getElementById("slot-mon-vip").innerText = monVip;
-      document.getElementById("slot-tue-cond").innerText = tueCond;
-      document.getElementById("slot-tue-vip").innerText = tueVip;
-      document.getElementById("slot-thu-cond").innerText = thuCond;
-      document.getElementById("slot-thu-vip").innerText = thuVip;
-      document.getElementById("slot-fri-cond").innerText = friCond;
-      document.getElementById("slot-sat-cond").innerText = satCondVal;
-      document.getElementById("slot-sat-vip").innerText = satVipVal;
-      document.getElementById("slot-sun-cond").innerText = sunCondVal;
-
-      const slotSun = document.getElementById("slot-sun-vip");
-      if (slotSun && activeWeekType === "EVEN") slotSun.innerText = sunVipVal;
-
-      stagedDraft = {
-        weekType: activeWeekType,
+      stagedDrafts.train1 = {
+        trainNum: 1,
         monday: { cond: monCond, vip: monVip },
         tuesday: { cond: tueCond, vip: tueVip },
+        wednesday: { cond: "Merited Member", vip: "Driver's Choice" },
         thursday: { cond: thuCond, vip: thuVip },
-        friday: { cond: friCond },
-        saturday: { cond: satCondVal, vip: satVipVal },
-        sunday: { cond: sunCondVal, vip: sunVipVal }
+        friday: { cond: friCond, vip: "Driver's Choice" },
+        saturday: { cond: "Weekend Honors", vip: "Driver's Choice" },
+        sunday: { cond: "Weekend Honors", vip: "Driver's Choice" }
       };
-
-      document.getElementById("staging-banner").classList.add("active");
-      const stateLabel = document.getElementById("label-schedule-state");
-      if (stateLabel) {
-        stateLabel.innerText = "DRAFT IN STAGING (NOT COMMITTED)";
-        stateLabel.style.color = "var(--fire-light)";
-      }
     }
 
-    // 6. CONFIRM & PUBLISH TO FIREBASE
-    async function confirmWeeklySchedule() {
-      if (!isR45 || !stagedDraft) return;
+    function generateTrain2Draft() {
+      // Strict in-order R4 Rotation Monday–Friday + Driver's Choice VIPs
+      stagedDrafts.train2 = {
+        trainNum: 2,
+        monday: { cond: peekNextR4Cond(0), vip: "Driver's Choice" },
+        tuesday: { cond: peekNextR4Cond(1), vip: "Driver's Choice" },
+        wednesday: { cond: peekNextR4Cond(2), vip: "Driver's Choice" },
+        thursday: { cond: peekNextR4Cond(3), vip: "Driver's Choice" },
+        friday: { cond: peekNextR4Cond(4), vip: "Driver's Choice" },
+        saturday: { cond: "Weekend Honors", vip: "Driver's Choice" },
+        sunday: { cond: "Weekend Honors", vip: "Driver's Choice" }
+      };
+    }
 
-      const wedCondVal = document.getElementById("slot-wed-cond").innerText.trim();
-      const wedVipVal = document.getElementById("slot-wed-vip").innerText.trim();
-      const friVipVal = document.getElementById("slot-fri-vip").innerText.trim();
-      const sunVipVal = document.getElementById("slot-sun-vip") ? document.getElementById("slot-sun-vip").innerText.trim() : "Driver's Choice";
+    // 7. CONFIRM & PUBLISH TO FIREBASE (PER TRAIN)
+    async function confirmWeeklySchedule() {
+      if (!isR45) return;
+      const isT1 = activeTrain === "TRAIN_1";
+      const currentDraft = isT1 ? stagedDrafts.train1 : stagedDrafts.train2;
+      if (!currentDraft) return;
+
+      snapshotCurrentManualSlots();
 
       const now = new Date();
-      const timeStr = now.toLocaleDateString() + ' ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const timeStr = now.toLocaleDateString() + " " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const trainNum = isT1 ? 1 : 2;
+      const trainLabel = isT1 ? "TRAIN #1" : "TRAIN #2";
 
       const confirmedWeek = {
         id: Date.now(),
         timestamp: timeStr,
-        weekType: activeWeekType,
-        monday: stagedDraft.monday,
-        tuesday: stagedDraft.tuesday,
-        wednesday: { cond: wedCondVal, vip: wedVipVal },
-        thursday: stagedDraft.thursday,
-        friday: { cond: stagedDraft.friday.cond, vip: friVipVal },
-        saturday: stagedDraft.saturday,
-        sunday: { cond: stagedDraft.sunday.cond, vip: sunVipVal },
-        savedCondIdx: r4CondIndex,
-        savedVipIdx: r4VipIndex
+        trainNum: trainNum,
+        monday: { ...currentDraft.monday },
+        tuesday: { ...currentDraft.tuesday },
+        wednesday: { ...currentDraft.wednesday },
+        thursday: { ...currentDraft.thursday },
+        friday: { ...currentDraft.friday },
+        saturday: { ...currentDraft.saturday },
+        sunday: { ...currentDraft.sunday }
       };
 
-      if (activeWeekType === "EVEN") {
-        r4CondIndex = (r4CondIndex + 1) % poolsData.r4.length;
-        r4VipIndex = (r4VipIndex + 1) % poolsData.r4.length;
-      } else {
-        r4CondIndex = (r4CondIndex + 2) % poolsData.r4.length;
+      if (!isT1) {
+        confirmedWeek.savedCondIdx = r4CondIndex;
+        if (poolsData.r4.length > 0) {
+          r4CondIndex = (r4CondIndex + 5) % poolsData.r4.length;
+        }
       }
 
       try {
-        await set(ref(db, "alliance_train/active_schedule"), confirmedWeek);
+        const activeChildPath = isT1 ? "alliance_train/active_schedule/train1" : "alliance_train/active_schedule/train2";
+        await set(ref(db, activeChildPath), confirmedWeek);
         await push(ref(db, "alliance_train/history"), confirmedWeek);
-        await set(ref(db, "alliance_train/rotation_indexes"), {
-          condIdx: r4CondIndex,
-          vipIdx: r4VipIndex
-        });
 
-        stagedDraft = null;
-        document.getElementById("staging-banner").classList.remove("active");
-        alert("ᛟ SCHEDULE COMMITTED TO CLOUD! ᛟ\n\nAll members will see the live lineup immediately.");
+        if (!isT1) {
+          await set(ref(db, "alliance_train/rotation_indexes"), {
+            condIdx: r4CondIndex
+          });
+        }
+
+        if (isT1) {
+          stagedDrafts.train1 = null;
+          liveSchedules.train1 = confirmedWeek;
+        } else {
+          stagedDrafts.train2 = null;
+          liveSchedules.train2 = confirmedWeek;
+        }
+
+        renderActiveTrainView();
+        alert(`ᛟ ${trainLabel} SCHEDULE COMMITTED TO CLOUD! ᛟ\n\nAll members will see the live ${trainLabel} lineup immediately.`);
       } catch (err) {
         alert("Firebase error: " + err.message);
       }
     }
 
-    // 7. RENDER HISTORY ARCHIVE (R4/5 ONLY)
+    // 8. RENDER HISTORY ARCHIVE (R4/5 ONLY)
     function renderHistory() {
       const feed = document.getElementById("history-feed-display");
       const count = document.getElementById("log-counter");
@@ -1873,19 +2061,26 @@
 
       if (scheduleHistory.length === 0) {
         feed.innerHTML = `<div style="text-align:center; font-size:11px; color:var(--steel-dim); padding:16px;">NO OFFICIAL SCHEDULES RECORDED YET.</div>`;
-        count.innerText = "0 WEEKS LOGGED";
+        count.innerText = "0 SCHEDULES LOGGED";
         return;
       }
 
-      count.innerText = `${scheduleHistory.length} WEEKS LOGGED`;
+      count.innerText = `${scheduleHistory.length} SCHEDULES LOGGED`;
 
       scheduleHistory.forEach((item, index) => {
         const card = document.createElement("div");
         card.className = "history-entry";
 
+        const isTrain2 = item.trainNum === 2;
+        const badgeHtml = isTrain2
+          ? `<span class="history-train-badge t2">TRAIN #2</span>`
+          : `<span class="history-train-badge t1">TRAIN #1</span>`;
+
+        const legacyTag = item.weekType ? ` • ${item.weekType} WEEK` : "";
+
         card.innerHTML = `
           <div class="entry-top">
-            <span>OFFICIAL WEEKLY ROSTER • ${item.weekType} WEEK</span>
+            <span>${badgeHtml}OFFICIAL WEEKLY ROSTER${legacyTag}</span>
             <div class="history-card-actions">
               <span style="color: var(--steel-dim); font-size: 10px;">${item.timestamp}</span>
               ${isR45 ? `<button class="btn-delete-log" title="Delete record" data-fbkey="${item.firebaseKey}" data-index="${index}">🗑</button>` : ''}
@@ -1964,24 +2159,28 @@
         return;
       }
 
-      if (!confirm("Confirm schedule deletion? This will remove it from the cloud and rewind the R4 rotation queue.")) return;
+      if (!confirm("Confirm schedule deletion? This will remove it from the cloud archive.")) return;
 
       const target = scheduleHistory[index];
+      const targetTrainNum = target.trainNum || 1;
 
       try {
         await remove(ref(db, `alliance_train/history/${fbKey}`));
 
-        if (index === 0 && target.savedCondIdx !== undefined) {
+        // Rewind R4 queue if deleting the most recent Train #2 entry
+        const latestTrain2 = scheduleHistory.find(h => h.trainNum === 2);
+        if (targetTrainNum === 2 && latestTrain2 && latestTrain2.firebaseKey === fbKey && target.savedCondIdx !== undefined) {
           r4CondIndex = target.savedCondIdx;
-          r4VipIndex = target.savedVipIdx;
           await set(ref(db, "alliance_train/rotation_indexes"), {
-            condIdx: r4CondIndex,
-            vipIdx: r4VipIndex
+            condIdx: r4CondIndex
           });
-
-          const nextLatest = scheduleHistory[1] || null;
-          await set(ref(db, "alliance_train/active_schedule"), nextLatest);
         }
+
+        // Update active_schedule for that specific train if deleting its latest published entry
+        const remainingForTrain = scheduleHistory.filter(h => (h.trainNum || 1) === targetTrainNum && h.firebaseKey !== fbKey);
+        const nextLatestForTrain = remainingForTrain[0] || null;
+        const activeChildPath = targetTrainNum === 2 ? "alliance_train/active_schedule/train2" : "alliance_train/active_schedule/train1";
+        await set(ref(db, activeChildPath), nextLatestForTrain);
 
         alert("Schedule removed from cloud archive.");
       } catch (err) {
@@ -1989,12 +2188,14 @@
       }
     }
 
-    // 8. EXPORT (ALLIANCE ANNOUNCEMENT)
+    // 9. SEPARATE EXPORT PER TRAIN (ALLIANCE ANNOUNCEMENT)
     function copyCurrentSchedule() {
       const getVal = (slotId, defaultFallback) => {
         const el = document.getElementById(slotId);
         return (el && el.innerText.trim()) ? el.innerText.trim() : defaultFallback;
       };
+
+      const trainHeader = activeTrain === "TRAIN_1" ? "TRAIN #1" : "TRAIN #2";
 
       const monC = getVal("slot-mon-cond", "---");
       const monV = getVal("slot-mon-vip", "---");
@@ -2006,13 +2207,12 @@
       const thuV = getVal("slot-thu-vip", "---");
       const friC = getVal("slot-fri-cond", "---");
       const friV = getVal("slot-fri-vip", "Driver's Choice");
+      const satC = getVal("slot-sat-cond", "Weekend Honors");
+      const satV = getVal("slot-sat-vip", "Driver's Choice");
+      const sunC = getVal("slot-sun-cond", "Weekend Honors");
+      const sunV = getVal("slot-sun-vip", "Driver's Choice");
 
-      const satC = getVal("slot-sat-cond", "---");
-      const satV = getVal("slot-sat-vip", "---");
-      const sunC = getVal("slot-sun-cond", "---");
-      const sunV = getVal("slot-sun-vip", "---");
-
-      const text = `[WEEKLY TRAIN SCHEDULE - ${activeWeekType} WEEK]\n\n` +
+      const text = `[WEEKLY TRAIN SCHEDULE — ${trainHeader}]\n\n` +
         `MON: Conductor: ${monC} / VIP: ${monV}\n` +
         `TUE: Conductor: ${tueC} / VIP: ${tueV}\n` +
         `WED: Conductor: ${wedC} / VIP: ${wedV}\n` +
@@ -2023,14 +2223,14 @@
         `Conductors, please contact an R4 to assign you the train.`;
 
       navigator.clipboard.writeText(text).then(() => {
-        alert("Schedule copied to clipboard for Alliance Announcement!");
+        alert(`${trainHeader} schedule copied to clipboard for Alliance Announcement!`);
       });
     }
 
     // EVENT LISTENERS
     document.getElementById("auth-btn").addEventListener("click", toggleR45Auth);
-    document.getElementById("btn-even").addEventListener("click", () => setWeekType("EVEN"));
-    document.getElementById("btn-odd").addEventListener("click", () => setWeekType("ODD"));
+    document.getElementById("btn-train-1").addEventListener("click", () => setActiveTrain("TRAIN_1"));
+    document.getElementById("btn-train-2").addEventListener("click", () => setActiveTrain("TRAIN_2"));
     document.getElementById("btn-generate-draft").addEventListener("click", generateDraftSchedule);
     document.getElementById("btn-confirm-publish").addEventListener("click", confirmWeeklySchedule);
     document.getElementById("btn-export-game").addEventListener("click", copyCurrentSchedule);
@@ -2044,25 +2244,31 @@
     document.getElementById("btn-modal-save").addEventListener("click", closePoolModal);
     document.getElementById("modal-search-input").addEventListener("input", filterModalRoster);
     
-    // Close modal when clicking outside it
     document.getElementById("pool-modal").addEventListener("click", (e) => {
       if (e.target.id === "pool-modal") closePoolModal();
     });
 
-    // Delegated click handler: intercepts clicks on editable slots reliably across re-renders
+    // Delegated click handler: intercepts clicks on editable slots across Train #1 & Train #2
     document.addEventListener("click", (e) => {
       if (!isR45) return;
       const target = e.target.closest(".clickable-slot");
       if (!target) return;
 
-      if (target.id === "slot-wed-cond") {
-        openSingleSlotPicker("slot-wed-cond", "Wednesday Merited Member");
-      } else if (target.id === "slot-wed-vip") {
-        openSingleSlotPicker("slot-wed-vip", "Wednesday Driver's Choice");
-      } else if (target.id === "slot-fri-vip") {
-        openSingleSlotPicker("slot-fri-vip", "Friday Driver's Choice");
-      } else if (target.id === "slot-sun-vip" && activeWeekType === "ODD") {
-        openSingleSlotPicker("slot-sun-vip", "Sunday Driver's Choice");
+      const slotTitles = {
+        "slot-mon-vip": "Monday Driver's Choice",
+        "slot-tue-vip": "Tuesday Driver's Choice",
+        "slot-wed-cond": "Wednesday Special Merits",
+        "slot-wed-vip": "Wednesday Driver's Choice",
+        "slot-thu-vip": "Thursday Driver's Choice",
+        "slot-fri-vip": "Friday Driver's Choice",
+        "slot-sat-cond": "Saturday Weekend Honors",
+        "slot-sat-vip": "Saturday Driver's Choice",
+        "slot-sun-cond": "Sunday Weekend Honors",
+        "slot-sun-vip": "Sunday Driver's Choice"
+      };
+
+      if (slotTitles[target.id]) {
+        openSingleSlotPicker(target.id, slotTitles[target.id]);
       }
     });
 
@@ -2071,7 +2277,7 @@
       await syncRosterFromHomepage();
       initFirebaseSync();
       updateAuthUI();
-      setWeekType("EVEN");
+      setActiveTrain("TRAIN_1");
     })();
   </script>
 </body>
