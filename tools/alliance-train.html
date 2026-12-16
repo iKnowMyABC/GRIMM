@@ -317,6 +317,11 @@
       min-height: 38px;
     }
 
+    .btn-select-pool:hover {
+      background: rgba(120, 180, 232, 0.18);
+      border-color: var(--frost-bright);
+    }
+
     /* CONTROLS STRIP (TRAIN SELECTOR VISIBLE TO ALL, GENERATE FOR R4/5) */
     .controls-strip {
       display: flex;
@@ -673,7 +678,7 @@
       border: 1px solid var(--frost-bright);
       border-radius: 6px;
       width: 100%;
-      max-width: 500px;
+      max-width: 520px;
       max-height: 90vh;
       display: flex;
       flex-direction: column;
@@ -725,6 +730,10 @@
       gap: 6px;
     }
 
+    .modal-body.single-col {
+      grid-template-columns: 1fr;
+    }
+
     .roster-pick-row {
       display: flex;
       align-items: center;
@@ -744,12 +753,119 @@
       accent-color: var(--vip-gold);
     }
 
+    /* R4 ROTATION ORDER MANAGER ROWS */
+    .r4-order-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(12, 17, 23, 0.92);
+      border: 1px solid rgba(160, 190, 210, 0.14);
+      padding: 8px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+
+    .r4-order-row.is-next {
+      border-color: var(--vip-gold);
+      background: rgba(217, 119, 6, 0.12);
+    }
+
+    .r4-order-row.is-paused {
+      opacity: 0.52;
+    }
+
+    .r4-order-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .r4-order-left input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--vip-gold);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .r4-pos-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--steel-dim);
+      width: 22px;
+      flex-shrink: 0;
+    }
+
+    .r4-next-pill {
+      font-family: 'Cinzel', serif;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: var(--vip-gold-light);
+      background: rgba(217, 119, 6, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      padding: 2px 6px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .r4-order-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .btn-r4-step {
+      background: rgba(160, 190, 210, 0.1);
+      border: 1px solid rgba(160, 190, 210, 0.25);
+      color: var(--ice);
+      border-radius: 3px;
+      padding: 4px 8px;
+      font-size: 10px;
+      cursor: pointer;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+    }
+
+    .btn-r4-step:hover:not(:disabled) {
+      background: rgba(120, 180, 232, 0.22);
+      border-color: var(--frost-bright);
+    }
+
+    .btn-r4-step:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    .btn-r4-set-next {
+      background: rgba(209, 138, 69, 0.14);
+      border: 1px solid rgba(209, 138, 69, 0.45);
+      color: var(--fire-light);
+      border-radius: 3px;
+      padding: 4px 7px;
+      font-size: 9px;
+      cursor: pointer;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-r4-set-next:hover {
+      background: rgba(209, 138, 69, 0.32);
+      color: #fff;
+    }
+
     .modal-footer {
       padding: 10px 14px;
       border-top: 1px solid rgba(160, 190, 210, 0.15);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     /* MOBILE RESPONSIVENESS */
@@ -952,7 +1068,7 @@
     <div class="pools-config-panel r45-only-block" id="pools-panel">
       <div class="panel-header">
         <h2>ᛟ Weekly Qualifying Pool Selections</h2>
-        <span style="font-size: 10px; color: var(--steel-dim);">TAP TO MANAGE POOLS</span>
+        <span style="font-size: 10px; color: var(--steel-dim);">TAP TO MANAGE POOLS &amp; R4 ROTATION</span>
       </div>
       <div class="pools-grid">
         <div class="pool-card">
@@ -991,7 +1107,7 @@
             <span class="pool-card-count" id="count-r4">...</span>
           </div>
           <button class="btn-select-pool" id="btn-pool-r4">
-            <span>Manage Order</span> <span>&#9662;</span>
+            <span id="label-r4-next">Manage Order</span> <span>&#9662;</span>
           </button>
         </div>
       </div>
@@ -1141,14 +1257,14 @@
 
   </div>
 
-  <!-- MULTI-SELECT MEMBER PICKER MODAL -->
+  <!-- MULTI-SELECT MEMBER PICKER / R4 ROTATION MODAL -->
   <div class="modal-backdrop" id="pool-modal">
     <div class="modal-box">
       <div class="modal-header">
         <h3 id="modal-pool-title">MANAGE POOL</h3>
         <button class="modal-close" id="btn-modal-close">&times;</button>
       </div>
-      <div class="modal-search">
+      <div class="modal-search" id="modal-search-bar">
         <input type="text" class="modal-input" id="modal-search-input" placeholder="Search members..." />
       </div>
       <div class="modal-body" id="modal-roster-list"></div>
@@ -1200,16 +1316,21 @@
     const homepageApp = initializeApp(homepageFirebaseConfig, "homepage");
     const homepageDb = getDatabase(homepageApp);
 
-    // 2. LIVE HOMEPAGE ROSTER SYNC
+    // 2. LIVE HOMEPAGE ROSTER & CLOUD R4 ROTATION STATE
     let ALLIANCE_ROSTER = [];
     let R4_ROSTER = [];
     let R5_LEADER = "Mouse";
+
+    // Saved R4 rotation config in Firebase: { order: string[], paused: string[], nextName: string }
+    let savedR4RotationConfig = null;
+    // Draft working state inside the R4 Rotation modal
+    let modalR4Draft = { order: [], paused: [], nextName: "" };
 
     let poolsData = {
       vs: [],
       ds: [],
       donors: [],
-      r4: []
+      r4: [] // Active (non-paused) R4s in rotation order
     };
 
     // Active Train Tab ("TRAIN_1" | "TRAIN_2")
@@ -1399,7 +1520,7 @@
       return null;
     }
 
-    const PREFERRED_R4_ORDER = [
+    const DEFAULT_R4_ORDER = [
       "Mouse",
       "Kristy",
       "Yuki",
@@ -1413,6 +1534,43 @@
       "Jedi"
     ];
 
+    // Reconcile live homepage R4s with any custom order/paused list saved in Firebase by R4s
+    function rebuildR4PoolFromConfig() {
+      if (R4_ROSTER.length === 0) return;
+
+      const baseOrder = (savedR4RotationConfig && Array.isArray(savedR4RotationConfig.order) && savedR4RotationConfig.order.length > 0)
+        ? savedR4RotationConfig.order
+        : DEFAULT_R4_ORDER;
+
+      const pausedSet = new Set(
+        (savedR4RotationConfig && Array.isArray(savedR4RotationConfig.paused))
+          ? savedR4RotationConfig.paused
+          : []
+      );
+
+      // Keep saved order for R4s still in R4_ROSTER, append newly promoted R4s to end
+      const orderedExisting = baseOrder.filter(name => R4_ROSTER.includes(name));
+      const newlyAddedR4s = R4_ROSTER.filter(name => !baseOrder.includes(name));
+      const fullOrderedR4s = [...orderedExisting, ...newlyAddedR4s];
+
+      const activeQueue = fullOrderedR4s.filter(name => !pausedSet.has(name));
+      poolsData.r4 = activeQueue.length > 0 ? activeQueue : [...fullOrderedR4s];
+
+      // Anchor rotation pointer by player name if saved, so adding/removing an R4 doesn't scramble who's next
+      if (savedR4RotationConfig && savedR4RotationConfig.nextName) {
+        const namedIdx = poolsData.r4.indexOf(savedR4RotationConfig.nextName);
+        if (namedIdx !== -1) {
+          r4CondIndex = namedIdx;
+        } else if (poolsData.r4.length > 0) {
+          r4CondIndex = r4CondIndex % poolsData.r4.length;
+        }
+      } else if (poolsData.r4.length > 0) {
+        r4CondIndex = r4CondIndex % poolsData.r4.length;
+      }
+
+      initCounts();
+    }
+
     async function applyRosterData(r5Name, rawR4List, memberNames) {
       R5_LEADER = (r5Name || "Mouse").trim();
 
@@ -1423,17 +1581,24 @@
           .filter(name => name.length > 0)
       ];
 
-      const activeOrdered = PREFERRED_R4_ORDER.filter(name => liveR4Cards.includes(name));
-      const extraR4s = liveR4Cards.filter(name => !PREFERRED_R4_ORDER.includes(name));
+      // Deduplicate while keeping default sequence for initial load
+      const seen = new Set();
+      const uniqueR4s = [];
+      for (const name of [...DEFAULT_R4_ORDER.filter(n => liveR4Cards.includes(n)), ...liveR4Cards]) {
+        if (!seen.has(name)) {
+          seen.add(name);
+          uniqueR4s.push(name);
+        }
+      }
 
-      R4_ROSTER = [...activeOrdered, ...extraR4s];
+      R4_ROSTER = uniqueR4s;
 
       const cleanMembers = memberNames
         .map(m => (typeof m === "string" ? m.trim() : String(m?.name || "").trim()))
         .filter(name => name.length > 0);
 
       ALLIANCE_ROSTER = [...R4_ROSTER, ...cleanMembers];
-      poolsData.r4 = [...R4_ROSTER];
+      rebuildR4PoolFromConfig();
 
       const sheetVS = await fetchTop15FromGoogleSheet();
       poolsData.vs = (sheetVS && sheetVS.length > 0) ? sheetVS : ALLIANCE_ROSTER.slice(1, 16);
@@ -1512,10 +1677,16 @@
         renderActiveTrainView();
       });
 
+      onValue(ref(db, "alliance_train/r4_rotation_config"), (snapshot) => {
+        savedR4RotationConfig = snapshot.exists() ? snapshot.val() : null;
+        rebuildR4PoolFromConfig();
+      });
+
       onValue(ref(db, "alliance_train/rotation_indexes"), (snapshot) => {
         const data = snapshot.val();
-        if (data) {
-          r4CondIndex = data.condIdx || 0;
+        if (data && typeof data.condIdx === "number") {
+          r4CondIndex = data.condIdx;
+          rebuildR4PoolFromConfig();
         }
       });
 
@@ -1813,6 +1984,12 @@
       document.getElementById("count-ds").innerText = poolsData.ds.length;
       document.getElementById("count-donors").innerText = poolsData.donors.length;
       document.getElementById("count-r4").innerText = poolsData.r4.length;
+
+      const nextLabel = document.getElementById("label-r4-next");
+      if (nextLabel) {
+        const nextR4 = peekNextR4Cond(0);
+        nextLabel.innerText = poolsData.r4.length > 0 ? `Next: ${nextR4}` : "Manage Order";
+      }
     }
 
     // MODAL HANDLERS
@@ -1821,23 +1998,167 @@
       currentEditingPool = poolKey;
       activeSingleSlotTarget = null;
 
+      const modalBody = document.getElementById("modal-roster-list");
+      const searchBar = document.getElementById("modal-search-bar");
+      const saveBtn = document.getElementById("btn-modal-save");
+
+      if (poolKey === "r4") {
+        // Dedicated R4 Rotation Order & Next-Up Manager
+        document.getElementById("modal-pool-title").innerText = "T2 R4 ROTATION QUEUE";
+        searchBar.style.display = "none";
+        modalBody.classList.add("single-col");
+        saveBtn.style.display = "inline-block";
+        saveBtn.innerText = "Save Rotation to Cloud";
+
+        const baseOrder = (savedR4RotationConfig && Array.isArray(savedR4RotationConfig.order) && savedR4RotationConfig.order.length > 0)
+          ? savedR4RotationConfig.order
+          : DEFAULT_R4_ORDER;
+        const orderedExisting = baseOrder.filter(name => R4_ROSTER.includes(name));
+        const newlyAddedR4s = R4_ROSTER.filter(name => !baseOrder.includes(name));
+
+        modalR4Draft = {
+          order: [...orderedExisting, ...newlyAddedR4s],
+          paused: (savedR4RotationConfig && Array.isArray(savedR4RotationConfig.paused))
+            ? savedR4RotationConfig.paused.filter(name => R4_ROSTER.includes(name))
+            : [],
+          nextName: peekNextR4Cond(0)
+        };
+
+        document.getElementById("pool-modal").classList.add("active");
+        renderR4RotationModal();
+        return;
+      }
+
+      searchBar.style.display = "block";
+      modalBody.classList.remove("single-col");
+      saveBtn.innerText = "Save Selection";
+
       const titles = {
         vs: "Top 15 VS Candidates",
         ds: "Desert Storm (DS) Roster",
-        donors: "Top 10 Donors",
-        r4: "R4 Leadership Rotation Order"
+        donors: "Top 10 Donors"
       };
       document.getElementById("modal-pool-title").innerText = titles[poolKey];
       document.getElementById("modal-search-input").value = "";
-      document.getElementById("btn-modal-save").style.display = "inline-block";
+      saveBtn.style.display = "inline-block";
       document.getElementById("pool-modal").classList.add("active");
       renderModalRoster("");
       updateModalCount();
       setTimeout(() => document.getElementById("modal-search-input").focus(), 80);
     }
 
+    function renderR4RotationModal() {
+      const container = document.getElementById("modal-roster-list");
+      container.innerHTML = "";
+
+      const activeList = modalR4Draft.order.filter(n => !modalR4Draft.paused.includes(n));
+      if (activeList.length > 0 && !activeList.includes(modalR4Draft.nextName)) {
+        modalR4Draft.nextName = activeList[0];
+      }
+
+      document.getElementById("modal-selected-count").innerText =
+        `${activeList.length} Active • Next Mon: ${modalR4Draft.nextName || "---"}`;
+
+      modalR4Draft.order.forEach((name, idx) => {
+        const isPaused = modalR4Draft.paused.includes(name);
+        const isNext = !isPaused && name === modalR4Draft.nextName;
+
+        const row = document.createElement("div");
+        row.className = `r4-order-row${isNext ? " is-next" : ""}${isPaused ? " is-paused" : ""}`;
+
+        row.innerHTML = `
+          <div class="r4-order-left">
+            <input type="checkbox" ${!isPaused ? "checked" : ""} title="Include in Train #2 rotation" />
+            <span class="r4-pos-num">#${idx + 1}</span>
+            <span style="font-weight: 700; color: ${isNext ? "var(--vip-gold-light)" : "var(--white)"}; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${name}</span>
+            ${isNext ? `<span class="r4-next-pill">NEXT MON</span>` : ""}
+          </div>
+          <div class="r4-order-actions">
+            ${!isPaused && !isNext ? `<button type="button" class="btn-r4-set-next" title="Set as next Monday's Train #2 Conductor">SET NEXT</button>` : ""}
+            <button type="button" class="btn-r4-step btn-up" ${idx === 0 ? "disabled" : ""} title="Move up">▲</button>
+            <button type="button" class="btn-r4-step btn-down" ${idx === modalR4Draft.order.length - 1 ? "disabled" : ""} title="Move down">▼</button>
+          </div>
+        `;
+
+        const checkbox = row.querySelector('input[type="checkbox"]');
+        checkbox.addEventListener("change", () => {
+          if (checkbox.checked) {
+            modalR4Draft.paused = modalR4Draft.paused.filter(n => n !== name);
+          } else {
+            if (activeList.length <= 1) {
+              checkbox.checked = true;
+              alert("At least one R4 must remain active in the rotation.");
+              return;
+            }
+            if (!modalR4Draft.paused.includes(name)) {
+              modalR4Draft.paused.push(name);
+            }
+          }
+          renderR4RotationModal();
+        });
+
+        const setNextBtn = row.querySelector(".btn-r4-set-next");
+        if (setNextBtn) {
+          setNextBtn.addEventListener("click", () => {
+            modalR4Draft.nextName = name;
+            renderR4RotationModal();
+          });
+        }
+
+        row.querySelector(".btn-up").addEventListener("click", () => {
+          if (idx === 0) return;
+          const arr = modalR4Draft.order;
+          [arr[idx - 1], arr[idx]] = [arr[idx], arr[idx - 1]];
+          renderR4RotationModal();
+        });
+
+        row.querySelector(".btn-down").addEventListener("click", () => {
+          if (idx >= modalR4Draft.order.length - 1) return;
+          const arr = modalR4Draft.order;
+          [arr[idx + 1], arr[idx]] = [arr[idx], arr[idx + 1]];
+          renderR4RotationModal();
+        });
+
+        container.appendChild(row);
+      });
+    }
+
+    async function handleModalSave() {
+      if (currentEditingPool === "r4") {
+        const activeList = modalR4Draft.order.filter(n => !modalR4Draft.paused.includes(n));
+        const nextName = activeList.includes(modalR4Draft.nextName)
+          ? modalR4Draft.nextName
+          : (activeList[0] || "");
+        const newIdx = Math.max(0, activeList.indexOf(nextName));
+
+        const payload = {
+          order: modalR4Draft.order,
+          paused: modalR4Draft.paused,
+          nextName: nextName,
+          updatedAt: Date.now()
+        };
+
+        try {
+          await set(ref(db, "alliance_train/r4_rotation_config"), payload);
+          await set(ref(db, "alliance_train/rotation_indexes"), { condIdx: newIdx });
+          savedR4RotationConfig = payload;
+          r4CondIndex = newIdx;
+          rebuildR4PoolFromConfig();
+          closePoolModal();
+        } catch (err) {
+          alert("Failed to save R4 rotation: " + err.message);
+        }
+        return;
+      }
+
+      closePoolModal();
+    }
+
     function closePoolModal() {
       document.getElementById("pool-modal").classList.remove("active");
+      document.getElementById("modal-search-bar").style.display = "block";
+      document.getElementById("modal-roster-list").classList.remove("single-col");
+      document.getElementById("btn-modal-save").innerText = "Save Selection";
       currentEditingPool = null;
       activeSingleSlotTarget = null;
       document.getElementById("btn-modal-save").style.display = "inline-block";
@@ -1919,6 +2240,8 @@
       activeSingleSlotTarget = targetElementId;
       currentEditingPool = null;
 
+      document.getElementById("modal-search-bar").style.display = "block";
+      document.getElementById("modal-roster-list").classList.remove("single-col");
       document.getElementById("modal-pool-title").innerText = `SELECT: ${title}`;
       document.getElementById("modal-search-input").value = "";
       document.getElementById("modal-selected-count").innerText = "Tap any member to assign";
@@ -1948,7 +2271,7 @@
     }
 
     function updateModalCount() {
-      if (!currentEditingPool) return;
+      if (!currentEditingPool || currentEditingPool === "r4") return;
       document.getElementById("modal-selected-count").innerText = `${poolsData[currentEditingPool].length} Members Selected`;
     }
 
@@ -2003,7 +2326,7 @@
       const thuVip = drawEligible(remainingDonors, thuBanned);
 
       const friBanned = lastTrain1 && lastTrain1.friday ? [lastTrain1.friday.cond] : [];
-      const friPool = ALLIANCE_ROSTER.filter(n => !poolsData.r4.includes(n) && n !== R5_LEADER);
+      const friPool = ALLIANCE_ROSTER.filter(n => !R4_ROSTER.includes(n) && n !== R5_LEADER);
       const friCond = drawEligible(friPool, friBanned);
 
       stagedDrafts.train1 = {
@@ -2060,6 +2383,7 @@
 
       if (!isT1) {
         confirmedWeek.savedCondIdx = r4CondIndex;
+        confirmedWeek.savedNextName = peekNextR4Cond(0);
         if (poolsData.r4.length > 0) {
           r4CondIndex = (r4CondIndex + 5) % poolsData.r4.length;
         }
@@ -2071,9 +2395,15 @@
         await push(ref(db, "alliance_train/history"), confirmedWeek);
 
         if (!isT1) {
+          const nextAfterPublish = peekNextR4Cond(0);
           await set(ref(db, "alliance_train/rotation_indexes"), {
             condIdx: r4CondIndex
           });
+          if (savedR4RotationConfig) {
+            savedR4RotationConfig.nextName = nextAfterPublish;
+            await set(ref(db, "alliance_train/r4_rotation_config"), savedR4RotationConfig);
+          }
+          initCounts();
         }
 
         if (isT1) {
@@ -2208,11 +2538,20 @@
         await remove(ref(db, `alliance_train/history/${fbKey}`));
 
         const latestTrain2 = scheduleHistory.find(h => h.trainNum === 2);
-        if (targetTrainNum === 2 && latestTrain2 && latestTrain2.firebaseKey === fbKey && target.savedCondIdx !== undefined) {
-          r4CondIndex = target.savedCondIdx;
+        if (targetTrainNum === 2 && latestTrain2 && latestTrain2.firebaseKey === fbKey) {
+          if (target.savedNextName && poolsData.r4.includes(target.savedNextName)) {
+            r4CondIndex = poolsData.r4.indexOf(target.savedNextName);
+          } else if (target.savedCondIdx !== undefined) {
+            r4CondIndex = target.savedCondIdx % Math.max(1, poolsData.r4.length);
+          }
           await set(ref(db, "alliance_train/rotation_indexes"), {
             condIdx: r4CondIndex
           });
+          if (savedR4RotationConfig) {
+            savedR4RotationConfig.nextName = peekNextR4Cond(0);
+            await set(ref(db, "alliance_train/r4_rotation_config"), savedR4RotationConfig);
+          }
+          initCounts();
         }
 
         const remainingForTrain = scheduleHistory.filter(h => (h.trainNum || 1) === targetTrainNum && h.firebaseKey !== fbKey);
@@ -2279,7 +2618,7 @@
     document.getElementById("btn-pool-r4").addEventListener("click", () => openPoolPicker("r4"));
 
     document.getElementById("btn-modal-close").addEventListener("click", closePoolModal);
-    document.getElementById("btn-modal-save").addEventListener("click", closePoolModal);
+    document.getElementById("btn-modal-save").addEventListener("click", handleModalSave);
     document.getElementById("modal-search-input").addEventListener("input", filterModalRoster);
     
     document.getElementById("pool-modal").addEventListener("click", (e) => {
