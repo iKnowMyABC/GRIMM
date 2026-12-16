@@ -24,7 +24,7 @@
       --white: #f4f7fa;
     }
 
-    * {
+    *, *::before, *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
@@ -119,11 +119,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 6%;
+      padding: 0 5%;
       z-index: 30;
       background: linear-gradient(
         to bottom,
-        rgba(4,7,10,.9),
+        rgba(4,7,10,.92),
         rgba(4,7,10,0)
       );
     }
@@ -134,6 +134,7 @@
       letter-spacing: 5px;
       font-size: 18px;
       color: var(--ice);
+      text-decoration: none;
     }
 
     .nav-brand small {
@@ -147,8 +148,9 @@
 
     nav ul {
       display: flex;
+      align-items: center;
       list-style: none;
-      gap: 34px;
+      gap: 26px;
     }
 
     nav a {
@@ -162,6 +164,41 @@
 
     nav a:hover {
       color: white;
+    }
+
+    /* Navbar R4/5 Admin Button */
+    .nav-r4-btn {
+      background: rgba(12, 17, 23, 0.72);
+      border: 1px solid rgba(160, 190, 210, 0.32);
+      color: var(--ice);
+      font-family: "Cinzel", serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      padding: 7px 13px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .nav-r4-btn:hover {
+      border-color: var(--fire-light);
+      color: #ffffff;
+      background: rgba(209, 138, 69, 0.16);
+    }
+
+    .nav-r4-btn.logged-in {
+      border-color: rgba(110, 231, 183, 0.65);
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.14);
+    }
+
+    .nav-r4-btn.logged-in:hover {
+      border-color: #fca5a5;
+      color: #fecaca;
+      background: rgba(220, 38, 38, 0.16);
     }
 
     /* =========================================
@@ -195,8 +232,6 @@
           #101b23 100%
         );
     }
-
-    /* northern lights */
 
     .aurora {
       position: absolute;
@@ -233,8 +268,6 @@
         transform: translateX(3%) scale(1.08);
       }
     }
-
-    /* mountains */
 
     .mountains {
       position: absolute;
@@ -642,6 +675,35 @@
       margin-left: auto;
       margin-right: auto;
     }
+
+    .roster-admin-bar {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 18px auto 0;
+    }
+
+    .roster-admin-btn {
+      background: rgba(209, 138, 69, 0.16);
+      border: 1px solid rgba(209, 138, 69, 0.6);
+      color: var(--fire-light);
+      font-family: "Cinzel", serif;
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      padding: 10px 20px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-transform: uppercase;
+      box-shadow: 0 0 14px rgba(209, 138, 69, 0.18);
+    }
+
+    .roster-admin-btn:hover {
+      border-color: var(--fire-light);
+      color: #ffffff;
+      background: rgba(209, 138, 69, 0.28);
+    }
     
     .rank-label {
       text-align: center;
@@ -735,7 +797,6 @@
       margin: 0 auto;
     }
 
-   /* 1. Base R4 Card with relative positioning for the badge */
     .r4-card {
       position: relative;
       min-height: 75px;
@@ -760,15 +821,12 @@
         background 0.3s;
     }
 
-    /* 2. Top-Border Notch Banner (cuts the top border in the center) */
     .r4-card[data-role]::after {
       content: attr(data-role);
       position: absolute;
       top: -8px;
       left: 50%;
       transform: translateX(-50%);
-  
-      /* Matches page background to mask the top border cleanly */
       background: #0b0f14; 
       padding: 1px 8px;
 
@@ -782,7 +840,6 @@
       border-radius: 2px;
     }
 
-    /* 3. WARLORD (#992d22 - Crimson Blood) */
     .r4-card[data-role="WARLORD"] {
       border-color: rgba(153, 45, 34, 0.55);
       box-shadow: 0 0 12px rgba(153, 45, 34, 0.15);
@@ -793,7 +850,6 @@
       text-shadow: 0 0 6px rgba(153, 45, 34, 0.6);
     }
 
-    /* 4. RECRUITER (#e67e22 - Amber Fire) */
     .r4-card[data-role="RECRUITER"] {
       border-color: rgba(230, 126, 34, 0.55);
       box-shadow: 0 0 12px rgba(230, 126, 34, 0.15);
@@ -804,7 +860,6 @@
       text-shadow: 0 0 6px rgba(230, 126, 34, 0.6);
     }
 
-    /* 5. MUSE (#e91e63 - Arcane Rose) */
     .r4-card[data-role="MUSE"] {
       border-color: rgba(233, 30, 99, 0.55);
       box-shadow: 0 0 12px rgba(233, 30, 99, 0.15);
@@ -815,7 +870,6 @@
       text-shadow: 0 0 6px rgba(233, 30, 99, 0.6);
     }
 
-    /* 6. BUTLER (#1abc9c - Nordic Teal) */
     .r4-card[data-role="BUTLER"] {
       border-color: rgba(26, 188, 156, 0.55);
       box-shadow: 0 0 12px rgba(26, 188, 156, 0.15);
@@ -832,29 +886,21 @@
       background: rgba(255,255,255,.05);
     }
 
-    /* =========================================
-       PRESERVE R4 UNIQUE BORDER COLORS ON HOVER
-    ========================================= */
-    
-    /* WARLORD (Crimson Blood) */
     .r4-card[data-role="WARLORD"]:hover {
       border-color: #992d22 !important;
       box-shadow: 0 0 16px rgba(153, 45, 34, 0.4) !important;
     }
 
-    /* RECRUITER (Amber Fire) */
     .r4-card[data-role="RECRUITER"]:hover {
       border-color: #e67e22 !important;
       box-shadow: 0 0 16px rgba(230, 126, 34, 0.4) !important;
     }
 
-    /* MUSE (Arcane Rose) */
     .r4-card[data-role="MUSE"]:hover {
       border-color: #e91e63 !important;
       box-shadow: 0 0 16px rgba(233, 30, 99, 0.4) !important;
     }
 
-    /* BUTLER (Nordic Teal) */
     .r4-card[data-role="BUTLER"]:hover {
       border-color: #1abc9c !important;
       box-shadow: 0 0 16px rgba(26, 188, 156, 0.4) !important;
@@ -915,7 +961,6 @@
       z-index: 2;
     }
 
-    /* Founder Pill: Exact R4 Border-Straddle */
     .members-grid div.founder-member-card::after {
       content: attr(data-founder-role);
       position: absolute;
@@ -939,10 +984,204 @@
       z-index: 3;
     }
 
-    /* Hover State: Only highlights border & shadow */
     .members-grid div.founder-member-card:hover {
       border-color: rgba(220, 236, 255, 0.85) !important;
       box-shadow: 0 0 14px rgba(120, 180, 232, 0.3) !important;
+    }
+
+    /* =========================================
+       ROSTER LOGIN & EDITOR MODALS
+    ========================================= */
+
+    .grimm-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10050;
+      background: rgba(5, 8, 12, 0.88);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .grimm-modal-backdrop.open {
+      display: flex;
+    }
+
+    .grimm-modal-card {
+      background: #0d1218;
+      border: 1px solid rgba(160, 190, 210, 0.3);
+      box-shadow: 0 12px 45px rgba(0, 0, 0, 0.9);
+      border-radius: 6px;
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .grimm-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(160, 190, 210, 0.16);
+      background: rgba(16, 23, 32, 0.85);
+    }
+
+    .grimm-modal-title {
+      font-family: "Cinzel", serif;
+      font-size: 14px;
+      letter-spacing: 2.5px;
+      color: var(--ice);
+      text-transform: uppercase;
+    }
+
+    .grimm-modal-close {
+      background: transparent;
+      border: 1px solid rgba(160, 190, 210, 0.25);
+      color: var(--ice-dim);
+      font-size: 14px;
+      width: 30px;
+      height: 30px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .grimm-modal-close:hover {
+      color: #fff;
+      border-color: var(--fire-light);
+    }
+
+    .grimm-modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .editor-block {
+      border: 1px solid rgba(160, 190, 210, 0.15);
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 5px;
+      padding: 14px;
+    }
+
+    .editor-block h4 {
+      font-family: "Cinzel", serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--fire-light);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .editor-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .editor-input,
+    .editor-select,
+    .editor-textarea {
+      background: #070a0e;
+      border: 1px solid rgba(160, 190, 210, 0.25);
+      color: var(--white);
+      font-family: "Inter", sans-serif;
+      font-size: 13px;
+      padding: 8px 10px;
+      border-radius: 4px;
+    }
+
+    .editor-input:focus,
+    .editor-select:focus,
+    .editor-textarea:focus {
+      outline: none;
+      border-color: var(--fire-light);
+    }
+
+    .editor-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-top: 4px;
+    }
+
+    .editor-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(17, 25, 34, 0.95);
+      border: 1px solid rgba(160, 190, 210, 0.22);
+      border-radius: 4px;
+      padding: 5px 9px;
+      font-size: 12px;
+      color: var(--ice);
+    }
+
+    .editor-chip small {
+      font-size: 9px;
+      letter-spacing: 1px;
+      color: var(--fire-light);
+      text-transform: uppercase;
+    }
+
+    .editor-chip button {
+      background: transparent;
+      border: none;
+      color: #f87171;
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1;
+      padding: 0 2px;
+    }
+
+    .editor-action-btn {
+      background: rgba(209, 138, 69, 0.18);
+      border: 1px solid rgba(209, 138, 69, 0.55);
+      color: #f0bd75;
+      font-family: "Cinzel", serif;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      padding: 8px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    .editor-action-btn:hover {
+      background: rgba(209, 138, 69, 0.3);
+      color: #fff;
+    }
+
+    .editor-action-btn.secondary {
+      background: rgba(160, 190, 210, 0.08);
+      border-color: rgba(160, 190, 210, 0.28);
+      color: var(--ice);
+    }
+
+    .editor-status-msg {
+      font-size: 12px;
+      color: #8da7b8;
+      min-height: 18px;
+    }
+
+    .grimm-modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 14px 20px;
+      border-top: 1px solid rgba(160, 190, 210, 0.16);
+      background: rgba(12, 17, 23, 0.9);
     }
 
     /* =========================================
@@ -950,7 +1189,6 @@
     ========================================= */
 
     @media (max-width: 800px) {
-
       .r4-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -962,11 +1200,9 @@
       .r5-card {
         max-width: 320px;
       }
-
     }
 
     @media (max-width: 450px) {
-
       .r4-grid {
         grid-template-columns: 1fr 1fr;
       }
@@ -978,176 +1214,174 @@
       .members-grid div {
         font-size: 9px;
       }
-
     }
 
     /* =========================================
        LIVE RESET & VS BANNER
     ========================================= */
 
-.vs-banner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 30px;
-  background: rgba(12, 17, 23, 0.7);
-  border: 1px solid rgba(160, 190, 210, 0.25);
-  border-radius: 6px;
-  padding: 16px 28px;
-  max-width: 680px;
-  margin: 0 auto 36px;
-  backdrop-filter: blur(8px);
-}
+    .vs-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      background: rgba(12, 17, 23, 0.7);
+      border: 1px solid rgba(160, 190, 210, 0.25);
+      border-radius: 6px;
+      padding: 16px 28px;
+      max-width: 680px;
+      margin: 0 auto 36px;
+      backdrop-filter: blur(8px);
+    }
 
-.vs-banner-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
+    .vs-banner-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
 
-.vs-tag {
-  font-size: 8px;
-  letter-spacing: 3px;
-  color: var(--ice-dim);
-  font-family: "Cinzel", serif;
-}
+    .vs-tag {
+      font-size: 8px;
+      letter-spacing: 3px;
+      color: var(--ice-dim);
+      font-family: "Cinzel", serif;
+    }
 
-.vs-value {
-  font-family: "Cinzel", serif;
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #ffffff;
-  letter-spacing: 1.5px;
-}
+    .vs-value {
+      font-family: "Cinzel", serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 1.5px;
+    }
 
-.vs-hint {
-  font-size: 0.78rem;
-  color: #7d97aa;
-}
+    .vs-hint {
+      font-size: 0.78rem;
+      color: #7d97aa;
+    }
 
-.vs-divider {
-  width: 1px;
-  height: 42px;
-  background: rgba(160, 190, 210, 0.2);
-}
+    .vs-divider {
+      width: 1px;
+      height: 42px;
+      background: rgba(160, 190, 210, 0.2);
+    }
 
-@media (max-width: 600px) {
-  .vs-banner {
-    flex-direction: column;
-    gap: 16px;
-  }
-  .vs-divider {
-    width: 60px;
-    height: 1px;
-  }
-}
+    @media (max-width: 600px) {
+      .vs-banner {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .vs-divider {
+        width: 60px;
+        height: 1px;
+      }
+    }
     
     /* =========================================
        WAR TIMETABLE
     ========================================= */
 
-.schedule-section {
-  padding: 80px 20px;
-  background: #070a0f;
-  text-align: center;
-}
+    .schedule-section {
+      padding: 80px 20px;
+      background: #070a0f;
+      text-align: center;
+    }
 
-.schedule-sub {
-  color: #7d97aa;
-  font-size: 0.95rem;
-  margin-bottom: 40px;
-}
+    .schedule-sub {
+      color: #7d97aa;
+      font-size: 0.95rem;
+      margin-bottom: 40px;
+    }
 
-.schedule-grid {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 24px;
-  max-width: 1100px;
-  margin: 0 auto;
-}
+    .schedule-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
 
-.event-card {
-  background: rgba(13, 20, 29, 0.85);
-  border: 1px solid rgba(160, 190, 210, 0.2);
-  border-radius: 8px;
-  padding: 30px 24px;
-  width: 300px;
-  max-width: 100%; /* Keeps cards from overflowing tiny screens */
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  position: relative;
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
+    .event-card {
+      background: rgba(13, 20, 29, 0.85);
+      border: 1px solid rgba(160, 190, 210, 0.2);
+      border-radius: 8px;
+      padding: 30px 24px;
+      width: 300px;
+      max-width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
 
-.event-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(200, 220, 232, 0.45);
-}
+    .event-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(200, 220, 232, 0.45);
+    }
 
-.event-badge {
-  font-size: 0.75rem;
-  letter-spacing: 2px;
-  color: #c8dce8;
-  border: 1px solid rgba(200, 220, 232, 0.3);
-  padding: 4px 10px;
-  border-radius: 4px;
-  margin-bottom: 12px;
-}
+    .event-badge {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      color: #c8dce8;
+      border: 1px solid rgba(200, 220, 232, 0.3);
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
 
-.event-rune {
-  font-size: 1.6rem;
-  color: #7d97aa;
-  margin-bottom: 8px;
-}
+    .event-rune {
+      font-size: 1.6rem;
+      color: #7d97aa;
+      margin-bottom: 8px;
+    }
 
-.event-name {
-  font-size: 1.3rem;
-  color: #ffffff;
-  margin: 0 0 14px 0;
-}
+    .event-name {
+      font-size: 1.3rem;
+      color: #ffffff;
+      margin: 0 0 14px 0;
+    }
 
-.event-time {
-  font-size: 1.35rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 1px;
-  color: #c8dce8;
-  text-shadow: 0 0 10px rgba(200, 220, 232, 0.4);
-  margin-bottom: 6px;
-}
+    .event-time {
+      font-size: 1.35rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1px;
+      color: #c8dce8;
+      text-shadow: 0 0 10px rgba(200, 220, 232, 0.4);
+      margin-bottom: 6px;
+    }
 
-.event-utc-hint {
-  font-size: 0.8rem;
-  color: #5b7082;
-  margin-bottom: 16px;
-}
+    .event-utc-hint {
+      font-size: 0.8rem;
+      color: #5b7082;
+      margin-bottom: 16px;
+    }
 
-.event-notes {
-  font-size: 0.88rem;
-  color: #9cb3c4;
-  line-height: 1.4;
-  margin: 0;
-}
+    .event-notes {
+      font-size: 0.88rem;
+      color: #9cb3c4;
+      line-height: 1.4;
+      margin: 0;
+    }
 
-    /* --- ENEMY BUSTER ALERT STYLE --- */
-.alert-card {
-  border-color: rgba(220, 80, 80, 0.35);
-}
+    .alert-card {
+      border-color: rgba(220, 80, 80, 0.35);
+    }
 
-.alert-card:hover {
-  border-color: rgba(255, 90, 90, 0.7);
-  box-shadow: 0 0 20px rgba(220, 50, 50, 0.2);
-}
+    .alert-card:hover {
+      border-color: rgba(255, 90, 90, 0.7);
+      box-shadow: 0 0 20px rgba(220, 50, 50, 0.2);
+    }
 
-.alert-badge {
-  color: #ff9999;
-  border-color: rgba(255, 100, 100, 0.4);
-  background: rgba(220, 50, 50, 0.12);
-}
+    .alert-badge {
+      color: #ff9999;
+      border-color: rgba(255, 100, 100, 0.4);
+      background: rgba(220, 50, 50, 0.12);
+    }
     
     /* =========================================
        SONGS / ATMOSPHERE SLIDER
@@ -1286,21 +1520,10 @@
     }
 
     /* =========================================
-       RESPONSIVE
-    ========================================= */
-
-    @media (max-width: 800px) {
-
-      nav {
-        padding: 0 5%;
-      }
-
-    /* =========================================
        MOBILE NAVIGATION SYSTEM
     ========================================= */
     #mobile-nav-toggle {
       display: none;
-      background: transparent;
       border: 1px solid rgba(160, 190, 210, 0.25);
       border-radius: 4px;
       padding: 8px 10px;
@@ -1322,17 +1545,16 @@
       transition: all 0.3s ease;
     }
 
-    @media (max-width: 800px) {
+    @media (max-width: 960px) {
       nav {
         padding: 0 5%;
         height: 64px;
       }
 
       #mobile-nav-toggle {
-        display: flex; /* Shows hamburger on mobile */
+        display: flex;
       }
 
-      /* Sliding Nordic Drawer */
       nav ul#nav-menu {
         display: flex !important;
         flex-direction: column;
@@ -1355,7 +1577,7 @@
       }
 
       nav ul#nav-menu.nav-open {
-        right: 0 !important; /* Slides into view */
+        right: 0 !important;
       }
 
       nav ul#nav-menu a {
@@ -1363,7 +1585,6 @@
         letter-spacing: 3px !important;
       }
 
-      /* Force the Tools container to match standard <li> layout */
       nav ul#nav-menu li.nav-dropdown {
         width: 100%;
         display: block;
@@ -1372,7 +1593,6 @@
         transform: none;
       }
 
-      /* Force the Tools button to match the exact font and indent of standard <a> links */
       nav ul#nav-menu .nav-dropdown-btn {
         width: 100%;
         display: flex;
@@ -1404,7 +1624,14 @@
         display: block !important;
       }
 
-      /* Animated 'X' when open */
+      nav ul#nav-menu .nav-r4-btn {
+        width: 100%;
+        text-align: center;
+        font-size: 12px;
+        padding: 11px 14px;
+        margin-top: 6px;
+      }
+
       #mobile-nav-toggle.open span:nth-child(1) {
         transform: translateY(7px) rotate(45deg);
       }
@@ -1414,7 +1641,6 @@
       #mobile-nav-toggle.open span:nth-child(3) {
         transform: translateY(-7px) rotate(-45deg);
       }
-    }
 
       .hero h1 {
         letter-spacing: 7px;
@@ -1443,10 +1669,6 @@
         order: 1;
       }
 
-      .shield-grid {
-        grid-template-columns: 1fr;
-      }
-
       .alliance-header {
         display: block;
       }
@@ -1461,7 +1683,6 @@
     }
 
     @media (max-width: 500px) {
-
       .hero h1 {
         font-size: 68px;
         letter-spacing: 5px;
@@ -1513,7 +1734,7 @@
       gap: 12px;
       margin-top: 30px;
       padding: 14px 32px;
-      background: #5865F2; /* Official Discord color */
+      background: #5865F2;
       color: #ffffff;
       text-decoration: none;
       font-family: "Cinzel", serif;
@@ -1570,14 +1791,14 @@
     }
 
     /* =========================================
-       NAV DROPDOWN (TOOLS) - PERFECT BASELINE FIX
+       NAV DROPDOWN (TOOLS)
     ========================================= */
     .nav-dropdown {
       position: relative;
       display: inline-flex;
       align-items: center;
       vertical-align: middle;
-      line-height: 1; /* Eliminates rogue parent font spacing */
+      line-height: 1;
     }
 
     .nav-dropdown-btn {
@@ -1587,7 +1808,7 @@
       font-family: "Inter", sans-serif;
       font-size: 10px;
       font-weight: 400;
-      line-height: 1; /* Matches the 10px line-height of adjacent <a> tags */
+      line-height: 1;
       letter-spacing: 3px;
       text-transform: uppercase;
       cursor: pointer;
@@ -1596,7 +1817,7 @@
       gap: 5px;
       padding: 0;
       margin: 0;
-      transform: translateY(1px); /* Nudges the text down to exact subpixel match with <a> */
+      transform: translateY(1px);
       transition: color .3s;
     }
 
@@ -1621,7 +1842,7 @@
     .nav-dropdown-content {
       display: none;
       position: absolute;
-      top: calc(100% + 14px);      /* Offsets cleanly below the 76px nav height */
+      top: calc(100% + 14px);
       right: 0;
       min-width: 270px;
       background: rgba(12, 17, 23, 0.95);
@@ -1634,7 +1855,6 @@
       text-align: left;
     }
 
-    /* Invisible bridge prevents menu from disappearing on cursor travel */
     .nav-dropdown-content::before {
       content: "";
       position: absolute;
@@ -1681,7 +1901,6 @@
       letter-spacing: 0.5px;
       text-transform: none;
     }
-    
   </style>
 </head>
 
@@ -1717,7 +1936,7 @@
       <li><a href="#chant">Chant</a></li>
       <li><a href="#discord">Discord</a></li>
 
-            <!-- TOOLS DROPDOWN -->
+      <!-- TOOLS DROPDOWN -->
       <li class="nav-dropdown">
         <button class="nav-dropdown-btn" type="button">
           Tools <span class="dropdown-arrow">▼</span>
@@ -1738,6 +1957,12 @@
         </div>
       </li>
 
+      <!-- R4/5 ADMIN LOGIN / LOGOUT IN NAV (DESKTOP + MOBILE DRAWER) -->
+      <li style="width: 100%; display: contents;">
+        <button type="button" id="nav-r4-auth-btn" class="nav-r4-btn">
+          R4/5 LOGIN
+        </button>
+      </li>
     </ul>
   </nav>
 
@@ -1867,14 +2092,14 @@
 
           </div>
 
-            <div class="founder-plaque">
-              <span class="plaque-rune">ᛟ</span>
-              <div class="plaque-text">
-                <small>FOUNDER OF GRIMM</small>
-                <strong>BROTHERGRIMM</strong>
-              </div>
-              <span class="plaque-note">First of the Hall</span>
+          <div class="founder-plaque">
+            <span class="plaque-rune">ᛟ</span>
+            <div class="plaque-text">
+              <small>FOUNDER OF GRIMM</small>
+              <strong>BROTHERGRIMM</strong>
             </div>
+            <span class="plaque-note">First of the Hall</span>
+          </div>
 
         </div>
 
@@ -1889,342 +2114,432 @@
 
     <section class="alliance" id="alliance">
 
-  <div class="alliance-inner">
+      <div class="alliance-inner">
 
-    <!-- ALLIANCE HEADER -->
+        <!-- ALLIANCE HEADER -->
 
-    <div class="alliance-header">
+        <div class="alliance-header">
 
-      <div>
-        <div class="section-label">
-          SERVER 2109
+          <div>
+            <div class="section-label">
+              SERVER 2109
+            </div>
+
+            <h2 class="section-title">
+              The <span>Alliance</span> Roster
+            </h2>
+          </div>
+
+          <p class="section-intro">
+            One banner. Many names. One family standing together beneath the
+            GRIMM oath.
+          </p>
+          
+          <div style="text-align: center; margin-top: 20px;">
+            <div class="server" style="margin-top: 0; display: inline-flex;">
+              MEMBERS:&nbsp;<span id="member-count" style="color: var(--ice);">...</span>&nbsp;/ 100
+            </div>
+          </div>
+
+          <!-- ADMIN ONLY: EDIT ROSTER BUTTON (HIDDEN UNTIL R4/5 LOGIN) -->
+          <div id="roster-admin-bar" class="roster-admin-bar" style="display: none;">
+            <button type="button" id="roster-edit-btn" class="roster-admin-btn">
+              ✎ EDIT ROSTER
+            </button>
+          </div>
+          
         </div>
 
-        <h2 class="section-title">
-          The <span>Alliance</span> Roster
-        </h2>
-      </div>
 
-      <p class="section-intro">
-        One banner. Many names. One family standing together beneath the
-        GRIMM oath.
-      </p>
-      
-      <div style="text-align: center; margin-top: 20px;">
-        <div class="server" style="margin-top: 0; display: inline-flex;">
-          MEMBERS:&nbsp;<span id="member-count" style="color: var(--ice);">...</span>&nbsp;/ 100
+        <!-- R5 -->
+
+        <div class="rank-label">
+          <span>ᛉ</span>
+          R5 — ALLIANCE LEADER
+          <span>ᛉ</span>
         </div>
-      </div>
-      
-    </div>
 
+        <div class="r5-card">
 
-    <!-- R5 -->
+          <div class="r5-rune">ᛉ</div>
 
-    <div class="rank-label">
-      <span>ᛉ</span>
-      R5 — ALLIANCE LEADER
-      <span>ᛉ</span>
-    </div>
+          <div class="r5-name">
+            Mouse
+          </div>
 
-    <div class="r5-card">
+          <div class="r5-title">
+            ALLIANCE LEADER
+          </div>
 
-      <div class="r5-rune">ᛉ</div>
+          <div class="r5-line"></div>
 
-      <div class="r5-name">
-        Mouse
-      </div>
+          <div class="r5-server">
+            GRIMM • SERVER 2109
+          </div>
 
-      <div class="r5-title">
-        ALLIANCE LEADER
-      </div>
-
-      <div class="r5-line"></div>
-
-      <div class="r5-server">
-        GRIMM • SERVER 2109
-      </div>
-
-    </div>
-
-
-    <!-- R4 -->
-
-    <div class="rank-label r4-label">
-      <span>ᚱ</span>
-      R4 — LEADERSHIP
-      <span>ᚱ</span>
-    </div>
-
-    <div class="r4-grid">
-
-      <div class="r4-card" data-role="WARLORD">Johnno</div>
-      <div class="r4-card" data-role="RECRUITER">Kristy</div>
-      <div class="r4-card" data-role="MUSE">NurmiTj</div>
-      <div class="r4-card" data-role="BUTLER">JP</div>
-      
-      <div class="r4-card">Yuki</div>
-      <div class="r4-card">05</div>
-      <div class="r4-card">Jedi</div>
-      <div class="r4-card">York</div>
-      <div class="r4-card">NiNa</div>
-
-    </div>
-
-
-    <!-- MEMBERS -->
-
-    <div class="rank-label members-label">
-      <span>ᚷ</span>
-      ALLIANCE MEMBERS
-      <span>ᚷ</span>
-    </div>
-
-    <div class="members-grid">
-      <!-- SAVED FOR FOUNDER RETURN:
-      <div class="founder-member-card" data-founder-role="ᛟ FOUNDER ᛟ">BROTHERGRIMM</div>
-      -->
-      <div>Brie</div>
-      <div>Toffl</div>
-      <div>ABC</div>
-      <div>Döniz the king</div>
-      <div>Metanoff</div>
-      <div>CoriMari</div>
-      <div>Matt</div>
-      <div>Dodo</div>
-      <div>Sentry</div>
-      <div>Fear and loathing</div>
-      <div>Tutat</div>
-      <div>Ellamm</div>
-      <div>Brand</div>
-      <div>LIV54</div>
-      <div>Panzer</div>
-      <div>Beaniiii</div>
-      <div>Luni2705</div>
-      <div>Lafi dk</div>
-      <div>PhoCow</div>
-      <div>MadeofMegabytes</div>
-      <div>Bluemorphooo</div>
-      <div>KrisVogn</div>
-      <div>Ruma</div>
-      <div>Kaczuhowicz</div>
-      <div>LeaveTomAlone</div>
-      <div>Manana</div>
-      <div>Godfried</div>
-      <div>Dzidson</div>
-      <div>RIP76</div>
-      <div>Sergei7878</div>
-      <div>Farce002</div>
-      <div>spacepunk</div>
-      <div>Velvet</div>
-      <div>Northern Redneck</div>
-      <div>mustaro</div>
-      <div>Larni Lou</div>
-      <div>AGUS Sarafudin</div>
-      <div>Laksaur70</div>
-      <div>JARVIS88</div>
-      <div>QueenOfScots</div>
-      <div>ChesterCooper</div>
-      <div>FRENKL</div>
-      <div>Truskawa87</div>
-      <div>Mdark11</div>
-      <div>Ramses147</div>
-      <div>AnarkiS</div>
-      <div>Art 013</div>
-      <div>tili786644</div>
-      <div>Cosmozob</div>
-      <div>GUNNERS777</div>
-      <div>sloody68</div>
-      <div>damsfr2</div>
-      <div>Togen Shirataki</div>
-      <div>Carpe Astra</div>
-      <div>MealDealMcneil</div>
-      <div>Gas7</div>
-      <div>ZARA the Beast</div>
-      <div>ANNArè</div>
-      <div>B0WER</div>
-      <div>Maverick The Sentry</div>
-      <div>waterstorm</div>
-      <div>BALDAlf il Nero</div>
-      <div>sauleh</div>
-      <div>Huber Tony</div>
-      <div>IMSpiker</div>
-      <div>Il Superiore</div>
-      <div>Alexio70</div>
-      <div>Ale</div>
-      <div>Framonte1</div>
-      <div>The CaspeR</div>
-      <div>Bïanca</div>
-
-    </div>
-
-  </div>
-
-      <!-- RAFFLE ACTION BUTTON -->
-    <div style="text-align: center; margin: 45px auto 20px;">
-      <button id="raffle-trigger-btn" style="
-        background: rgba(209, 138, 69, 0.15);
-        border: 1px solid rgba(209, 138, 69, 0.6);
-        color: #f0bd75;
-        font-family: 'Cinzel', serif;
-        font-size: 13px;
-        letter-spacing: 3px;
-        padding: 14px 28px;
-        cursor: pointer;
-        border-radius: 3px;
-        transition: all 0.3s ease;
-        box-shadow: 0 0 15px rgba(209, 138, 69, 0.2);
-      ">
-        ᛟ CAST THE RUNES (RAFFLE) ᛟ
-      </button>
-    </div>
-
-    <!-- RAFFLE WINNER MODAL -->
-    <div id="raffle-modal" style="
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 10000;
-      background: rgba(5, 8, 12, 0.88);
-      backdrop-filter: blur(8px);
-      align-items: center;
-      justify-content: center;
-    ">
-      <div style="
-        background: #0d1218;
-        border: 1px solid rgba(209, 138, 69, 0.5);
-        box-shadow: 0 0 35px rgba(0, 0, 0, 0.9), 0 0 20px rgba(209, 138, 69, 0.2);
-        padding: 35px 25px;
-        border-radius: 4px;
-        max-width: 420px;
-        width: 90%;
-        text-align: center;
-        position: relative;
-      ">
-        <div style="font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 3px; color: #d18a45; margin-bottom: 8px;">
-          THE GODS HAVE CHOSEN
         </div>
-        <div id="raffle-display-name" style="
+
+
+        <!-- R4 -->
+
+        <div class="rank-label r4-label">
+          <span>ᚱ</span>
+          R4 — LEADERSHIP
+          <span>ᚱ</span>
+        </div>
+
+        <div class="r4-grid">
+
+          <div class="r4-card" data-role="WARLORD">Johnno</div>
+          <div class="r4-card" data-role="RECRUITER">Kristy</div>
+          <div class="r4-card" data-role="MUSE">NurmiTj</div>
+          <div class="r4-card" data-role="BUTLER">JP</div>
+          
+          <div class="r4-card">Yuki</div>
+          <div class="r4-card">05</div>
+          <div class="r4-card">Jedi</div>
+          <div class="r4-card">York</div>
+          <div class="r4-card">NiNa</div>
+
+        </div>
+
+
+        <!-- MEMBERS -->
+
+        <div class="rank-label members-label">
+          <span>ᚷ</span>
+          ALLIANCE MEMBERS
+          <span>ᚷ</span>
+        </div>
+
+        <div class="members-grid">
+          <!-- SAVED FOR FOUNDER RETURN:
+          <div class="founder-member-card" data-founder-role="ᛟ FOUNDER ᛟ">BROTHERGRIMM</div>
+          -->
+          <div>Brie</div>
+          <div>Toffl</div>
+          <div>ABC</div>
+          <div>Döniz the king</div>
+          <div>Metanoff</div>
+          <div>CoriMari</div>
+          <div>Matt</div>
+          <div>Dodo</div>
+          <div>Sentry</div>
+          <div>Fear and loathing</div>
+          <div>Tutat</div>
+          <div>Ellamm</div>
+          <div>Brand</div>
+          <div>LIV54</div>
+          <div>Panzer</div>
+          <div>Beaniiii</div>
+          <div>Luni2705</div>
+          <div>Lafi dk</div>
+          <div>PhoCow</div>
+          <div>MadeofMegabytes</div>
+          <div>Bluemorphooo</div>
+          <div>KrisVogn</div>
+          <div>Ruma</div>
+          <div>Kaczuhowicz</div>
+          <div>LeaveTomAlone</div>
+          <div>Manana</div>
+          <div>Godfried</div>
+          <div>Dzidson</div>
+          <div>RIP76</div>
+          <div>Sergei7878</div>
+          <div>Farce002</div>
+          <div>spacepunk</div>
+          <div>Velvet</div>
+          <div>Northern Redneck</div>
+          <div>mustaro</div>
+          <div>Larni Lou</div>
+          <div>AGUS Sarafudin</div>
+          <div>Laksaur70</div>
+          <div>JARVIS88</div>
+          <div>QueenOfScots</div>
+          <div>ChesterCooper</div>
+          <div>FRENKL</div>
+          <div>Truskawa87</div>
+          <div>Mdark11</div>
+          <div>Ramses147</div>
+          <div>AnarkiS</div>
+          <div>Art 013</div>
+          <div>tili786644</div>
+          <div>Cosmozob</div>
+          <div>GUNNERS777</div>
+          <div>sloody68</div>
+          <div>damsfr2</div>
+          <div>Togen Shirataki</div>
+          <div>Carpe Astra</div>
+          <div>MealDealMcneil</div>
+          <div>Gas7</div>
+          <div>ZARA the Beast</div>
+          <div>ANNArè</div>
+          <div>B0WER</div>
+          <div>Maverick The Sentry</div>
+          <div>waterstorm</div>
+          <div>BALDAlf il Nero</div>
+          <div>sauleh</div>
+          <div>Huber Tony</div>
+          <div>IMSpiker</div>
+          <div>Il Superiore</div>
+          <div>Alexio70</div>
+          <div>Ale</div>
+          <div>Framonte1</div>
+          <div>The CaspeR</div>
+          <div>Bïanca</div>
+
+        </div>
+
+      </div>
+
+      <!-- ADMIN ONLY: RAFFLE ACTION BUTTON (HIDDEN UNTIL R4/5 LOGIN) -->
+      <div id="raffle-admin-wrapper" style="display: none; text-align: center; margin: 45px auto 20px;">
+        <button id="raffle-trigger-btn" style="
+          background: rgba(209, 138, 69, 0.15);
+          border: 1px solid rgba(209, 138, 69, 0.6);
+          color: #f0bd75;
           font-family: 'Cinzel', serif;
-          font-size: 26px;
-          letter-spacing: 2px;
-          color: #e5edf3;
-          min-height: 40px;
-          margin: 15px 0;
-          text-shadow: 0 0 12px rgba(240, 189, 117, 0.4);
-        ">
-          ...
-        </div>
-        <button onclick="document.getElementById('raffle-modal').style.display = 'none'" style="
-          background: transparent;
-          border: 1px solid rgba(160, 190, 210, 0.3);
-          color: #8da7b8;
-          font-family: 'Cinzel', serif;
-          font-size: 10px;
-          letter-spacing: 2px;
-          padding: 8px 18px;
+          font-size: 13px;
+          letter-spacing: 3px;
+          padding: 14px 28px;
           cursor: pointer;
-          margin-top: 10px;
+          border-radius: 3px;
+          transition: all 0.3s ease;
+          box-shadow: 0 0 15px rgba(209, 138, 69, 0.2);
         ">
-          CLOSE
+          ᛟ CAST THE RUNES (RAFFLE) ᛟ
         </button>
       </div>
-    </div>
 
-</section>
+      <!-- RAFFLE WINNER MODAL -->
+      <div id="raffle-modal" style="
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        background: rgba(5, 8, 12, 0.88);
+        backdrop-filter: blur(8px);
+        align-items: center;
+        justify-content: center;
+      ">
+        <div style="
+          background: #0d1218;
+          border: 1px solid rgba(209, 138, 69, 0.5);
+          box-shadow: 0 0 35px rgba(0, 0, 0, 0.9), 0 0 20px rgba(209, 138, 69, 0.2);
+          padding: 35px 25px;
+          border-radius: 4px;
+          max-width: 420px;
+          width: 90%;
+          text-align: center;
+          position: relative;
+        ">
+          <div style="font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 3px; color: #d18a45; margin-bottom: 8px;">
+            THE GODS HAVE CHOSEN
+          </div>
+          <div id="raffle-display-name" style="
+            font-family: 'Cinzel', serif;
+            font-size: 26px;
+            letter-spacing: 2px;
+            color: #e5edf3;
+            min-height: 40px;
+            margin: 15px 0;
+            text-shadow: 0 0 12px rgba(240, 189, 117, 0.4);
+          ">
+            ...
+          </div>
+          <button onclick="document.getElementById('raffle-modal').style.display = 'none'" style="
+            background: transparent;
+            border: 1px solid rgba(160, 190, 210, 0.3);
+            color: #8da7b8;
+            font-family: 'Cinzel', serif;
+            font-size: 10px;
+            letter-spacing: 2px;
+            padding: 8px 18px;
+            cursor: pointer;
+            margin-top: 10px;
+          ">
+            CLOSE
+          </button>
+        </div>
+      </div>
+
+      <!-- R4/5 KEY LOGIN MODAL -->
+      <div id="roster-login-modal" class="grimm-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+        <div class="grimm-modal-card" style="max-width: 420px;">
+          <div class="grimm-modal-header">
+            <div id="login-modal-title" class="grimm-modal-title">ᚦ R4/5 Login</div>
+            <button type="button" id="close-login-modal" class="grimm-modal-close" aria-label="Close">✕</button>
+          </div>
+          <div class="grimm-modal-body">
+            <p style="font-size: 13px; color: var(--ice-dim); line-height: 1.6;">
+              Enter the R4/5 access key to unlock live roster editing and raffle casting.
+            </p>
+            <input type="password" id="roster-key-input" class="editor-input" placeholder="Enter R4/5 access key..." autocomplete="off">
+            <div id="roster-login-status" class="editor-status-msg"></div>
+          </div>
+          <div class="grimm-modal-footer">
+            <button type="button" id="cancel-login-btn" class="editor-action-btn secondary">Cancel</button>
+            <button type="button" id="submit-login-btn" class="editor-action-btn">Unlock</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- R4/5 ROSTER EDITOR MODAL -->
+      <div id="roster-editor-modal" class="grimm-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editor-modal-title">
+        <div class="grimm-modal-card">
+          <div class="grimm-modal-header">
+            <div id="editor-modal-title" class="grimm-modal-title">✎ Manage GRIMM Roster</div>
+            <button type="button" id="close-editor-modal" class="grimm-modal-close" aria-label="Close">✕</button>
+          </div>
+          <div class="grimm-modal-body">
+
+            <!-- R5 LEADER -->
+            <div class="editor-block">
+              <h4>R5 — Alliance Leader</h4>
+              <div class="editor-row" style="margin-bottom: 0;">
+                <input type="text" id="edit-r5-name" class="editor-input" placeholder="R5 Leader Name" style="flex: 1; min-width: 180px;">
+              </div>
+            </div>
+
+            <!-- R4 LEADERSHIP -->
+            <div class="editor-block">
+              <h4>R4 — Leadership (Add / Remove)</h4>
+              <div class="editor-row">
+                <input type="text" id="new-r4-name" class="editor-input" placeholder="R4 Name" style="flex: 1; min-width: 140px;">
+                <select id="new-r4-role" class="editor-select">
+                  <option value="">No Role</option>
+                  <option value="WARLORD">WARLORD</option>
+                  <option value="RECRUITER">RECRUITER</option>
+                  <option value="MUSE">MUSE</option>
+                  <option value="BUTLER">BUTLER</option>
+                </select>
+                <button type="button" id="add-r4-btn" class="editor-action-btn">+ Add R4</button>
+              </div>
+              <div id="editor-r4-list" class="editor-tag-list"></div>
+            </div>
+
+            <!-- MEMBERS -->
+            <div class="editor-block">
+              <h4>Alliance Members (<span id="editor-member-count">0</span>)</h4>
+              <div class="editor-row">
+                <input type="text" id="new-member-name" class="editor-input" placeholder="Add member name..." style="flex: 1; min-width: 180px;">
+                <button type="button" id="add-member-btn" class="editor-action-btn">+ Add Member</button>
+              </div>
+              <div id="editor-member-list" class="editor-tag-list"></div>
+              <div style="margin-top: 12px;">
+                <label for="bulk-members-textarea" style="display: block; font-size: 11px; color: var(--ice-dim); margin-bottom: 6px;">
+                  Bulk Replace Members (one name or comma-separated per line):
+                </label>
+                <textarea id="bulk-members-textarea" class="editor-textarea" rows="4" style="width: 100%;" placeholder="PlayerOne, PlayerTwo&#10;PlayerThree"></textarea>
+                <div class="editor-row" style="margin-top: 8px; margin-bottom: 0;">
+                  <button type="button" id="apply-bulk-members-btn" class="editor-action-btn secondary">Replace Member List from Text</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="roster-editor-status" class="editor-status-msg"></div>
+          </div>
+          <div class="grimm-modal-footer">
+            <button type="button" id="cancel-editor-btn" class="editor-action-btn secondary">Cancel</button>
+            <button type="button" id="save-roster-btn" class="editor-action-btn">Save to Firebase</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
 
     <!-- ======================================
          ALLIANCE WAR TIMETABLE
     ======================================= -->
 
-<section id="schedule" class="schedule-section">
-  <div class="section-label">War Council</div>
-  <h2 class="section-title"><span>ALLIANCE</span> EVENT SCHEDULE</h2>
-  <p class="schedule-sub">Live countdowns synced to server time.</p>
+    <section id="schedule" class="schedule-section">
+      <div class="section-label">War Council</div>
+      <h2 class="section-title"><span>ALLIANCE</span> EVENT SCHEDULE</h2>
+      <p class="schedule-sub">Live countdowns synced to server time.</p>
 
-<!-- LIVE RESET & VS DAY STATUS BANNER -->
-<div class="vs-banner">
-  <div class="vs-banner-item">
-    <span class="vs-tag">DAILY RESET</span>
-    <div id="reset-timer" class="vs-value">--h --m --s</div>
-    <span class="vs-hint">00:00 Server Time</span>
-  </div>
-  <div class="vs-divider"></div>
-  <div class="vs-banner-item">
-    <span class="vs-tag">VS DUEL</span>
-    <div id="vs-day-name" class="vs-value">Loading...</div>
-    <span id="vs-day-desc" class="vs-hint">Evaluating server day...</span>
-  </div>
-</div>
-  
-  <div class="schedule-grid">
+      <!-- LIVE RESET & VS DAY STATUS BANNER -->
+      <div class="vs-banner">
+        <div class="vs-banner-item">
+          <span class="vs-tag">DAILY RESET</span>
+          <div id="reset-timer" class="vs-value">--h --m --s</div>
+          <span class="vs-hint">00:00 Server Time</span>
+        </div>
+        <div class="vs-divider"></div>
+        <div class="vs-banner-item">
+          <span class="vs-tag">VS DUEL</span>
+          <div id="vs-day-name" class="vs-value">Loading...</div>
+          <span id="vs-day-desc" class="vs-hint">Evaluating server day...</span>
+        </div>
+      </div>
+      
+      <div class="schedule-grid">
 
-    <!-- 1. Zombie Siege -->
-    <div class="event-card">
-      <div class="event-badge">DEFENSE</div>
-      <div class="event-rune">ᛉ</div>
-      <h3 class="event-name">Zombie Siege</h3>
-      <div class="event-time" 
-           data-event-type="weekly" 
-           data-server-days="1,4" 
-           data-server-hour="17" 
-           data-server-min="15">
-        Loading...
-      </div>
-      <div class="event-utc-hint">Mon &amp; Thu &bull; 17:15 Server Time</div>
-      <p class="event-notes">Troops on the wall. Reinforce weaker bases.</p>
-    </div>
+        <!-- 1. Zombie Siege -->
+        <div class="event-card">
+          <div class="event-badge">DEFENSE</div>
+          <div class="event-rune">ᛉ</div>
+          <h3 class="event-name">Zombie Siege</h3>
+          <div class="event-time" 
+               data-event-type="weekly" 
+               data-server-days="1,4" 
+               data-server-hour="17" 
+               data-server-min="15">
+            Loading...
+          </div>
+          <div class="event-utc-hint">Mon &amp; Thu &bull; 17:15 Server Time</div>
+          <p class="event-notes">Troops on the wall. Reinforce weaker bases.</p>
+        </div>
 
-    <!-- 2. Marshall Guard -->
-    <div class="event-card">
-      <div class="event-badge">RALLY</div>
-      <div class="event-rune">ᛏ</div>
-      <h3 class="event-name">Marshall Guard</h3>
-      <div class="event-time" 
-           data-event-type="alternating" 
-           data-anchor="2026-09-06" 
-           data-server-hour="18" 
-           data-server-min="0">
-        Loading...
-      </div>
-      <div class="event-utc-hint">Every 2 Days &bull; 18:00 Server Time</div>
-      <p class="event-notes">Rallies launch on the hour. Max attendance.</p>
-    </div>
+        <!-- 2. Marshall Guard -->
+        <div class="event-card">
+          <div class="event-badge">RALLY</div>
+          <div class="event-rune">ᛏ</div>
+          <h3 class="event-name">Marshall Guard</h3>
+          <div class="event-time" 
+               data-event-type="alternating" 
+               data-anchor="2026-09-06" 
+               data-server-hour="18" 
+               data-server-min="0">
+            Loading...
+          </div>
+          <div class="event-utc-hint">Every 2 Days &bull; 18:00 Server Time</div>
+          <p class="event-notes">Rallies launch on the hour. Max attendance.</p>
+        </div>
 
-    <!-- 3. Desert Storm -->
-    <div class="event-card">
-      <div class="event-badge">ALLIANCE WAR</div>
-      <div class="event-rune">ᛟ</div>
-      <h3 class="event-name">Desert Storm</h3>
-      <div class="event-time" 
-           data-event-type="weekly" 
-           data-server-days="5" 
-           data-server-hour="18" 
-           data-server-min="0">
-        Loading...
+        <!-- 3. Desert Storm -->
+        <div class="event-card">
+          <div class="event-badge">ALLIANCE WAR</div>
+          <div class="event-rune">ᛟ</div>
+          <h3 class="event-name">Desert Storm</h3>
+          <div class="event-time" 
+               data-event-type="weekly" 
+               data-server-days="5" 
+               data-server-hour="18" 
+               data-server-min="0">
+            Loading...
+          </div>
+          <div class="event-utc-hint">Friday &bull; 18:00 Server Time</div>
+          <p class="event-notes">Check DS Group Chats. Prepare your Squads.</p>
+        </div>
+        
+        <!-- 4. Enemy Buster Shield -->
+        <div class="event-card alert-card">
+          <div class="event-badge alert-badge">CRITICAL &bull; SHIELD UP</div>
+          <div class="event-rune">ᚦ</div>
+          <h3 class="event-name">Enemy Buster</h3>
+          <div class="event-time" 
+               data-event-type="weekly" 
+               data-server-days="6" 
+               data-server-hour="0" 
+               data-server-min="0">
+            Loading...
+          </div>
+          <div class="event-utc-hint">Saturday &bull; Server Reset</div>
+          <p class="event-notes">VS opponents incoming. Make sure to shield!</p>
+        </div>
+        
       </div>
-      <div class="event-utc-hint">Friday &bull; 18:00 Server Time</div>
-      <p class="event-notes">Check DS Group Chats. Prepare your Squads.</p>
-    </div>
-    
-<!-- 4. Enemy Buster Shield -->
-    <div class="event-card alert-card">
-      <div class="event-badge alert-badge">CRITICAL &bull; SHIELD UP</div>
-      <div class="event-rune">ᚦ</div>
-      <h3 class="event-name">Enemy Buster</h3>
-      <div class="event-time" 
-           data-event-type="weekly" 
-           data-server-days="6" 
-           data-server-hour="0" 
-           data-server-min="0">
-        Loading...
-      </div>
-      <div class="event-utc-hint">Saturday &bull; Server Reset</div>
-      <p class="event-notes">VS opponents incoming. Make sure to shield!</p>
-    </div>
-    
-  </div>
-</section>
+    </section>
     
     <!-- ======================================
          SONGS OF THE ALLIANCE SLIDER
@@ -2354,14 +2669,12 @@
                 width: 100%;
                 text-align: center;
               ">
-                <!-- Pre-Verse 1 -->
                 <p style="margin: 0 auto 24px; color: #829aaa; font-style: italic;">
                   Grimm, Grimm. Grimm, Grimm.<br>
                   Ooh, ooh, ooh, oh.<br>
                   Ooh, ooh, ooh, oh.
                 </p>
 
-                <!-- Verse 1 -->
                 <p style="margin: 0 auto 24px;">
                   Mouse at the gate, hand up high<br>
                   Eyes on the line, no step back, no cry<br>
@@ -2373,13 +2686,11 @@
                   One breath, one vow, one harder name
                 </p>
 
-                <!-- Pre-Chorus -->
                 <p style="margin: 0 auto 24px; color: #829aaa; font-style: italic; letter-spacing: 2.5px;">
                   Hear the shouts roll through, not one but a few<br>
                   Shoulder to shoulder, now we know what to do
                 </p>
 
-                <!-- Chorus -->
                 <p style="margin: 0 auto 28px; color: var(--ice, #ffffff); font-weight: 700; letter-spacing: 2.5px; text-shadow: 0 0 12px rgba(229, 237, 243, 0.25);">
                   Grimm, Grimm, we come as one<br>
                   Grimm, Grimm, till the battle's done<br>
@@ -2388,7 +2699,6 @@
                   Grimm, Grimm. Grimm, Grimm.
                 </p>
 
-                <!-- Verse 2 -->
                 <p style="margin: 0 auto 24px;">
                   Dust on the boots, steel in the chest<br>
                   No one gets left, every soul with the rest<br>
@@ -2400,13 +2710,11 @@
                   Mouse says move and the dark gets clear
                 </p>
 
-                <!-- Pre-Chorus -->
                 <p style="margin: 0 auto 24px; color: #829aaa; font-style: italic; letter-spacing: 2.5px;">
                   Hear that shout roll through. Not one but a few<br>
                   When the ground shakes hard. We stand in two by two
                 </p>
 
-                <!-- Chorus -->
                 <p style="margin: 0 auto 28px; color: var(--ice, #ffffff); font-weight: 700; letter-spacing: 2.5px; text-shadow: 0 0 12px rgba(229, 237, 243, 0.25);">
                   Grimm, Grimm, we come as one<br>
                   Grimm, Grimm, till the battle's done<br>
@@ -2415,7 +2723,6 @@
                   Grimm, Grimm. Grimm, Grimm.
                 </p>
 
-                <!-- Verse 3 -->
                 <p style="margin: 0 auto 24px;">
                   If the night wants our names, Let it choke on the sound<br>
                   Every scar, every chain gets left on the ground<br>
@@ -2423,7 +2730,6 @@
                   No fear in the fall, only fire in the blaze
                 </p>
 
-                <!-- Outro-Chorus -->
                 <p style="margin: 0 auto; color: var(--ice, #ffffff); font-weight: 700; letter-spacing: 2.8px; text-shadow: 0 0 12px rgba(229, 237, 243, 0.3);">
                   Grimm, Grimm, we come as one<br>
                   Grimm, Grimm, till the battle's done<br>
@@ -2500,7 +2806,7 @@
       </div>
     </section>
 
-<!-- ======================================
+    <!-- ======================================
          DISCORD SANCTUARY
     ======================================= -->
 
@@ -2521,13 +2827,12 @@
           ENTER DISCORD
         </a>
       </div>
-      
     </section>
     
   </main>
 
 
- <!-- ======================================
+  <!-- ======================================
        FOOTER
   ======================================= -->
 
@@ -2586,12 +2891,10 @@
 
 
   <!-- ======================================
-       ALLIANCE SCRIPTS (CONSOLIDATED)
+       ALLIANCE SCRIPTS (ATMOSPHERE, TIMERS, NAV)
   ======================================= -->
   <script>
-    // --------------------------------------------------
     // 1. PARALLAX EFFECT
-    // --------------------------------------------------
     const mountains = document.querySelector(".mountains");
     window.addEventListener("scroll", () => {
       const scroll = window.scrollY;
@@ -2600,9 +2903,7 @@
       }
     });
 
-    // --------------------------------------------------
     // 2. DUAL-TRACK AUDIO & SLIDER SYSTEM
-    // --------------------------------------------------
     const audioPlaylist = [
       "audio/grimm%20blood%20oath.mp3",
       "audio/victory%20or%20the%20end.mp3"
@@ -2650,7 +2951,6 @@
       }
     }
 
-    // Carousel Navigation
     window.goToSongSlide = function(index) {
       currentSongIndex = index;
       const track = document.getElementById("song-track");
@@ -2677,7 +2977,6 @@
       goToSongSlide(prevIndex);
     };
 
-    // Touch Swipe Detection for Phones
     const carouselEl = document.getElementById("song-carousel");
     let touchStartX = 0;
     let touchEndX = 0;
@@ -2690,32 +2989,15 @@
       carouselEl.addEventListener("touchend", (e) => {
         touchEndX = e.changedTouches[0].screenX;
         if (touchStartX - touchEndX > 50) {
-          nextSongSlide(); // Swiped left
+          nextSongSlide();
         } else if (touchEndX - touchStartX > 50) {
-          prevSongSlide(); // Swiped right
+          prevSongSlide();
         }
       }, { passive: true });
     }
 
-    // --------------------------------------------------
-    // 3. AUTOMATIC MEMBER ROSTER COUNTER
-    // --------------------------------------------------
-    function updateMemberCount() {
-      const membersGridCount = document.querySelectorAll(".members-grid div").length;
-      const r4Count = document.querySelectorAll(".r4-grid .r4-card").length;
-      const r5Count = document.querySelectorAll(".r5-card").length;
-      const totalCount = membersGridCount + r4Count + r5Count;
-      
-      const countElement = document.getElementById("member-count");
-      if (countElement) {
-        countElement.innerText = totalCount;
-      }
-    }
-
-    // --------------------------------------------------
-    // 4. SERVER RESET & LIVE TIMETABLE COUNTDOWNS
-    // --------------------------------------------------
-    const SERVER_OFFSET_HOURS = -2; // Server runs 2 hours behind standard UTC
+    // 3. SERVER RESET & LIVE TIMETABLE COUNTDOWNS
+    const SERVER_OFFSET_HOURS = -2;
 
     const VS_SCHEDULE = [
       { name: "Day 7 • Rest & Prep", desc: "Have the day off. Collect your Rewards." },
@@ -2832,100 +3114,7 @@
       });
     }
 
-    // --------------------------------------------------
-    // 5. PROTECTED MEMBER RAFFLE (JUMPING GLOW)
-    // --------------------------------------------------
-    const RAFFLE_KEY = "GRMMGRMM";
-    let isOfficerAuthenticated = sessionStorage.getItem("grimm_officer_auth") === "true";
-    const raffleBtn = document.getElementById("raffle-trigger-btn");
-
-    if (raffleBtn) {
-      raffleBtn.addEventListener("click", () => {
-        if (!isOfficerAuthenticated) {
-          const inputKey = prompt("ᚦ ENTER R4 / R5 WAR COUNCIL KEY TO CAST RUNES:");
-          if (inputKey === RAFFLE_KEY) {
-            isOfficerAuthenticated = true;
-            sessionStorage.setItem("grimm_officer_auth", "true");
-          } else {
-            if (inputKey !== null) {
-              alert("Access denied. The runes remain silent.");
-            }
-            return;
-          }
-        }
-
-        const memberCells = Array.from(document.querySelectorAll(".members-grid div"))
-          .filter(el => el.textContent.trim().length > 0);
-
-        if (memberCells.length === 0) return;
-
-        raffleBtn.disabled = true;
-        raffleBtn.style.opacity = "0.5";
-        raffleBtn.style.cursor = "not-allowed";
-
-        memberCells.forEach(el => el.classList.remove("raffle-scanning", "raffle-winner"));
-
-        let currentIndex = Math.floor(Math.random() * memberCells.length);
-        let delay = 120;       // Slower, clearer start (was 40ms)
-        let totalJumps = 0;
-        const minJumps = 35;   // Sustained hops before braking begins
-
-        function jumpToNext() {
-          if (memberCells[currentIndex]) {
-            memberCells[currentIndex].classList.remove("raffle-scanning");
-          }
-
-          // Pick a random box, ensuring it doesn't pick the exact same box twice in a row
-          let nextIndex;
-          do {
-            nextIndex = Math.floor(Math.random() * memberCells.length);
-          } while (nextIndex === currentIndex && memberCells.length > 1);
-
-          currentIndex = nextIndex;
-          const activeCell = memberCells[currentIndex];
-          activeCell.classList.add("raffle-scanning");
-          activeCell.scrollIntoView({ behavior: "smooth", block: "nearest" });
-
-          totalJumps++;
-
-          // Smooth, dramatic deceleration
-          if (totalJumps > minJumps) {
-            delay *= 1.08;     // Gradual braking (was 1.12)
-          }
-
-          // Stops when the delay between jumps stretches past ~600ms
-          if (delay > 600) {
-            activeCell.classList.remove("raffle-scanning");
-            activeCell.classList.add("raffle-winner");
-
-            raffleBtn.disabled = false;
-            raffleBtn.style.opacity = "1";
-            raffleBtn.style.cursor = "pointer";
-
-            setTimeout(() => {
-              const modal = document.getElementById("raffle-modal");
-              const display = document.getElementById("raffle-display-name");
-              if (modal && display) {
-                display.textContent = activeCell.textContent.trim();
-                modal.style.display = "flex";
-              }
-            }, 700);
-
-            return;
-          }
-
-          setTimeout(jumpToNext, delay);
-        }
-
-        jumpToNext();
-      });
-    }
-
-    // --------------------------------------------------
-    // 6. INITIALIZATION
-    // --------------------------------------------------
     document.addEventListener("DOMContentLoaded", () => {
-      updateMemberCount();
       updateTimetableCountdowns();
       updateLiveServerReset();
 
@@ -2935,9 +3124,7 @@
       }, 1000);
     });
 
-    // --------------------------------------------------
-    // MOBILE NAVIGATION DRAWER CONTROLLER
-    // --------------------------------------------------
+    // 4. MOBILE NAVIGATION DRAWER CONTROLLER
     const navBtn = document.getElementById("mobile-nav-toggle");
     const navList = document.getElementById("nav-menu");
     const dropdownLi = document.querySelector(".nav-dropdown");
@@ -2949,11 +3136,10 @@
         navList.classList.toggle("nav-open");
       });
 
-      // Tap on 'Tools' expands the sub-links on mobile
       if (dropdownLi) {
         const dropBtn = dropdownLi.querySelector(".nav-dropdown-btn");
         dropBtn.addEventListener("click", (e) => {
-          if (window.innerWidth <= 800) {
+          if (window.innerWidth <= 960) {
             e.preventDefault();
             e.stopPropagation();
             dropdownLi.classList.toggle("mobile-expanded");
@@ -2961,7 +3147,6 @@
         });
       }
 
-      // Close menu when tapping any regular anchor link
       document.querySelectorAll("#nav-menu a:not(.dropdown-item)").forEach(link => {
         link.addEventListener("click", () => {
           navBtn.classList.remove("open");
@@ -2969,7 +3154,6 @@
         });
       });
 
-      // Close menu when tapping anywhere outside the drawer
       document.addEventListener("click", (e) => {
         if (!navList.contains(e.target) && !navBtn.contains(e.target)) {
           navBtn.classList.remove("open");
@@ -2977,7 +3161,516 @@
         }
       });
     }
-    
+  </script>
+
+  <!-- ======================================
+       FIREBASE ROSTER, R4/5 ADMIN MODE & PROTECTED RAFFLE
+  ======================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getDatabase,
+      ref,
+      get,
+      set,
+      onValue
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD1ZTnczwBeMmkIvdXTecI4ePtN_CcuD_E",
+      authDomain: "grimm-homepage.firebaseapp.com",
+      databaseURL: "https://grimm-homepage-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "grimm-homepage",
+      storageBucket: "grimm-homepage.firebasestorage.app",
+      messagingSenderId: "733219512461",
+      appId: "1:733219512461:web:8163d4ab309e215c9602c4"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const ROSTER_PATH = "alliance_roster";
+    const KEYS_PATH = "homepage_editor_keys";
+    const SESSION_AUTH_KEY = "grimm_homepage_r45_auth";
+
+    const DEFAULT_ROSTER = {
+      r5: {
+        name: "Mouse",
+        title: "ALLIANCE LEADER",
+        serverLine: "GRIMM • SERVER 2109"
+      },
+      r4: [
+        { name: "Johnno", role: "WARLORD" },
+        { name: "Kristy", role: "RECRUITER" },
+        { name: "NurmiTj", role: "MUSE" },
+        { name: "JP", role: "BUTLER" },
+        { name: "Yuki", role: "" },
+        { name: "05", role: "" },
+        { name: "Jedi", role: "" },
+        { name: "York", role: "" },
+        { name: "NiNa", role: "" }
+      ],
+      members: [
+        "Brie", "Toffl", "ABC", "Döniz the king", "Metanoff", "CoriMari", "Matt", "Dodo",
+        "Sentry", "Fear and loathing", "Tutat", "Ellamm", "Brand", "LIV54", "Panzer",
+        "Beaniiii", "Luni2705", "Lafi dk", "PhoCow", "MadeofMegabytes", "Bluemorphooo",
+        "KrisVogn", "Ruma", "Kaczuhowicz", "LeaveTomAlone", "Manana", "Godfried",
+        "Dzidson", "RIP76", "Sergei7878", "Farce002", "spacepunk", "Velvet",
+        "Northern Redneck", "mustaro", "Larni Lou", "AGUS Sarafudin", "Laksaur70",
+        "JARVIS88", "QueenOfScots", "ChesterCooper", "FRENKL", "Truskawa87", "Mdark11",
+        "Ramses147", "AnarkiS", "Art 013", "tili786644", "Cosmozob", "GUNNERS777",
+        "sloody68", "damsfr2", "Togen Shirataki", "Carpe Astra", "MealDealMcneil", "Gas7",
+        "ZARA the Beast", "ANNArè", "B0WER", "Maverick The Sentry", "waterstorm",
+        "BALDAlf il Nero", "sauleh", "Huber Tony", "IMSpiker", "Il Superiore", "Alexio70",
+        "Ale", "Framonte1", "The CaspeR", "Bïanca"
+      ]
+    };
+
+    let currentRoster = structuredClone(DEFAULT_ROSTER);
+    let draftRoster = structuredClone(DEFAULT_ROSTER);
+    let isOfficerAuthenticated = sessionStorage.getItem(SESSION_AUTH_KEY) === "true";
+
+    function normalizeRoster(raw) {
+      if (!raw || typeof raw !== "object") return structuredClone(DEFAULT_ROSTER);
+
+      const r5Name = raw.r5 && typeof raw.r5.name === "string" && raw.r5.name.trim()
+        ? raw.r5.name.trim()
+        : DEFAULT_ROSTER.r5.name;
+
+      const r4List = Array.isArray(raw.r4)
+        ? raw.r4
+            .map(item => {
+              if (typeof item === "string") return { name: item.trim(), role: "" };
+              if (item && typeof item === "object") {
+                return {
+                  name: String(item.name || "").trim(),
+                  role: String(item.role || "").trim().toUpperCase()
+                };
+              }
+              return null;
+            })
+            .filter(x => x && x.name.length > 0)
+        : structuredClone(DEFAULT_ROSTER.r4);
+
+      const memberList = Array.isArray(raw.members)
+        ? raw.members
+            .map(m => (typeof m === "string" ? m.trim() : String(m?.name || "").trim()))
+            .filter(Boolean)
+        : structuredClone(DEFAULT_ROSTER.members);
+
+      return {
+        r5: {
+          name: r5Name,
+          title: (raw.r5 && raw.r5.title) || DEFAULT_ROSTER.r5.title,
+          serverLine: (raw.r5 && raw.r5.serverLine) || DEFAULT_ROSTER.r5.serverLine
+        },
+        r4: r4List,
+        members: memberList
+      };
+    }
+
+    function renderRosterToDOM(roster) {
+      const r5NameEl = document.querySelector(".r5-name");
+      if (r5NameEl) r5NameEl.textContent = roster.r5.name;
+
+      const r4Grid = document.querySelector(".r4-grid");
+      if (r4Grid) {
+        r4Grid.innerHTML = "";
+        roster.r4.forEach(officer => {
+          const card = document.createElement("div");
+          card.className = "r4-card";
+          if (officer.role) {
+            card.setAttribute("data-role", officer.role);
+          }
+          card.textContent = officer.name;
+          r4Grid.appendChild(card);
+        });
+      }
+
+      const membersGrid = document.querySelector(".members-grid");
+      if (membersGrid) {
+        membersGrid.innerHTML = "";
+        roster.members.forEach(memberName => {
+          const cell = document.createElement("div");
+          cell.textContent = memberName;
+          membersGrid.appendChild(cell);
+        });
+      }
+
+      const totalCount = 1 + roster.r4.length + roster.members.length;
+      const countEl = document.getElementById("member-count");
+      if (countEl) countEl.textContent = String(totalCount);
+    }
+
+    function syncAuthUI() {
+      const navAuthBtn = document.getElementById("nav-r4-auth-btn");
+      const adminBar = document.getElementById("roster-admin-bar");
+      const raffleWrap = document.getElementById("raffle-admin-wrapper");
+
+      if (navAuthBtn) {
+        navAuthBtn.textContent = isOfficerAuthenticated ? "R4/5 LOGOUT" : "R4/5 LOGIN";
+        navAuthBtn.classList.toggle("logged-in", isOfficerAuthenticated);
+      }
+      if (adminBar) {
+        adminBar.style.display = isOfficerAuthenticated ? "flex" : "none";
+      }
+      if (raffleWrap) {
+        raffleWrap.style.display = isOfficerAuthenticated ? "block" : "none";
+      }
+    }
+
+    async function verifyKeyInFirebase(enteredKey) {
+      const cleanKey = String(enteredKey || "").trim();
+      if (!cleanKey) return false;
+      const snap = await get(ref(db, `${KEYS_PATH}/${cleanKey}`));
+      return snap.exists() && snap.val() === true;
+    }
+
+    // Login Modal & Navbar Auth Button Controls
+    const navAuthBtn = document.getElementById("nav-r4-auth-btn");
+    const loginModal = document.getElementById("roster-login-modal");
+    const closeLoginBtn = document.getElementById("close-login-modal");
+    const cancelLoginBtn = document.getElementById("cancel-login-btn");
+    const submitLoginBtn = document.getElementById("submit-login-btn");
+    const keyInput = document.getElementById("roster-key-input");
+    const loginStatus = document.getElementById("roster-login-status");
+
+    let pendingAfterLoginAction = null;
+
+    function openLoginModal(afterAction = null) {
+      // Close mobile drawer if open
+      const navBtn = document.getElementById("mobile-nav-toggle");
+      const navList = document.getElementById("nav-menu");
+      if (navBtn) navBtn.classList.remove("open");
+      if (navList) navList.classList.remove("nav-open");
+
+      pendingAfterLoginAction = afterAction;
+      if (loginStatus) loginStatus.textContent = "";
+      if (keyInput) {
+        keyInput.value = "";
+        setTimeout(() => keyInput.focus(), 40);
+      }
+      if (loginModal) loginModal.classList.add("open");
+    }
+
+    function closeLoginModal() {
+      pendingAfterLoginAction = null;
+      if (loginModal) loginModal.classList.remove("open");
+    }
+
+    async function handleLoginSubmit() {
+      if (!keyInput) return;
+      submitLoginBtn.disabled = true;
+      if (loginStatus) loginStatus.textContent = "Verifying key against Firebase...";
+
+      try {
+        const valid = await verifyKeyInFirebase(keyInput.value);
+        if (valid) {
+          isOfficerAuthenticated = true;
+          sessionStorage.setItem(SESSION_AUTH_KEY, "true");
+          syncAuthUI();
+          const callback = pendingAfterLoginAction;
+          closeLoginModal();
+          if (typeof callback === "function") callback();
+        } else {
+          if (loginStatus) loginStatus.textContent = "Invalid R4/5 key.";
+        }
+      } catch (err) {
+        console.error("Key check error:", err);
+        if (loginStatus) loginStatus.textContent = "Could not verify key. Check database rules/connection.";
+      } finally {
+        submitLoginBtn.disabled = false;
+      }
+    }
+
+    if (navAuthBtn) {
+      navAuthBtn.addEventListener("click", () => {
+        if (isOfficerAuthenticated) {
+          isOfficerAuthenticated = false;
+          sessionStorage.removeItem(SESSION_AUTH_KEY);
+          syncAuthUI();
+          const navBtn = document.getElementById("mobile-nav-toggle");
+          const navList = document.getElementById("nav-menu");
+          if (navBtn) navBtn.classList.remove("open");
+          if (navList) navList.classList.remove("nav-open");
+        } else {
+          openLoginModal(null);
+        }
+      });
+    }
+
+    if (closeLoginBtn) closeLoginBtn.addEventListener("click", closeLoginModal);
+    if (cancelLoginBtn) cancelLoginBtn.addEventListener("click", closeLoginModal);
+    if (submitLoginBtn) submitLoginBtn.addEventListener("click", handleLoginSubmit);
+    if (keyInput) {
+      keyInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") handleLoginSubmit();
+      });
+    }
+
+    // Editor Modal Controls
+    const editorModal = document.getElementById("roster-editor-modal");
+    const editBtn = document.getElementById("roster-edit-btn");
+    const closeEditorBtn = document.getElementById("close-editor-modal");
+    const cancelEditorBtn = document.getElementById("cancel-editor-btn");
+    const saveRosterBtn = document.getElementById("save-roster-btn");
+    const r5NameInput = document.getElementById("edit-r5-name");
+    const newR4NameInput = document.getElementById("new-r4-name");
+    const newR4RoleSelect = document.getElementById("new-r4-role");
+    const addR4Btn = document.getElementById("add-r4-btn");
+    const r4ListContainer = document.getElementById("editor-r4-list");
+    const newMemberInput = document.getElementById("new-member-name");
+    const addMemberBtn = document.getElementById("add-member-btn");
+    const memberListContainer = document.getElementById("editor-member-list");
+    const editorMemberCountEl = document.getElementById("editor-member-count");
+    const bulkTextarea = document.getElementById("bulk-members-textarea");
+    const applyBulkBtn = document.getElementById("apply-bulk-members-btn");
+    const editorStatus = document.getElementById("roster-editor-status");
+
+    function renderEditorLists() {
+      if (r5NameInput) r5NameInput.value = draftRoster.r5.name;
+
+      if (r4ListContainer) {
+        r4ListContainer.innerHTML = "";
+        draftRoster.r4.forEach((officer, idx) => {
+          const chip = document.createElement("div");
+          chip.className = "editor-chip";
+          const span = document.createElement("span");
+          span.textContent = officer.name;
+          chip.appendChild(span);
+          if (officer.role) {
+            const small = document.createElement("small");
+            small.textContent = officer.role;
+            chip.appendChild(small);
+          }
+          const rmBtn = document.createElement("button");
+          rmBtn.type = "button";
+          rmBtn.title = "Remove R4";
+          rmBtn.textContent = "×";
+          rmBtn.addEventListener("click", () => {
+            draftRoster.r4.splice(idx, 1);
+            renderEditorLists();
+          });
+          chip.appendChild(rmBtn);
+          r4ListContainer.appendChild(chip);
+        });
+      }
+
+      if (memberListContainer) {
+        memberListContainer.innerHTML = "";
+        draftRoster.members.forEach((name, idx) => {
+          const chip = document.createElement("div");
+          chip.className = "editor-chip";
+          const span = document.createElement("span");
+          span.textContent = name;
+          const rmBtn = document.createElement("button");
+          rmBtn.type = "button";
+          rmBtn.title = "Remove Member";
+          rmBtn.textContent = "×";
+          rmBtn.addEventListener("click", () => {
+            draftRoster.members.splice(idx, 1);
+            renderEditorLists();
+          });
+          chip.appendChild(span);
+          chip.appendChild(rmBtn);
+          memberListContainer.appendChild(chip);
+        });
+      }
+
+      if (editorMemberCountEl) {
+        editorMemberCountEl.textContent = String(draftRoster.members.length);
+      }
+      if (bulkTextarea) {
+        bulkTextarea.value = draftRoster.members.join("\n");
+      }
+    }
+
+    function openEditorModal() {
+      if (!isOfficerAuthenticated) {
+        openLoginModal(openEditorModal);
+        return;
+      }
+      draftRoster = structuredClone(currentRoster);
+      if (editorStatus) editorStatus.textContent = "";
+      renderEditorLists();
+      if (editorModal) editorModal.classList.add("open");
+    }
+
+    function closeEditorModal() {
+      if (editorModal) editorModal.classList.remove("open");
+    }
+
+    if (editBtn) editBtn.addEventListener("click", openEditorModal);
+    if (closeEditorBtn) closeEditorBtn.addEventListener("click", closeEditorModal);
+    if (cancelEditorBtn) cancelEditorBtn.addEventListener("click", closeEditorModal);
+
+    if (addR4Btn) {
+      addR4Btn.addEventListener("click", () => {
+        const name = (newR4NameInput?.value || "").trim();
+        const role = (newR4RoleSelect?.value || "").trim().toUpperCase();
+        if (!name) return;
+        draftRoster.r4.push({ name, role });
+        newR4NameInput.value = "";
+        renderEditorLists();
+      });
+    }
+
+    if (addMemberBtn) {
+      addMemberBtn.addEventListener("click", () => {
+        const name = (newMemberInput?.value || "").trim();
+        if (!name) return;
+        draftRoster.members.push(name);
+        newMemberInput.value = "";
+        renderEditorLists();
+      });
+    }
+
+    if (newMemberInput) {
+      newMemberInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          addMemberBtn?.click();
+        }
+      });
+    }
+
+    if (applyBulkBtn) {
+      applyBulkBtn.addEventListener("click", () => {
+        const rawText = bulkTextarea?.value || "";
+        const parsed = rawText
+          .split(/[\r\n,]+/)
+          .map(s => s.trim())
+          .filter(Boolean);
+        draftRoster.members = parsed;
+        renderEditorLists();
+        if (editorStatus) editorStatus.textContent = `Updated draft with ${parsed.length} members. Click "Save to Firebase" to publish.`;
+      });
+    }
+
+    if (saveRosterBtn) {
+      saveRosterBtn.addEventListener("click", async () => {
+        if (!isOfficerAuthenticated) {
+          openLoginModal(() => saveRosterBtn.click());
+          return;
+        }
+        saveRosterBtn.disabled = true;
+        if (editorStatus) editorStatus.textContent = "Saving roster to Firebase...";
+
+        try {
+          const finalRoster = {
+            r5: {
+              name: (r5NameInput?.value || "").trim() || DEFAULT_ROSTER.r5.name,
+              title: DEFAULT_ROSTER.r5.title,
+              serverLine: DEFAULT_ROSTER.r5.serverLine
+            },
+            r4: draftRoster.r4,
+            members: draftRoster.members
+          };
+          await set(ref(db, ROSTER_PATH), finalRoster);
+          if (editorStatus) editorStatus.textContent = "Saved live roster to Firebase!";
+          setTimeout(closeEditorModal, 450);
+        } catch (err) {
+          console.error("Save roster error:", err);
+          if (editorStatus) editorStatus.textContent = "Failed to save roster. Check Firebase rules.";
+        } finally {
+          saveRosterBtn.disabled = false;
+        }
+      });
+    }
+
+    // Protected Raffle (only visible & runnable when logged in as R4/5)
+    const raffleBtn = document.getElementById("raffle-trigger-btn");
+    function runRaffleAnimation() {
+      const memberCells = Array.from(document.querySelectorAll(".members-grid div"))
+        .filter(el => el.textContent.trim().length > 0);
+
+      if (memberCells.length === 0 || !raffleBtn) return;
+
+      raffleBtn.disabled = true;
+      raffleBtn.style.opacity = "0.5";
+      raffleBtn.style.cursor = "not-allowed";
+
+      memberCells.forEach(el => el.classList.remove("raffle-scanning", "raffle-winner"));
+
+      let currentIndex = Math.floor(Math.random() * memberCells.length);
+      let delay = 120;
+      let totalJumps = 0;
+      const minJumps = 35;
+
+      function jumpToNext() {
+        if (memberCells[currentIndex]) {
+          memberCells[currentIndex].classList.remove("raffle-scanning");
+        }
+
+        let nextIndex;
+        do {
+          nextIndex = Math.floor(Math.random() * memberCells.length);
+        } while (nextIndex === currentIndex && memberCells.length > 1);
+
+        currentIndex = nextIndex;
+        const activeCell = memberCells[currentIndex];
+        activeCell.classList.add("raffle-scanning");
+        activeCell.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+        totalJumps++;
+        if (totalJumps > minJumps) {
+          delay *= 1.08;
+        }
+
+        if (delay > 600) {
+          activeCell.classList.remove("raffle-scanning");
+          activeCell.classList.add("raffle-winner");
+
+          raffleBtn.disabled = false;
+          raffleBtn.style.opacity = "1";
+          raffleBtn.style.cursor = "pointer";
+
+          setTimeout(() => {
+            const modal = document.getElementById("raffle-modal");
+            const display = document.getElementById("raffle-display-name");
+            if (modal && display) {
+              display.textContent = activeCell.textContent.trim();
+              modal.style.display = "flex";
+            }
+          }, 700);
+
+          return;
+        }
+
+        setTimeout(jumpToNext, delay);
+      }
+
+      jumpToNext();
+    }
+
+    if (raffleBtn) {
+      raffleBtn.addEventListener("click", () => {
+        if (!isOfficerAuthenticated) return;
+        runRaffleAnimation();
+      });
+    }
+
+    // Subscribe to live roster & seed if empty
+    syncAuthUI();
+    renderRosterToDOM(currentRoster);
+
+    const rosterRef = ref(db, ROSTER_PATH);
+    onValue(rosterRef, async (snapshot) => {
+      if (snapshot.exists()) {
+        currentRoster = normalizeRoster(snapshot.val());
+        renderRosterToDOM(currentRoster);
+      } else {
+        currentRoster = structuredClone(DEFAULT_ROSTER);
+        renderRosterToDOM(currentRoster);
+        try {
+          await set(rosterRef, DEFAULT_ROSTER);
+        } catch (err) {
+          console.warn("Could not seed initial roster:", err);
+        }
+      }
+    }, (err) => {
+      console.error("Roster subscription error:", err);
+    });
   </script>
   
 </body>
