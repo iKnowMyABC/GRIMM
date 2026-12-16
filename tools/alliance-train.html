@@ -34,7 +34,7 @@
       --success-green: #2ecc71;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background: var(--dark);
@@ -1173,7 +1173,7 @@
       onValue 
     } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-database.js";
 
-    // 1. FIREBASE CONFIGURATION
+    // 1. FIREBASE CONFIGURATION (ALLIANCE TRAIN + LIVE HOMEPAGE ROSTER)
     const firebaseConfig = {
       apiKey: "AIzaSyCSION80Hed9ttE4MqmOxapPax1dXLu47o",
       authDomain: "alliance-train.firebaseapp.com",
@@ -1184,8 +1184,21 @@
       appId: "1:701762951078:web:68c04116cb3b272eeb6167"
     };
 
+    const homepageFirebaseConfig = {
+      apiKey: "AIzaSyD1ZTnczwBeMmkIvdXTecI4ePtN_CcuD_E",
+      authDomain: "grimm-homepage.firebaseapp.com",
+      databaseURL: "https://grimm-homepage-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "grimm-homepage",
+      storageBucket: "grimm-homepage.firebasestorage.app",
+      messagingSenderId: "733219512461",
+      appId: "1:733219512461:web:8163d4ab309e215c9602c4"
+    };
+
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
+
+    const homepageApp = initializeApp(homepageFirebaseConfig, "homepage");
+    const homepageDb = getDatabase(homepageApp);
 
     // 2. LIVE HOMEPAGE ROSTER SYNC
     let ALLIANCE_ROSTER = [];
@@ -1385,8 +1398,55 @@
       }
       return null;
     }
-    
-    async function syncRosterFromHomepage() {
+
+    const PREFERRED_R4_ORDER = [
+      "Mouse",
+      "Kristy",
+      "Yuki",
+      "BurnieMac",
+      "JP",
+      "Johnno",
+      "NurmiTj",
+      "NiNa",
+      "05",
+      "York",
+      "Jedi"
+    ];
+
+    async function applyRosterData(r5Name, rawR4List, memberNames) {
+      R5_LEADER = (r5Name || "Mouse").trim();
+
+      const liveR4Cards = [
+        R5_LEADER,
+        ...rawR4List
+          .map(item => (typeof item === "string" ? item.trim() : String(item?.name || "").trim()))
+          .filter(name => name.length > 0)
+      ];
+
+      const activeOrdered = PREFERRED_R4_ORDER.filter(name => liveR4Cards.includes(name));
+      const extraR4s = liveR4Cards.filter(name => !PREFERRED_R4_ORDER.includes(name));
+
+      R4_ROSTER = [...activeOrdered, ...extraR4s];
+
+      const cleanMembers = memberNames
+        .map(m => (typeof m === "string" ? m.trim() : String(m?.name || "").trim()))
+        .filter(name => name.length > 0);
+
+      ALLIANCE_ROSTER = [...R4_ROSTER, ...cleanMembers];
+      poolsData.r4 = [...R4_ROSTER];
+
+      const sheetVS = await fetchTop15FromGoogleSheet();
+      poolsData.vs = (sheetVS && sheetVS.length > 0) ? sheetVS : ALLIANCE_ROSTER.slice(1, 16);
+
+      const sheetDS = await fetchDSFromGoogleSheet();
+      poolsData.ds = (sheetDS && sheetDS.length > 0) ? sheetDS : ALLIANCE_ROSTER.slice(5, 25);
+
+      poolsData.donors = ALLIANCE_ROSTER.slice(1, 11);
+
+      initCounts();
+    }
+
+    async function syncRosterFromStaticHTMLFallback() {
       try {
         const response = await fetch("../index.html");
         const htmlText = await response.text();
@@ -1394,57 +1454,44 @@
         const doc = parser.parseFromString(htmlText, "text/html");
 
         const r5El = doc.querySelector(".r5-name");
-        if (r5El) R5_LEADER = r5El.innerText.trim();
+        const r5Name = r5El ? r5El.innerText.trim() : "Mouse";
+        const r4Names = Array.from(doc.querySelectorAll(".r4-grid .r4-card")).map(c => c.innerText.trim());
+        const memberNames = Array.from(doc.querySelectorAll(".members-grid div")).map(d => d.innerText.trim());
 
-        // 1. Fixed R4 Rotation Sequence (including Mouse)
-        const PREFERRED_R4_ORDER = [
-          "Mouse",
-          "Kristy",
-          "Yuki",
-          "BurnieMac",
-          "JP",
-          "Johnno",
-          "NurmiTj",
-          "NiNa",
-          "05",
-          "York",
-          "Jedi"
-        ];
-
-        // 2. Read live R4 cards from index.html AND include R5_LEADER (Mouse)
-        const liveR4Cards = [
-          R5_LEADER,
-          ...Array.from(doc.querySelectorAll(".r4-grid .r4-card"))
-            .map(card => card.innerText.trim())
-            .filter(name => name.length > 0)
-        ];
-
-        // 3. Keep sequence, drop removed officers, append new recruits to tail
-        const activeOrdered = PREFERRED_R4_ORDER.filter(name => liveR4Cards.includes(name));
-        const extraR4s = liveR4Cards.filter(name => !PREFERRED_R4_ORDER.includes(name));
-
-        R4_ROSTER = [...activeOrdered, ...extraR4s];
-
-        const memberNames = Array.from(doc.querySelectorAll(".members-grid div"))
-          .map(div => div.innerText.trim())
-          .filter(name => name.length > 0);
-
-        ALLIANCE_ROSTER = [...R4_ROSTER, ...memberNames];
-
-        poolsData.r4 = [...R4_ROSTER];
-
-        const sheetVS = await fetchTop15FromGoogleSheet();
-        poolsData.vs = (sheetVS && sheetVS.length > 0) ? sheetVS : ALLIANCE_ROSTER.slice(1, 16);
-
-        const sheetDS = await fetchDSFromGoogleSheet();
-        poolsData.ds = (sheetDS && sheetDS.length > 0) ? sheetDS : ALLIANCE_ROSTER.slice(5, 25);
-
-        poolsData.donors = ALLIANCE_ROSTER.slice(1, 11);
-
-        initCounts();
+        await applyRosterData(r5Name, r4Names, memberNames);
       } catch (err) {
-        console.warn("Homepage sync fallback triggered:", err);
+        console.warn("Static HTML roster fallback failed:", err);
       }
+    }
+
+    function syncRosterFromHomepageFirebase() {
+      return new Promise((resolve) => {
+        let initialResolved = false;
+
+        onValue(ref(homepageDb, "alliance_roster"), async (snapshot) => {
+          if (snapshot.exists()) {
+            const data = snapshot.val();
+            const r5Name = data.r5?.name || "Mouse";
+            const r4List = Array.isArray(data.r4) ? data.r4 : [];
+            const members = Array.isArray(data.members) ? data.members : [];
+            await applyRosterData(r5Name, r4List, members);
+          } else if (!initialResolved) {
+            await syncRosterFromStaticHTMLFallback();
+          }
+
+          if (!initialResolved) {
+            initialResolved = true;
+            resolve();
+          }
+        }, async (err) => {
+          console.warn("Homepage Firebase roster read failed, using fallback:", err);
+          if (!initialResolved) {
+            await syncRosterFromStaticHTMLFallback();
+            initialResolved = true;
+            resolve();
+          }
+        });
+      });
     }
 
     // 3. FIREBASE REALTIME LISTENERS
@@ -1452,7 +1499,6 @@
       onValue(ref(db, "alliance_train/active_schedule"), (snapshot) => {
         const data = snapshot.val();
         if (data) {
-          // Backward compatible: if legacy single-train object exists at root, map it to train1
           if (data.train1 || data.train2) {
             liveSchedules.train1 = data.train1 || null;
             liveSchedules.train2 = data.train2 || null;
@@ -1488,7 +1534,6 @@
 
     // 4. TRAIN SWITCHER & TABLE RENDERER
     function setActiveTrain(trainKey) {
-      // Save any manual edits currently on screen before switching tabs
       snapshotCurrentManualSlots();
       activeTrain = trainKey;
 
@@ -1586,7 +1631,6 @@
         setEditable("slot-fri-vip", true);
       }
 
-      // Saturday & Sunday are identical across both trains
       document.getElementById("sub-sat-cond").innerHTML = "Chosen for <strong>Weekend Honors</strong> (SvS, VS, etc. — decided by R4)";
       document.getElementById("sub-sat-vip").innerHTML = "<strong>Driver's choice</strong> (Decided independently)";
       document.getElementById("sub-sun-cond").innerHTML = "Chosen for <strong>Weekend Honors</strong> (SvS, VS, etc. — decided by R4)";
@@ -1604,11 +1648,9 @@
       const published = isT1 ? liveSchedules.train1 : liveSchedules.train2;
       const trainLabel = isT1 ? "TRAIN #1" : "TRAIN #2";
 
-      // Update draft indicator dots on tabs
       document.getElementById("dot-draft-1").style.display = stagedDrafts.train1 ? "inline-block" : "none";
       document.getElementById("dot-draft-2").style.display = stagedDrafts.train2 ? "inline-block" : "none";
 
-      // Update staging banner for currently viewed train
       const banner = document.getElementById("staging-banner");
       const bannerText = document.getElementById("staging-banner-text");
       const publishBtn = document.getElementById("btn-confirm-publish");
@@ -1930,7 +1972,6 @@
 
     function generateTrain1Draft() {
       const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
-      // Find last confirmed Train #1 entry to avoid repeating the same day picks
       const lastTrain1 = scheduleHistory.find(h => (h.trainNum || 1) === 1) || null;
 
       const drawEligible = (candidates, disallowedList = []) => {
@@ -1978,7 +2019,6 @@
     }
 
     function generateTrain2Draft() {
-      // Strict in-order R4 Rotation Monday–Friday + Driver's Choice VIPs
       stagedDrafts.train2 = {
         trainNum: 2,
         monday: { cond: peekNextR4Cond(0), vip: "Driver's Choice" },
@@ -2167,7 +2207,6 @@
       try {
         await remove(ref(db, `alliance_train/history/${fbKey}`));
 
-        // Rewind R4 queue if deleting the most recent Train #2 entry
         const latestTrain2 = scheduleHistory.find(h => h.trainNum === 2);
         if (targetTrainNum === 2 && latestTrain2 && latestTrain2.firebaseKey === fbKey && target.savedCondIdx !== undefined) {
           r4CondIndex = target.savedCondIdx;
@@ -2176,7 +2215,6 @@
           });
         }
 
-        // Update active_schedule for that specific train if deleting its latest published entry
         const remainingForTrain = scheduleHistory.filter(h => (h.trainNum || 1) === targetTrainNum && h.firebaseKey !== fbKey);
         const nextLatestForTrain = remainingForTrain[0] || null;
         const activeChildPath = targetTrainNum === 2 ? "alliance_train/active_schedule/train2" : "alliance_train/active_schedule/train1";
@@ -2274,7 +2312,7 @@
 
     // INITIALIZATION
     (async function init() {
-      await syncRosterFromHomepage();
+      await syncRosterFromHomepageFirebase();
       initFirebaseSync();
       updateAuthUI();
       setActiveTrain("TRAIN_1");
