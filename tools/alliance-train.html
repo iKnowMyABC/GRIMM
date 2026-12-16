@@ -2057,7 +2057,7 @@
       }
 
       document.getElementById("modal-selected-count").innerText =
-        `${activeList.length} Active • Next Mon: ${modalR4Draft.nextName || "---"}`;
+        `${activeList.length} Active • Next Monday: ${modalR4Draft.nextName || "---"}`;
 
       modalR4Draft.order.forEach((name, idx) => {
         const isPaused = modalR4Draft.paused.includes(name);
@@ -2071,7 +2071,7 @@
             <input type="checkbox" ${!isPaused ? "checked" : ""} title="Include in Train #2 rotation" />
             <span class="r4-pos-num">#${idx + 1}</span>
             <span style="font-weight: 700; color: ${isNext ? "var(--vip-gold-light)" : "var(--white)"}; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${name}</span>
-            ${isNext ? `<span class="r4-next-pill">NEXT MON</span>` : ""}
+            ${isNext ? `<span class="r4-next-pill">NEXT MONDAY</span>` : ""}
           </div>
           <div class="r4-order-actions">
             ${!isPaused && !isNext ? `<button type="button" class="btn-r4-set-next" title="Set as next Monday's Train #2 Conductor">SET NEXT</button>` : ""}
