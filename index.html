@@ -1688,7 +1688,7 @@
     }
 
     /* =========================================
-       AUDIO CONTROLS (BOTTOM-RIGHT)
+       MINI MUSIC PLAYER (BOTTOM-RIGHT)
     ========================================= */
 
     .audio-dock {
@@ -1696,53 +1696,131 @@
       bottom: 24px;
       right: 24px;
       z-index: 55;
+      font-family: "Cinzel", serif;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    /* Compact always-visible bar */
+    .audio-mini-bar {
       display: flex;
       align-items: center;
       gap: 6px;
+      background: rgba(12, 17, 23, 0.88);
+      border: 1px solid rgba(160, 190, 210, 0.3);
+      border-radius: 4px;
+      padding: 6px 8px;
+      backdrop-filter: blur(8px);
     }
 
     .audio-dock-btn {
-      background: rgba(12, 17, 23, 0.85);
-      border: 1px solid rgba(160, 190, 210, 0.3);
+      background: transparent;
+      border: 1px solid transparent;
       color: var(--ice);
-      padding: 10px 14px;
-      border-radius: 4px;
+      padding: 5px 8px;
+      border-radius: 3px;
       font-family: "Cinzel", serif;
       font-size: 11px;
-      letter-spacing: 2px;
+      letter-spacing: 1.5px;
       cursor: pointer;
-      backdrop-filter: blur(8px);
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      transition: all 0.25s ease;
+      gap: 6px;
+      transition: all 0.2s ease;
       white-space: nowrap;
     }
 
     .audio-dock-btn:hover {
-      border-color: var(--fire-light);
+      border-color: rgba(240, 189, 117, 0.5);
       color: #ffe2a8;
+      background: rgba(240, 189, 117, 0.08);
+    }
+
+    /* Expandable player card */
+    .audio-panel {
+      width: 265px;
+      background: rgba(10, 15, 21, 0.96);
+      border: 1px solid rgba(160, 190, 210, 0.3);
+      border-radius: 6px;
+      padding: 14px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .audio-dock.open .audio-panel {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .audio-panel-header {
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: var(--ice-dim);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .audio-track-title {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: var(--white);
+      margin-bottom: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .audio-progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    #audio-seek {
+      width: 100%;
+      accent-color: var(--fire-light);
+      cursor: pointer;
+      height: 4px;
+    }
+
+    .audio-time-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: "Inter", sans-serif;
+      font-size: 10px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ice-dim);
+    }
+
+    .audio-panel-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .audio-panel-controls .audio-dock-btn {
+      border-color: rgba(160, 190, 210, 0.22);
+      padding: 6px 10px;
+      font-size: 11px;
     }
 
     @media (max-width: 600px) {
-      .quick-links-widget {
-        bottom: 16px;
-        left: 16px;
-      }
-      #quick-links-toggle {
-        padding: 9px 12px;
-        font-size: 10px;
-        letter-spacing: 1.5px;
-      }
       .audio-dock {
         bottom: 16px;
         right: 16px;
-        gap: 4px;
       }
-      .audio-dock-btn {
-        padding: 9px 11px;
-        font-size: 10px;
-        letter-spacing: 1.3px;
+      .audio-panel {
+        width: 240px;
       }
     }
 
@@ -3164,21 +3242,45 @@
 
 
   <!-- ======================================
-       AUDIO CONTROLS (BOTTOM-RIGHT)
+       MINI MUSIC PLAYER (BOTTOM-RIGHT)
   ======================================= -->
 
   <div class="audio-dock" id="audio-dock">
-    <button id="audio-toggle" class="audio-dock-btn" type="button" title="Toggle Sound">
-      <span id="audio-icon">♪</span>
-      <span id="audio-status">SOUND: ON</span>
-    </button>
-    <button id="audio-next-btn" class="audio-dock-btn" type="button" title="Next Song">
-      <span>⏭</span>
-      <span id="audio-track-label">T1</span>
-    </button>
+    <!-- Expandable Player Card -->
+    <div class="audio-panel" id="audio-panel" aria-hidden="true">
+      <div class="audio-panel-header">Now Playing</div>
+      <div class="audio-track-title" id="audio-track-title">GRIMM Blood Oath</div>
+
+      <div class="audio-progress-wrap">
+        <input type="range" id="audio-seek" min="0" max="100" value="0" step="0.1" aria-label="Seek audio">
+        <div class="audio-time-row">
+          <span id="audio-current-time">0:00</span>
+          <span id="audio-duration">0:00</span>
+        </div>
+      </div>
+
+      <div class="audio-panel-controls">
+        <button id="audio-prev-btn" class="audio-dock-btn" type="button" title="Previous Track">⏮</button>
+        <button id="audio-panel-play-btn" class="audio-dock-btn" type="button" title="Play / Pause">▶</button>
+        <button id="audio-stop-btn" class="audio-dock-btn" type="button" title="Stop">⏹</button>
+        <button id="audio-panel-next-btn" class="audio-dock-btn" type="button" title="Next Track">⏭</button>
+      </div>
+    </div>
+
+    <!-- Compact Always-Visible Bar -->
+    <div class="audio-mini-bar">
+      <button id="audio-toggle" class="audio-dock-btn" type="button" title="Play / Pause">
+        <span id="audio-icon">▶</span>
+        <span id="audio-status">OFF</span>
+      </button>
+      <button id="audio-next-btn" class="audio-dock-btn" type="button" title="Next Track">⏭</button>
+      <button id="audio-expand-btn" class="audio-dock-btn" type="button" title="Open Player" aria-expanded="false" aria-controls="audio-panel">
+        ▲
+      </button>
+    </div>
   </div>
 
-  <audio id="bg-music" loop>
+  <audio id="bg-music" loop preload="metadata">
     <source src="audio/grimm%20blood%20oath.mp3" type="audio/mpeg">
   </audio>
 
@@ -3196,89 +3298,140 @@
       }
     });
 
-    // 2. DUAL-TRACK AUDIO, NEXT-SONG DOCK & SLIDER SYSTEM
+    // 2. DUAL-TRACK MINI MUSIC PLAYER & SLIDER SYSTEM
     const audioPlaylist = [
-      { src: "audio/grimm%20blood%20oath.mp3", label: "T1" },
-      { src: "audio/victory%20or%20the%20end.mp3", label: "T2" }
+      { src: "audio/grimm%20blood%20oath.mp3", title: "GRIMM Blood Oath" },
+      { src: "audio/victory%20or%20the%20end.mp3", title: "Victory or the End" }
     ];
 
     let currentSongIndex = 0;
     const audio = document.getElementById("bg-music");
+    const audioDock = document.getElementById("audio-dock");
+    const audioPanel = document.getElementById("audio-panel");
+    const expandBtn = document.getElementById("audio-expand-btn");
+
     const toggleBtn = document.getElementById("audio-toggle");
+    const panelPlayBtn = document.getElementById("audio-panel-play-btn");
+    const stopBtn = document.getElementById("audio-stop-btn");
+    const prevBtn = document.getElementById("audio-prev-btn");
     const nextTrackBtn = document.getElementById("audio-next-btn");
+    const panelNextBtn = document.getElementById("audio-panel-next-btn");
+
     const audioStatus = document.getElementById("audio-status");
     const audioIcon = document.getElementById("audio-icon");
-    const trackLabel = document.getElementById("audio-track-label");
+    const trackTitleEl = document.getElementById("audio-track-title");
+    const seekSlider = document.getElementById("audio-seek");
+    const currentTimeEl = document.getElementById("audio-current-time");
+    const durationEl = document.getElementById("audio-duration");
+
+    function formatTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
 
     function syncAudioUI() {
-      if (trackLabel) {
-        trackLabel.textContent = audioPlaylist[currentSongIndex]?.label || `T${currentSongIndex + 1}`;
-      }
-      if (!audio) return;
-      if (audio.paused) {
-        if (audioStatus) audioStatus.innerText = "SOUND: OFF";
-        if (audioIcon) audioIcon.innerText = "✕";
-      } else {
-        if (audioStatus) audioStatus.innerText = "SOUND: ON";
-        if (audioIcon) audioIcon.innerText = "♪";
-      }
+      const track = audioPlaylist[currentSongIndex];
+      if (trackTitleEl && track) trackTitleEl.textContent = track.title;
+
+      const isPlaying = audio && !audio.paused;
+      if (audioIcon) audioIcon.textContent = isPlaying ? "⏸" : "▶";
+      if (audioStatus) audioStatus.textContent = isPlaying ? "ON" : "OFF";
+      if (panelPlayBtn) panelPlayBtn.textContent = isPlaying ? "⏸" : "▶";
     }
 
     function applySongSlideUI(index) {
       const track = document.getElementById("song-track");
       const dots = document.querySelectorAll(".song-dot");
-      if (track) {
-        track.style.transform = `translateX(-${index * 50}%)`;
+      if (track) track.style.transform = `translateX(-${index * 50}%)`;
+      dots.forEach((d, i) => d.classList.toggle("active", i === index));
+    }
+
+    function togglePlayPause() {
+      if (!audio) return;
+      if (audio.paused) {
+        audio.play().then(syncAudioUI).catch(err => console.error("Audio play error:", err));
+      } else {
+        audio.pause();
+        syncAudioUI();
       }
-      dots.forEach((d, i) => {
-        d.classList.toggle("active", i === index);
-      });
-      if (trackLabel) {
-        trackLabel.textContent = audioPlaylist[index]?.label || `T${index + 1}`;
-      }
+    }
+
+    function stopAudio() {
+      if (!audio) return;
+      audio.pause();
+      audio.currentTime = 0;
+      if (seekSlider) seekSlider.value = 0;
+      if (currentTimeEl) currentTimeEl.textContent = "0:00";
+      syncAudioUI();
     }
 
     function playActiveSong() {
       if (!audio) return;
       const wasPlaying = !audio.paused;
       audio.src = audioPlaylist[currentSongIndex].src;
+      audio.load();
+      if (seekSlider) seekSlider.value = 0;
+      if (currentTimeEl) currentTimeEl.textContent = "0:00";
       if (wasPlaying) {
-        audio.play().catch(err => console.log("Audio play error:", err));
+        audio.play().then(syncAudioUI).catch(err => console.log("Audio play error:", err));
+      } else {
+        syncAudioUI();
       }
-      syncAudioUI();
     }
 
     if (audio) {
       audio.volume = 0.05;
 
-      window.addEventListener("click", (e) => {
-        if (
-          e.target.closest("#audio-dock") ||
-          e.target.closest("#quick-links-widget") ||
-          e.target.closest(".song-nav-btn") ||
-          e.target.closest(".song-dot")
-        ) return;
-        if (audio.paused) {
-          audio.play().then(syncAudioUI).catch((err) => console.error("Audio playback error:", err));
+      // Update duration when metadata loads
+      audio.addEventListener("loadedmetadata", () => {
+        if (durationEl) durationEl.textContent = formatTime(audio.duration);
+        if (seekSlider) seekSlider.max = audio.duration || 100;
+      });
+
+      // Live progress bar & timer updates
+      audio.addEventListener("timeupdate", () => {
+        if (currentTimeEl) currentTimeEl.textContent = formatTime(audio.currentTime);
+        if (seekSlider && Number.isFinite(audio.duration)) {
+          seekSlider.value = audio.currentTime;
         }
-      }, { once: true });
+      });
 
-      if (toggleBtn) {
-        toggleBtn.addEventListener("click", () => {
-          if (audio.paused) {
-            audio.play().then(syncAudioUI).catch(err => console.error("Audio play error:", err));
-          } else {
-            audio.pause();
-            syncAudioUI();
-          }
+      // Seek when dragging slider
+      if (seekSlider) {
+        seekSlider.addEventListener("input", () => {
+          audio.currentTime = Number(seekSlider.value);
+          if (currentTimeEl) currentTimeEl.textContent = formatTime(audio.currentTime);
         });
       }
 
-      if (nextTrackBtn) {
-        nextTrackBtn.addEventListener("click", () => {
-          window.nextSongSlide();
-        });
-      }
+      if (toggleBtn) toggleBtn.addEventListener("click", togglePlayPause);
+      if (panelPlayBtn) panelPlayBtn.addEventListener("click", togglePlayPause);
+      if (stopBtn) stopBtn.addEventListener("click", stopAudio);
+      if (prevBtn) prevBtn.addEventListener("click", () => window.prevSongSlide());
+      if (nextTrackBtn) nextTrackBtn.addEventListener("click", () => window.nextSongSlide());
+      if (panelNextBtn) panelNextBtn.addEventListener("click", () => window.nextSongSlide());
+    }
+
+    // Expand / Collapse player card
+    if (expandBtn && audioDock && audioPanel) {
+      expandBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = audioDock.classList.toggle("open");
+        expandBtn.textContent = isOpen ? "▼" : "▲";
+        expandBtn.setAttribute("aria-expanded", String(isOpen));
+        audioPanel.setAttribute("aria-hidden", String(!isOpen));
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!audioDock.contains(e.target)) {
+          audioDock.classList.remove("open");
+          expandBtn.textContent = "▲";
+          expandBtn.setAttribute("aria-expanded", "false");
+          audioPanel.setAttribute("aria-hidden", "true");
+        }
+      });
     }
 
     window.goToSongSlide = function(index) {
@@ -3294,25 +3447,6 @@
     window.prevSongSlide = function() {
       window.goToSongSlide(currentSongIndex - 1);
     };
-
-    const carouselEl = document.getElementById("song-carousel");
-    let touchStartX = 0;
-    let touchEndX = 0;
-
-    if (carouselEl) {
-      carouselEl.addEventListener("touchstart", (e) => {
-        touchStartX = e.changedTouches[0].screenX;
-      }, { passive: true });
-
-      carouselEl.addEventListener("touchend", (e) => {
-        touchEndX = e.changedTouches[0].screenX;
-        if (touchStartX - touchEndX > 50) {
-          nextSongSlide();
-        } else if (touchEndX - touchStartX > 50) {
-          prevSongSlide();
-        }
-      }, { passive: true });
-    }
 
     // 3. SERVER RESET & LIVE TIMETABLE COUNTDOWNS
     const SERVER_OFFSET_HOURS = -2;
