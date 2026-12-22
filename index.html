@@ -749,7 +749,7 @@
       margin-right: auto;
     }
 
-    .roster-admin-bar {
+    .admin-bar {
       display: flex;
       justify-content: center;
       gap: 12px;
@@ -757,7 +757,7 @@
       margin: 18px auto 0;
     }
 
-    .roster-admin-btn {
+    .admin-btn {
       background: rgba(209, 138, 69, 0.16);
       border: 1px solid rgba(209, 138, 69, 0.6);
       color: var(--fire-light);
@@ -772,7 +772,7 @@
       box-shadow: 0 0 14px rgba(209, 138, 69, 0.18);
     }
 
-    .roster-admin-btn:hover {
+    .admin-btn:hover {
       border-color: var(--fire-light);
       color: #ffffff;
       background: rgba(209, 138, 69, 0.28);
@@ -2329,6 +2329,13 @@
     <span class="notice-track" id="grimm-notice-text"></span>
   </div>
 
+  <!-- ADMIN ONLY: EDIT NOTICE BANNER (HIDDEN UNTIL R4/5 LOGIN) -->
+  <div id="banner-admin-bar" class="admin-bar" style="display: none;">
+    <button type="button" id="open-banner-editor-btn" class="admin-btn">
+      ⚑ NOTICE BANNER
+    </button>
+  </div>
+
   <!-- ======================================
        THE FROZEN REALM
   ======================================= -->
@@ -2504,13 +2511,10 @@
             </div>
           </div>
 
-          <!-- ADMIN ONLY: EDIT ROSTER & NOTICE BANNER (HIDDEN UNTIL R4/5 LOGIN) -->
-          <div id="roster-admin-bar" class="roster-admin-bar" style="display: none;">
-            <button type="button" id="roster-edit-btn" class="roster-admin-btn">
+          <!-- ADMIN ONLY: EDIT ROSTER (HIDDEN UNTIL R4/5 LOGIN) -->
+          <div id="roster-admin-bar" class="admin-bar" style="display: none;">
+            <button type="button" id="roster-edit-btn" class="admin-btn">
               ✎ EDIT ROSTER
-            </button>
-            <button type="button" id="open-banner-editor-btn" class="roster-admin-btn">
-              ⚑ NOTICE BANNER
             </button>
           </div>
 
@@ -3829,6 +3833,7 @@
     function syncAuthUI() {
       const navAuthBtn = document.getElementById("nav-r4-auth-btn");
       const adminBar = document.getElementById("roster-admin-bar");
+      const bannerAdminBar = document.getElementById("banner-admin-bar");
       const raffleWrap = document.getElementById("raffle-admin-wrapper");
 
       if (navAuthBtn) {
@@ -3837,6 +3842,9 @@
       }
       if (adminBar) {
         adminBar.style.display = isOfficerAuthenticated ? "flex" : "none";
+      }
+      if (bannerAdminBar) {
+        bannerAdminBar.style.display = isOfficerAuthenticated ? "flex" : "none";
       }
       if (raffleWrap) {
         raffleWrap.style.display = isOfficerAuthenticated ? "block" : "none";
