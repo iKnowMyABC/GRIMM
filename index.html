@@ -202,6 +202,79 @@
     }
 
     /* =========================================
+       ALLIANCE NOTICE BANNER (UNDER NAV)
+    ========================================= */
+
+    #grimm-notice-banner {
+      display: none;
+      position: fixed;
+      top: 76px;
+      left: 0;
+      width: 100%;
+      z-index: 29;
+      overflow: hidden;
+      font-family: "Cinzel", serif;
+      font-size: 12px;
+      letter-spacing: 2px;
+      line-height: 1.5;
+      padding: 9px 16px;
+      text-align: center;
+      border-bottom: 1px solid rgba(160, 190, 210, 0.28);
+      backdrop-filter: blur(10px);
+    }
+
+    #grimm-notice-banner.is-visible {
+      display: block;
+    }
+
+    #grimm-notice-banner.style-normal {
+      background: rgba(10, 17, 25, 0.92);
+      color: var(--ice);
+      border-bottom-color: rgba(160, 190, 210, 0.35);
+    }
+
+    #grimm-notice-banner.style-urgent {
+      background: rgba(48, 16, 12, 0.94);
+      color: #ffd6a5;
+      border-bottom-color: rgba(235, 130, 80, 0.6);
+      box-shadow: 0 2px 16px rgba(220, 80, 40, 0.25);
+    }
+
+    #grimm-notice-banner.mode-static .notice-track {
+      display: inline-block;
+      max-width: 1100px;
+      white-space: normal;
+    }
+
+    #grimm-notice-banner.mode-scrolling {
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    #grimm-notice-banner.mode-scrolling .notice-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: grimmTicker 22s linear infinite;
+    }
+
+    #grimm-notice-banner.mode-scrolling:hover .notice-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes grimmTicker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    @media (max-width: 960px) {
+      #grimm-notice-banner {
+        top: 64px;
+        font-size: 11px;
+        letter-spacing: 1.4px;
+      }
+    }
+
+    /* =========================================
        HERO — THE FROZEN REALM
     ========================================= */
 
@@ -311,7 +384,7 @@
     .hero-content {
       position: relative;
       z-index: 5;
-      padding: 100px 20px 60px;
+      padding: 112px 20px 60px;
     }
 
     .rune-line {
@@ -619,7 +692,7 @@
       color: #80776f;
       font-size: 10px;
     }
-    
+
     .founder-plaque {
       margin-top: 20px;
       padding: 14px 18px;
@@ -704,7 +777,7 @@
       color: #ffffff;
       background: rgba(209, 138, 69, 0.28);
     }
-    
+
     .rank-label {
       text-align: center;
       margin: 65px 0 25px;
@@ -827,7 +900,7 @@
       top: -8px;
       left: 50%;
       transform: translateX(-50%);
-      background: #0b0f14; 
+      background: #0b0f14;
       padding: 1px 8px;
 
       font-family: "Cinzel", serif;
@@ -951,9 +1024,9 @@
     }
 
     /* =========================================
-       FOUNDER MEMBER CARD (NORMAL MEMBER + GLACIAL BORDER & PILL)
+       FOUNDER MEMBER CARD
     ========================================= */
-    
+
     .members-grid div.founder-member-card {
       position: relative;
       border: 1px solid rgba(120, 180, 232, 0.7) !important;
@@ -1277,7 +1350,7 @@
         height: 1px;
       }
     }
-    
+
     /* =========================================
        WAR TIMETABLE
     ========================================= */
@@ -1382,7 +1455,7 @@
       border-color: rgba(255, 100, 100, 0.4);
       background: rgba(220, 50, 50, 0.12);
     }
-    
+
     /* =========================================
        SONGS / ATMOSPHERE SLIDER
     ========================================= */
@@ -1517,6 +1590,160 @@
       font-size: 9px;
       letter-spacing: 2px;
       color: #3e4b54;
+    }
+
+    /* =========================================
+       FLOATING QUICK LINKS (BOTTOM-LEFT)
+    ========================================= */
+
+    .quick-links-widget {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 55;
+      font-family: "Cinzel", serif;
+    }
+
+    #quick-links-toggle {
+      background: rgba(12, 17, 23, 0.85);
+      border: 1px solid rgba(160, 190, 210, 0.3);
+      color: var(--ice);
+      padding: 10px 16px;
+      border-radius: 4px;
+      font-family: "Cinzel", serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+
+    #quick-links-toggle:hover {
+      border-color: var(--fire-light);
+      color: #ffe2a8;
+    }
+
+    .quick-links-menu {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 0;
+      min-width: 230px;
+      background: rgba(10, 15, 21, 0.96);
+      border: 1px solid rgba(160, 190, 210, 0.3);
+      border-radius: 6px;
+      padding: 8px 0;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .quick-links-widget.open .quick-links-menu {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .quick-links-header {
+      padding: 6px 14px 8px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: rgba(160, 190, 210, 0.65);
+      border-bottom: 1px solid rgba(160, 190, 210, 0.15);
+      margin-bottom: 4px;
+    }
+
+    .quick-links-menu a.ql-logo-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      color: var(--ice);
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .quick-links-menu a.ql-logo-item:hover {
+      background: rgba(160, 190, 210, 0.12);
+      color: #ffe2a8;
+    }
+
+    .quick-links-menu a.ql-logo-item img {
+      height: 24px;
+      width: auto;
+      max-width: 165px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .ql-arrow {
+      opacity: 0.65;
+      font-size: 12px;
+    }
+
+    /* =========================================
+       AUDIO CONTROLS (BOTTOM-RIGHT)
+    ========================================= */
+
+    .audio-dock {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 55;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .audio-dock-btn {
+      background: rgba(12, 17, 23, 0.85);
+      border: 1px solid rgba(160, 190, 210, 0.3);
+      color: var(--ice);
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-family: "Cinzel", serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .audio-dock-btn:hover {
+      border-color: var(--fire-light);
+      color: #ffe2a8;
+    }
+
+    @media (max-width: 600px) {
+      .quick-links-widget {
+        bottom: 16px;
+        left: 16px;
+      }
+      #quick-links-toggle {
+        padding: 9px 12px;
+        font-size: 10px;
+        letter-spacing: 1.5px;
+      }
+      .audio-dock {
+        bottom: 16px;
+        right: 16px;
+        gap: 4px;
+      }
+      .audio-dock-btn {
+        padding: 9px 11px;
+        font-size: 10px;
+        letter-spacing: 1.3px;
+      }
     }
 
     /* =========================================
@@ -1967,6 +2194,13 @@
   </nav>
 
   <!-- ======================================
+       ALLIANCE NOTICE BANNER (UNDER NAV, BEFORE HERO)
+  ======================================= -->
+  <div id="grimm-notice-banner" class="style-normal mode-static" role="status" aria-live="polite">
+    <span class="notice-track" id="grimm-notice-text"></span>
+  </div>
+
+  <!-- ======================================
        THE FROZEN REALM
   ======================================= -->
 
@@ -2134,20 +2368,23 @@
             One banner. Many names. One family standing together beneath the
             GRIMM oath.
           </p>
-          
+
           <div style="text-align: center; margin-top: 20px;">
             <div class="server" style="margin-top: 0; display: inline-flex;">
               MEMBERS:&nbsp;<span id="member-count" style="color: var(--ice);">...</span>&nbsp;/ 100
             </div>
           </div>
 
-          <!-- ADMIN ONLY: EDIT ROSTER BUTTON (HIDDEN UNTIL R4/5 LOGIN) -->
+          <!-- ADMIN ONLY: EDIT ROSTER & NOTICE BANNER (HIDDEN UNTIL R4/5 LOGIN) -->
           <div id="roster-admin-bar" class="roster-admin-bar" style="display: none;">
             <button type="button" id="roster-edit-btn" class="roster-admin-btn">
               ✎ EDIT ROSTER
             </button>
+            <button type="button" id="open-banner-editor-btn" class="roster-admin-btn">
+              ⚑ NOTICE BANNER
+            </button>
           </div>
-          
+
         </div>
 
 
@@ -2194,7 +2431,7 @@
           <div class="r4-card" data-role="RECRUITER">Kristy</div>
           <div class="r4-card" data-role="MUSE">NurmiTj</div>
           <div class="r4-card" data-role="BUTLER">JP</div>
-          
+
           <div class="r4-card">Yuki</div>
           <div class="r4-card">05</div>
           <div class="r4-card">Jedi</div>
@@ -2213,9 +2450,6 @@
         </div>
 
         <div class="members-grid">
-          <!-- SAVED FOR FOUNDER RETURN:
-          <div class="founder-member-card" data-founder-role="ᛟ FOUNDER ᛟ">BROTHERGRIMM</div>
-          -->
           <div>Brie</div>
           <div>Toffl</div>
           <div>ABC</div>
@@ -2287,7 +2521,6 @@
           <div>Framonte1</div>
           <div>The CaspeR</div>
           <div>Bïanca</div>
-
         </div>
 
       </div>
@@ -2446,6 +2679,50 @@
         </div>
       </div>
 
+      <!-- R4/5 NOTICE BANNER EDITOR MODAL -->
+      <div id="banner-editor-modal" class="grimm-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="banner-modal-title">
+        <div class="grimm-modal-card" style="max-width: 480px;">
+          <div class="grimm-modal-header">
+            <div id="banner-modal-title" class="grimm-modal-title">⚑ Notice Banner Settings</div>
+            <button type="button" id="close-banner-modal" class="grimm-modal-close" aria-label="Close">✕</button>
+          </div>
+          <div class="grimm-modal-body">
+            <label style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ice); cursor: pointer;">
+              <input type="checkbox" id="banner-enabled-input" style="width: 16px; height: 16px; cursor: pointer;">
+              Show Notice Banner on Homepage
+            </label>
+
+            <div class="editor-block" style="margin-bottom: 0;">
+              <h4>Announcement Message</h4>
+              <textarea id="banner-message-input" class="editor-textarea" rows="3" style="width: 100%;" placeholder="e.g. SvS Prep starts in 2 hours — shield up!"></textarea>
+            </div>
+
+            <div class="editor-row" style="margin-bottom: 0;">
+              <div style="flex: 1; min-width: 150px;">
+                <label for="banner-mode-input" style="display: block; font-size: 11px; color: var(--ice-dim); margin-bottom: 6px;">Display Mode</label>
+                <select id="banner-mode-input" class="editor-select" style="width: 100%;">
+                  <option value="static">Static (Fixed)</option>
+                  <option value="scrolling">Scrolling (Ticker)</option>
+                </select>
+              </div>
+              <div style="flex: 1; min-width: 150px;">
+                <label for="banner-style-input" style="display: block; font-size: 11px; color: var(--ice-dim); margin-bottom: 6px;">Severity Style</label>
+                <select id="banner-style-input" class="editor-select" style="width: 100%;">
+                  <option value="normal">Normal (Ice)</option>
+                  <option value="urgent">Urgent (Fire)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="banner-editor-status" class="editor-status-msg"></div>
+          </div>
+          <div class="grimm-modal-footer">
+            <button type="button" id="banner-cancel-btn" class="editor-action-btn secondary">Cancel</button>
+            <button type="button" id="banner-save-btn" class="editor-action-btn">Save Banner</button>
+          </div>
+        </div>
+      </div>
+
     </section>
 
     <!-- ======================================
@@ -2471,7 +2748,7 @@
           <span id="vs-day-desc" class="vs-hint">Evaluating server day...</span>
         </div>
       </div>
-      
+
       <div class="schedule-grid">
 
         <!-- 1. Zombie Siege -->
@@ -2479,10 +2756,10 @@
           <div class="event-badge">DEFENSE</div>
           <div class="event-rune">ᛉ</div>
           <h3 class="event-name">Zombie Siege</h3>
-          <div class="event-time" 
-               data-event-type="weekly" 
-               data-server-days="1,4" 
-               data-server-hour="17" 
+          <div class="event-time"
+               data-event-type="weekly"
+               data-server-days="1,4"
+               data-server-hour="17"
                data-server-min="15">
             Loading...
           </div>
@@ -2495,10 +2772,10 @@
           <div class="event-badge">RALLY</div>
           <div class="event-rune">ᛏ</div>
           <h3 class="event-name">Marshall Guard</h3>
-          <div class="event-time" 
-               data-event-type="alternating" 
-               data-anchor="2026-09-06" 
-               data-server-hour="18" 
+          <div class="event-time"
+               data-event-type="alternating"
+               data-anchor="2026-09-06"
+               data-server-hour="18"
                data-server-min="0">
             Loading...
           </div>
@@ -2511,36 +2788,36 @@
           <div class="event-badge">ALLIANCE WAR</div>
           <div class="event-rune">ᛟ</div>
           <h3 class="event-name">Desert Storm</h3>
-          <div class="event-time" 
-               data-event-type="weekly" 
-               data-server-days="5" 
-               data-server-hour="18" 
+          <div class="event-time"
+               data-event-type="weekly"
+               data-server-days="5"
+               data-server-hour="18"
                data-server-min="0">
             Loading...
           </div>
           <div class="event-utc-hint">Friday &bull; 18:00 Server Time</div>
           <p class="event-notes">Check DS Group Chats. Prepare your Squads.</p>
         </div>
-        
+
         <!-- 4. Enemy Buster Shield -->
         <div class="event-card alert-card">
           <div class="event-badge alert-badge">CRITICAL &bull; SHIELD UP</div>
           <div class="event-rune">ᚦ</div>
           <h3 class="event-name">Enemy Buster</h3>
-          <div class="event-time" 
-               data-event-type="weekly" 
-               data-server-days="6" 
-               data-server-hour="0" 
+          <div class="event-time"
+               data-event-type="weekly"
+               data-server-days="6"
+               data-server-hour="0"
                data-server-min="0">
             Loading...
           </div>
           <div class="event-utc-hint">Saturday &bull; Server Reset</div>
           <p class="event-notes">VS opponents incoming. Make sure to shield!</p>
         </div>
-        
+
       </div>
     </section>
-    
+
     <!-- ======================================
          SONGS OF THE ALLIANCE SLIDER
     ======================================= -->
@@ -2814,7 +3091,7 @@
       <div class="discord-card">
         <div class="section-label">OFFICIAL DISCORD</div>
         <h2 class="section-title"><span>JOIN</span> THE SANCTUARY</h2>
-        
+
         <p class="section-intro" style="margin: 20px auto 0; text-align: center;">
           Share builds and strategies, stay updated on alliance news.<br>
           All GRIMM warriors are expected to report in.
@@ -2828,7 +3105,7 @@
         </a>
       </div>
     </section>
-    
+
   </main>
 
 
@@ -2858,32 +3135,48 @@
 
 
   <!-- ======================================
-       AUDIO CONTROLS
+       FLOATING QUICK LINKS (BOTTOM-LEFT)
   ======================================= -->
 
-  <button id="audio-toggle" style="
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    z-index: 50;
-    background: rgba(12, 17, 23, 0.85);
-    border: 1px solid rgba(160, 190, 210, 0.3);
-    color: var(--ice);
-    padding: 10px 16px;
-    border-radius: 4px;
-    font-family: 'Cinzel', serif;
-    font-size: 11px;
-    letter-spacing: 2px;
-    cursor: pointer;
-    backdrop-filter: blur(8px);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    transition: all 0.3s ease;
-  ">
-    <span id="audio-icon">♪</span>
-    <span id="audio-status">SOUND: ON</span>
-  </button>
+  <div class="quick-links-widget" id="quick-links-widget">
+    <div class="quick-links-menu" id="quick-links-menu" aria-hidden="true">
+      <div class="quick-links-header">Official Resources</div>
+      <a
+        href="https://wiki.lastwar.com/en/home"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="ql-logo-item"
+        title="Last War Official Wiki"
+      >
+        <img
+          src="https://wiki.lastwar.com/assets/webp/logo-DOxZPpdM.webp"
+          alt="Last War Wiki"
+        />
+        <span class="ql-arrow">↗</span>
+      </a>
+    </div>
+
+    <button type="button" id="quick-links-toggle" aria-expanded="false" aria-controls="quick-links-menu">
+      <span>ᛟ</span>
+      <span>LINKS</span>
+    </button>
+  </div>
+
+
+  <!-- ======================================
+       AUDIO CONTROLS (BOTTOM-RIGHT)
+  ======================================= -->
+
+  <div class="audio-dock" id="audio-dock">
+    <button id="audio-toggle" class="audio-dock-btn" type="button" title="Toggle Sound">
+      <span id="audio-icon">♪</span>
+      <span id="audio-status">SOUND: ON</span>
+    </button>
+    <button id="audio-next-btn" class="audio-dock-btn" type="button" title="Next Song">
+      <span>⏭</span>
+      <span id="audio-track-label">T1</span>
+    </button>
+  </div>
 
   <audio id="bg-music" loop>
     <source src="audio/grimm%20blood%20oath.mp3" type="audio/mpeg">
@@ -2891,7 +3184,7 @@
 
 
   <!-- ======================================
-       ALLIANCE SCRIPTS (ATMOSPHERE, TIMERS, NAV)
+       ALLIANCE SCRIPTS (ATMOSPHERE, TIMERS, NAV, AUDIO, QUICK LINKS)
   ======================================= -->
   <script>
     // 1. PARALLAX EFFECT
@@ -2903,78 +3196,103 @@
       }
     });
 
-    // 2. DUAL-TRACK AUDIO & SLIDER SYSTEM
+    // 2. DUAL-TRACK AUDIO, NEXT-SONG DOCK & SLIDER SYSTEM
     const audioPlaylist = [
-      "audio/grimm%20blood%20oath.mp3",
-      "audio/victory%20or%20the%20end.mp3"
+      { src: "audio/grimm%20blood%20oath.mp3", label: "T1" },
+      { src: "audio/victory%20or%20the%20end.mp3", label: "T2" }
     ];
 
     let currentSongIndex = 0;
     const audio = document.getElementById("bg-music");
     const toggleBtn = document.getElementById("audio-toggle");
+    const nextTrackBtn = document.getElementById("audio-next-btn");
     const audioStatus = document.getElementById("audio-status");
     const audioIcon = document.getElementById("audio-icon");
+    const trackLabel = document.getElementById("audio-track-label");
+
+    function syncAudioUI() {
+      if (trackLabel) {
+        trackLabel.textContent = audioPlaylist[currentSongIndex]?.label || `T${currentSongIndex + 1}`;
+      }
+      if (!audio) return;
+      if (audio.paused) {
+        if (audioStatus) audioStatus.innerText = "SOUND: OFF";
+        if (audioIcon) audioIcon.innerText = "✕";
+      } else {
+        if (audioStatus) audioStatus.innerText = "SOUND: ON";
+        if (audioIcon) audioIcon.innerText = "♪";
+      }
+    }
+
+    function applySongSlideUI(index) {
+      const track = document.getElementById("song-track");
+      const dots = document.querySelectorAll(".song-dot");
+      if (track) {
+        track.style.transform = `translateX(-${index * 50}%)`;
+      }
+      dots.forEach((d, i) => {
+        d.classList.toggle("active", i === index);
+      });
+      if (trackLabel) {
+        trackLabel.textContent = audioPlaylist[index]?.label || `T${index + 1}`;
+      }
+    }
 
     function playActiveSong() {
       if (!audio) return;
       const wasPlaying = !audio.paused;
-      audio.src = audioPlaylist[currentSongIndex];
+      audio.src = audioPlaylist[currentSongIndex].src;
       if (wasPlaying) {
         audio.play().catch(err => console.log("Audio play error:", err));
       }
+      syncAudioUI();
     }
 
     if (audio) {
       audio.volume = 0.05;
 
       window.addEventListener("click", (e) => {
-        if (e.target.closest("#audio-toggle") || e.target.closest(".song-nav-btn") || e.target.closest(".song-dot")) return;
+        if (
+          e.target.closest("#audio-dock") ||
+          e.target.closest("#quick-links-widget") ||
+          e.target.closest(".song-nav-btn") ||
+          e.target.closest(".song-dot")
+        ) return;
         if (audio.paused) {
-          audio.play().catch((err) => console.error("Audio playback error:", err));
-          if (audioStatus) audioStatus.innerText = "SOUND: ON";
-          if (audioIcon) audioIcon.innerText = "♪";
+          audio.play().then(syncAudioUI).catch((err) => console.error("Audio playback error:", err));
         }
       }, { once: true });
 
       if (toggleBtn) {
         toggleBtn.addEventListener("click", () => {
           if (audio.paused) {
-            audio.play();
-            if (audioStatus) audioStatus.innerText = "SOUND: ON";
-            if (audioIcon) audioIcon.innerText = "♪";
+            audio.play().then(syncAudioUI).catch(err => console.error("Audio play error:", err));
           } else {
             audio.pause();
-            if (audioStatus) audioStatus.innerText = "SOUND: OFF";
-            if (audioIcon) audioIcon.innerText = "✕";
+            syncAudioUI();
           }
+        });
+      }
+
+      if (nextTrackBtn) {
+        nextTrackBtn.addEventListener("click", () => {
+          window.nextSongSlide();
         });
       }
     }
 
     window.goToSongSlide = function(index) {
-      currentSongIndex = index;
-      const track = document.getElementById("song-track");
-      const dots = document.querySelectorAll(".song-dot");
-
-      if (track) {
-        track.style.transform = `translateX(-${currentSongIndex * 50}%)`;
-      }
-
-      dots.forEach((d, i) => {
-        d.classList.toggle("active", i === currentSongIndex);
-      });
-
+      currentSongIndex = ((index % audioPlaylist.length) + audioPlaylist.length) % audioPlaylist.length;
+      applySongSlideUI(currentSongIndex);
       playActiveSong();
     };
 
     window.nextSongSlide = function() {
-      const nextIndex = (currentSongIndex + 1) % 2;
-      goToSongSlide(nextIndex);
+      window.goToSongSlide(currentSongIndex + 1);
     };
 
     window.prevSongSlide = function() {
-      const prevIndex = (currentSongIndex - 1 + 2) % 2;
-      goToSongSlide(prevIndex);
+      window.goToSongSlide(currentSongIndex - 1);
     };
 
     const carouselEl = document.getElementById("song-carousel");
@@ -3013,19 +3331,19 @@
       const now = new Date();
       const serverMs = now.getTime() + (SERVER_OFFSET_HOURS * 3600 * 1000);
       const serverNow = new Date(serverMs);
-      
+
       const nextReset = new Date(Date.UTC(
         serverNow.getUTCFullYear(),
         serverNow.getUTCMonth(),
         serverNow.getUTCDate() + 1,
         0, 0, 0
       ));
-      
+
       const diffSec = Math.max(0, Math.floor((nextReset.getTime() - serverNow.getTime()) / 1000));
       const hrs = Math.floor(diffSec / 3600);
       const mins = Math.floor((diffSec % 3600) / 60);
       const secs = diffSec % 60;
-      
+
       const pad = (n) => String(n).padStart(2, '0');
       const timerEl = document.getElementById('reset-timer');
       if (timerEl) {
@@ -3036,7 +3354,7 @@
       const vsInfo = VS_SCHEDULE[currentServerDay];
       const nameEl = document.getElementById('vs-day-name');
       const descEl = document.getElementById('vs-day-desc');
-      
+
       if (nameEl && descEl && vsInfo) {
         nameEl.textContent = vsInfo.name;
         descEl.textContent = vsInfo.desc;
@@ -3117,6 +3435,7 @@
     document.addEventListener("DOMContentLoaded", () => {
       updateTimetableCountdowns();
       updateLiveServerReset();
+      syncAudioUI();
 
       setInterval(() => {
         updateTimetableCountdowns();
@@ -3161,10 +3480,40 @@
         }
       });
     }
+
+    // 5. FLOATING QUICK LINKS MENU (BOTTOM-LEFT)
+    const qlWidget = document.getElementById("quick-links-widget");
+    const qlToggle = document.getElementById("quick-links-toggle");
+    const qlMenu = document.getElementById("quick-links-menu");
+
+    if (qlWidget && qlToggle && qlMenu) {
+      qlToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = qlWidget.classList.toggle("open");
+        qlToggle.setAttribute("aria-expanded", String(isOpen));
+        qlMenu.setAttribute("aria-hidden", String(!isOpen));
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!qlWidget.contains(e.target)) {
+          qlWidget.classList.remove("open");
+          qlToggle.setAttribute("aria-expanded", "false");
+          qlMenu.setAttribute("aria-hidden", "true");
+        }
+      });
+
+      qlMenu.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+          qlWidget.classList.remove("open");
+          qlToggle.setAttribute("aria-expanded", "false");
+          qlMenu.setAttribute("aria-hidden", "true");
+        });
+      });
+    }
   </script>
 
   <!-- ======================================
-       FIREBASE ROSTER, R4/5 ADMIN MODE & PROTECTED RAFFLE
+       FIREBASE ROSTER, BANNER, R4/5 ADMIN MODE & PROTECTED RAFFLE
   ======================================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -3190,6 +3539,7 @@
     const db = getDatabase(app);
 
     const ROSTER_PATH = "alliance_roster";
+    const BANNER_PATH = "grimm_banner";
     const KEYS_PATH = "homepage_editor_keys";
     const SESSION_AUTH_KEY = "grimm_homepage_r45_auth";
 
@@ -3338,7 +3688,6 @@
     let pendingAfterLoginAction = null;
 
     function openLoginModal(afterAction = null) {
-      // Close mobile drawer if open
       const navBtn = document.getElementById("mobile-nav-toggle");
       const navList = document.getElementById("nav-menu");
       if (navBtn) navBtn.classList.remove("open");
@@ -3578,6 +3927,109 @@
       });
     }
 
+    // Notice Banner Controls (Firebase synced + R4/5 Editor)
+    const bannerEl = document.getElementById("grimm-notice-banner");
+    const bannerTextEl = document.getElementById("grimm-notice-text");
+    const bannerModal = document.getElementById("banner-editor-modal");
+    const openBannerBtn = document.getElementById("open-banner-editor-btn");
+    const closeBannerBtn = document.getElementById("close-banner-modal");
+    const cancelBannerBtn = document.getElementById("banner-cancel-btn");
+    const saveBannerBtn = document.getElementById("banner-save-btn");
+    const bannerEnabledInput = document.getElementById("banner-enabled-input");
+    const bannerMessageInput = document.getElementById("banner-message-input");
+    const bannerModeInput = document.getElementById("banner-mode-input");
+    const bannerStyleInput = document.getElementById("banner-style-input");
+    const bannerStatusEl = document.getElementById("banner-editor-status");
+
+    let currentBannerData = {
+      enabled: false,
+      text: "",
+      mode: "static",
+      style: "normal"
+    };
+
+    function renderNoticeBanner(data) {
+      const enabled = Boolean(data && data.enabled && data.text && data.text.trim());
+      const mode = data?.mode === "scrolling" ? "scrolling" : "static";
+      const style = data?.style === "urgent" ? "urgent" : "normal";
+
+      if (!bannerEl || !bannerTextEl) return;
+      bannerEl.classList.remove("mode-static", "mode-scrolling", "style-normal", "style-urgent", "is-visible");
+      bannerEl.classList.add(`mode-${mode}`, `style-${style}`);
+
+      if (enabled) {
+        bannerTextEl.textContent = data.text.trim();
+        bannerEl.classList.add("is-visible");
+      } else {
+        bannerTextEl.textContent = "";
+      }
+    }
+
+    function openBannerEditor() {
+      if (!isOfficerAuthenticated) {
+        openLoginModal(openBannerEditor);
+        return;
+      }
+      if (bannerEnabledInput) bannerEnabledInput.checked = currentBannerData.enabled;
+      if (bannerMessageInput) bannerMessageInput.value = currentBannerData.text;
+      if (bannerModeInput) bannerModeInput.value = currentBannerData.mode;
+      if (bannerStyleInput) bannerStyleInput.value = currentBannerData.style;
+      if (bannerStatusEl) bannerStatusEl.textContent = "";
+      if (bannerModal) bannerModal.classList.add("open");
+    }
+
+    function closeBannerEditor() {
+      if (bannerModal) bannerModal.classList.remove("open");
+    }
+
+    if (openBannerBtn) openBannerBtn.addEventListener("click", openBannerEditor);
+    if (closeBannerBtn) closeBannerBtn.addEventListener("click", closeBannerEditor);
+    if (cancelBannerBtn) cancelBannerBtn.addEventListener("click", closeBannerEditor);
+
+    if (saveBannerBtn) {
+      saveBannerBtn.addEventListener("click", async () => {
+        if (!isOfficerAuthenticated) {
+          openLoginModal(() => saveBannerBtn.click());
+          return;
+        }
+        saveBannerBtn.disabled = true;
+        if (bannerStatusEl) bannerStatusEl.textContent = "Saving notice banner...";
+
+        const payload = {
+          enabled: Boolean(bannerEnabledInput?.checked),
+          text: (bannerMessageInput?.value || "").trim(),
+          mode: bannerModeInput?.value === "scrolling" ? "scrolling" : "static",
+          style: bannerStyleInput?.value === "urgent" ? "urgent" : "normal",
+          updatedAt: Date.now()
+        };
+
+        try {
+          await set(ref(db, BANNER_PATH), payload);
+          if (bannerStatusEl) bannerStatusEl.textContent = "Notice banner synced!";
+          setTimeout(closeBannerEditor, 350);
+        } catch (err) {
+          console.error("Failed to save notice banner:", err);
+          if (bannerStatusEl) bannerStatusEl.textContent = "Could not save banner. Check Firebase rules.";
+        } finally {
+          saveBannerBtn.disabled = false;
+        }
+      });
+    }
+
+    const bannerRef = ref(db, BANNER_PATH);
+    onValue(bannerRef, (snapshot) => {
+      const val = snapshot.val();
+      currentBannerData = {
+        enabled: Boolean(val?.enabled),
+        text: val?.text || "",
+        mode: val?.mode === "scrolling" ? "scrolling" : "static",
+        style: val?.style === "urgent" ? "urgent" : "normal"
+      };
+      renderNoticeBanner(currentBannerData);
+    }, (err) => {
+      console.error("Banner subscription error:", err);
+    });
+
     // Protected Raffle (only visible & runnable when logged in as R4/5)
     const raffleBtn = document.getElementById("raffle-trigger-btn");
     function runRaffleAnimation() {
@@ -3672,6 +4124,6 @@
       console.error("Roster subscription error:", err);
     });
   </script>
-  
+
 </body>
 </html>
