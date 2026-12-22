@@ -271,7 +271,7 @@
 
     #banner-admin-bar {
       position: fixed;
-      top: 116px;
+      top: 120px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 35;
@@ -286,7 +286,7 @@
       }
 
       #banner-admin-bar {
-        top: 102px;
+        top: 106px;
       }
     }
 
@@ -4205,11 +4205,11 @@
       style: "normal"
     };
 
-    function syncBannerToggleLabel() { // <-- add
+    function syncBannerToggleLabel() {
       if (!bannerEnabledInput || !bannerEnabledLabel) return;
       bannerEnabledLabel.textContent = bannerEnabledInput.checked
-        ? "Hide Notice Banner on Homepage"
-        : "Show Notice Banner on Homepage";
+        ? "Show Notice Banner on Homepage"
+        : "Hide Notice Banner on Homepage";
     }
 
     function renderNoticeBanner(data) {
