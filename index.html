@@ -1703,16 +1703,52 @@
       gap: 8px;
     }
 
-    /* Compact always-visible bar */
-    .audio-mini-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    /* Single clean trigger button matching bottom-left LINKS */
+    #audio-expand-btn {
       background: rgba(12, 17, 23, 0.88);
       border: 1px solid rgba(160, 190, 210, 0.3);
+      color: var(--ice);
+      padding: 10px 16px;
       border-radius: 4px;
-      padding: 6px 8px;
+      font-family: "Cinzel", serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      cursor: pointer;
       backdrop-filter: blur(8px);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    #audio-expand-btn:hover {
+      border-color: var(--fire-light);
+      color: #ffe2a8;
+    }
+
+    /* Subtle warm glow when audio is actively playing */
+    #audio-expand-btn.is-playing {
+      border-color: rgba(240, 189, 117, 0.65);
+      color: #ffe2a8;
+      box-shadow: 0 0 12px rgba(240, 189, 117, 0.2);
+    }
+
+    #audio-expand-btn.is-playing .audio-trigger-icon {
+      animation: musicPulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes musicPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.12); }
+    }
+
+    @media (max-width: 600px) {
+      #audio-expand-btn {
+        padding: 9px 12px;
+        font-size: 10px;
+        letter-spacing: 1.5px;
+      }
     }
 
     .audio-dock-btn {
@@ -3267,17 +3303,17 @@
       </div>
     </div>
 
-    <!-- Compact Always-Visible Bar -->
-    <div class="audio-mini-bar">
-      <button id="audio-toggle" class="audio-dock-btn" type="button" title="Play / Pause">
-        <span id="audio-icon">▶</span>
-        <span id="audio-status">OFF</span>
-      </button>
-      <button id="audio-next-btn" class="audio-dock-btn" type="button" title="Next Track">⏭</button>
-      <button id="audio-expand-btn" class="audio-dock-btn" type="button" title="Open Player" aria-expanded="false" aria-controls="audio-panel">
-        ▲
-      </button>
-    </div>
+    <!-- Single Clean Trigger Button -->
+    <button
+      id="audio-expand-btn"
+      type="button"
+      title="Open Music Player"
+      aria-expanded="false"
+      aria-controls="audio-panel"
+    >
+      <span class="audio-trigger-icon">♪</span>
+      <span id="audio-trigger-label">MUSIC</span>
+    </button>
   </div>
 
   <audio id="bg-music" loop preload="metadata">
@@ -3309,16 +3345,13 @@
     const audioDock = document.getElementById("audio-dock");
     const audioPanel = document.getElementById("audio-panel");
     const expandBtn = document.getElementById("audio-expand-btn");
+    const triggerLabel = document.getElementById("audio-trigger-label");
 
-    const toggleBtn = document.getElementById("audio-toggle");
     const panelPlayBtn = document.getElementById("audio-panel-play-btn");
     const stopBtn = document.getElementById("audio-stop-btn");
     const prevBtn = document.getElementById("audio-prev-btn");
-    const nextTrackBtn = document.getElementById("audio-next-btn");
     const panelNextBtn = document.getElementById("audio-panel-next-btn");
 
-    const audioStatus = document.getElementById("audio-status");
-    const audioIcon = document.getElementById("audio-icon");
     const trackTitleEl = document.getElementById("audio-track-title");
     const seekSlider = document.getElementById("audio-seek");
     const currentTimeEl = document.getElementById("audio-current-time");
@@ -3336,9 +3369,9 @@
       if (trackTitleEl && track) trackTitleEl.textContent = track.title;
 
       const isPlaying = audio && !audio.paused;
-      if (audioIcon) audioIcon.textContent = isPlaying ? "⏸" : "▶";
-      if (audioStatus) audioStatus.textContent = isPlaying ? "ON" : "OFF";
       if (panelPlayBtn) panelPlayBtn.textContent = isPlaying ? "⏸" : "▶";
+      if (expandBtn) expandBtn.classList.toggle("is-playing", isPlaying);
+      if (triggerLabel) triggerLabel.textContent = isPlaying ? "PLAYING" : "MUSIC";
     }
 
     function applySongSlideUI(index) {
@@ -3384,13 +3417,11 @@
     if (audio) {
       audio.volume = 0.05;
 
-      // Update duration when metadata loads
       audio.addEventListener("loadedmetadata", () => {
         if (durationEl) durationEl.textContent = formatTime(audio.duration);
         if (seekSlider) seekSlider.max = audio.duration || 100;
       });
 
-      // Live progress bar & timer updates
       audio.addEventListener("timeupdate", () => {
         if (currentTimeEl) currentTimeEl.textContent = formatTime(audio.currentTime);
         if (seekSlider && Number.isFinite(audio.duration)) {
@@ -3398,7 +3429,6 @@
         }
       });
 
-      // Seek when dragging slider
       if (seekSlider) {
         seekSlider.addEventListener("input", () => {
           audio.currentTime = Number(seekSlider.value);
@@ -3406,20 +3436,16 @@
         });
       }
 
-      if (toggleBtn) toggleBtn.addEventListener("click", togglePlayPause);
       if (panelPlayBtn) panelPlayBtn.addEventListener("click", togglePlayPause);
       if (stopBtn) stopBtn.addEventListener("click", stopAudio);
       if (prevBtn) prevBtn.addEventListener("click", () => window.prevSongSlide());
-      if (nextTrackBtn) nextTrackBtn.addEventListener("click", () => window.nextSongSlide());
       if (panelNextBtn) panelNextBtn.addEventListener("click", () => window.nextSongSlide());
     }
 
-    // Expand / Collapse player card
     if (expandBtn && audioDock && audioPanel) {
       expandBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         const isOpen = audioDock.classList.toggle("open");
-        expandBtn.textContent = isOpen ? "▼" : "▲";
         expandBtn.setAttribute("aria-expanded", String(isOpen));
         audioPanel.setAttribute("aria-hidden", String(!isOpen));
       });
@@ -3427,7 +3453,6 @@
       document.addEventListener("click", (e) => {
         if (!audioDock.contains(e.target)) {
           audioDock.classList.remove("open");
-          expandBtn.textContent = "▲";
           expandBtn.setAttribute("aria-expanded", "false");
           audioPanel.setAttribute("aria-hidden", "true");
         }
