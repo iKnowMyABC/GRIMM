@@ -1743,14 +1743,6 @@
       50% { opacity: 0.6; transform: scale(1.12); }
     }
 
-    @media (max-width: 600px) {
-      #audio-expand-btn {
-        padding: 9px 12px;
-        font-size: 10px;
-        letter-spacing: 1.5px;
-      }
-    }
-
     .audio-dock-btn {
       background: transparent;
       border: 1px solid transparent;
@@ -1848,16 +1840,6 @@
       border-color: rgba(160, 190, 210, 0.22);
       padding: 6px 10px;
       font-size: 11px;
-    }
-
-    @media (max-width: 600px) {
-      .audio-dock {
-        bottom: 16px;
-        right: 16px;
-      }
-      .audio-panel {
-        width: 240px;
-      }
     }
 
     /* =========================================
@@ -2241,6 +2223,39 @@
       font-family: 'Inter', sans-serif;
       letter-spacing: 0.5px;
       text-transform: none;
+    }
+
+    /* matching baseline for links and music */
+
+    @media (max-width: 600px) {
+      .quick-links-widget {
+        bottom: 16px;
+        left: 16px;
+      }
+
+      .audio-dock {
+        bottom: 16px;
+        right: 16px;
+      }
+
+      #quick-links-toggle,
+      #audio-expand-btn {
+        box-sizing: border-box;
+        margin: 0;
+        height: 38px;
+        padding: 0 13px;
+        font-size: 10px;
+        letter-spacing: 1.6px;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+      }
+
+      .audio-panel {
+        width: min(250px, calc(100vw - 32px));
+      }
     }
   </style>
 </head>
