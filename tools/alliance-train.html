@@ -1953,29 +1953,24 @@
         isR45 = false;
         localStorage.removeItem("grimm_r45_auth");
         updateAuthUI();
-      } else {
-        const key = prompt("ᚦ ENTER R4 / R5 WAR COUNCIL KEY:");
-        if (!key) return;
+        return;
+      }
 
-        const cleanKey = key.trim();
-        try {
-          const snapshot = await get(ref(db, `alliance_train_keys/${cleanKey}`));
-          if (snapshot.exists() || cleanKey === "GRMMGRMM") {
-            isR45 = true;
-            localStorage.setItem("grimm_r45_auth", "true");
-            updateAuthUI();
-          } else {
-            alert("Access denied. The runes remain silent.");
-          }
-        } catch (err) {
-          if (cleanKey === "GRMMGRMM") {
-            isR45 = true;
-            localStorage.setItem("grimm_r45_auth", "true");
-            updateAuthUI();
-          } else {
-            alert("Access denied.");
-          }
+      const key = prompt("ᚦ ENTER R4/5 TRAIN ACCESS KEY:");
+      if (!key) return;
+
+      const cleanKey = key.trim();
+      try {
+        const snapshot = await get(ref(db, `alliance-train-keys/${cleanKey}`));
+        if (snapshot.exists()) {
+          isR45 = true;
+          localStorage.setItem("grimm_r45_auth", "true");
+          updateAuthUI();
+        } else {
+          alert("Access denied. The runes remain silent.");
         }
+      } catch (err) {
+        alert("Could not verify access right now.");
       }
     }
 
@@ -2516,12 +2511,13 @@
       let authorized = false;
 
       try {
-        const pinSnap = await get(ref(db, `alliance_train_pins/${cleanPin}`));
-        if (pinSnap.exists() || cleanPin === "1234") {
+        const pinSnap = await get(ref(db, `alliance-train-pins/${cleanPin}`));
+        if (pinSnap.exists()) {
           authorized = true;
         }
       } catch (err) {
-        if (cleanPin === "1234") authorized = true;
+        alert("Could not verify PIN right now.");
+        return;
       }
 
       if (!authorized) {
